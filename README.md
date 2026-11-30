@@ -99,7 +99,7 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **[v0.3.115](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.115)**.
+Updated for **[v0.3.137](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.137)**.
 These are selected capabilities, not the full command catalog:
 
 - **Software factory.** Declare intent, invariants, gates and budgets in one
@@ -118,9 +118,12 @@ These are selected capabilities, not the full command catalog:
   Approval-requiring actions are denied when unattended.
   Start with [one intake agent](examples/always-on-claims-intake/README.md), then
   [two collaborating desks](examples/always-on-claims-desks/README.md).
-- **TOKNish: checkable receipts for agent work.** Inspect the record behind a
-  worker's result instead of relying on "done." See the
-  [simple example below](#toknish--a-checkable-receipt-for-agent-work).
+- **TOKNish: verifiable contracts, receipts, and offline checks for agent work.**
+  Write a small `.tokn` contract declaring what an agent may touch, which units
+  and checks must pass, and what must stay unchanged—then verify results,
+  proof certificates, and emitted artifacts offline instead of relying on
+  "done." See the
+  [overview below](#toknish--verifiable-contracts-and-receipts-for-agent-work).
 - **Local models working together.** Combine a coding model, a vision model
   and a small decision model on one synthetic insurance claim. They prepare
   evidence and referrals; a human decides.
@@ -155,43 +158,62 @@ Other walkthroughs cover [ontology from tables](examples/ontology-from-tables/RE
 
 ---
 
-## TOKNish — a checkable receipt for agent work
+## TOKNish — verifiable contracts and receipts for agent work
 
-**Think of TOKNish as a receipt, not another chatbot.** When TOKN agents
-collaborate, a result should come with a record you can inspect—not just "done."
-
-For example, imagine asking a worker to check a small code change:
+**Think of TOKNish as a contract and a checkable receipt—not another chatbot.**
+When an agent edits files, runs tests, or collaborates across workers, you can
+declare the boundaries upfront and inspect deterministic evidence afterward
+instead of taking "done" on faith.
 
 ```mermaid
 flowchart LR
-    A["Task"] --> B["Worker"]
-    B --> C["Reported result, evidence and uncertainty"]
-    C --> D["Check the exchange record"]
-    D --> E["Review tests and decide"]
+    A["Contract (.tokn / JSON)"] --> B["Agent or Worker"]
+    B --> C["Harness evidence & proof certificate"]
+    C --> D["Independent artifact & audit check"]
+    D --> E["Reviewable result"]
 ```
 
-| Without a receipt | What you want to review |
+| Without TOKNish | With TOKNish |
 |---|---|
-| "The checks passed." | **Result:** unit tests passed. **Evidence:** test-run log. **Not checked:** integration tests. |
+| "The checks passed." | **Contract:** write only `src/*_test.go`, no network, `failed == 0`. **Evidence:** test-run observation from the harness, not the model's word. **Check:** verifiable receipt and artifact check. |
 
-That is the idea behind **TOKNish federation**: a checkable record of exchanged
-messages, with evidence and uncertainty attached to claims.
-The example above is an illustration, not literal output.
+### What you can do with `tokn toknish`
 
-For an existing TOKNish session, the audit command can check the recorded
-exchange and show a plain-English reading:
+- **Declare boundaries with `.tokn` contracts.** Specify typed inputs with
+  explicit units (no silent unit conversion), allowed file/command effects,
+  preservation rules (such as keeping the worktree clean), and pass/hold
+  conditions. Pass `--contract <file.tokn>` to `tokn agent-run` or
+  `tokn agent-repl` to enforce it live (opt-in; off by default).
+- **Check, format, render, and prove offline.**
+  ```sh
+  tokn toknish check task.tokn                    # validate syntax, units, effects, and boundary cases
+  tokn toknish fmt task.tokn                      # canonical formatting
+  tokn toknish render task.tokn                   # render plain-English instructions for any model
+  tokn toknish proof update task.tokn             # generate an offline proof certificate
+  tokn toknish proof check task.tokn              # replay the certificate with zero model calls
+  ```
+- **Verify emitted artifacts independently.** Check sealed wire records,
+  rendered prompts, or worktree diffs against a contract without trusting the
+  producer:
+  ```sh
+  tokn toknish verify-artifact task.tokn --kind worktree --artifact diff.txt --replay-only
+  ```
+- **Audit federated sessions with privacy controls.** Plain `json` remains the
+  default wire mode. When federation trust is enabled, `--audit-mode summary`
+  (default) records digests and decisions without raw source payloads,
+  `--audit-mode forensic` scrubs secrets and PII under a live byte cap, and
+  offline auditors can verify signed checkpoints using only a public key:
+  ```sh
+  tokn toknish status <session-id>
+  tokn toknish audit <session-id> --pubkey peer.pub --gloss
+  ```
+- **Benchmark response tiers on your own models.** `tokn tkm bench --stratum tier-ladder`
+  compares harness-direct answers, compact outputs, concise prose, and strict
+  frames across both cloud and local models (Ollama, llama.cpp/GGUF, ONNX).
 
-```sh
-tokn toknish audit <session-id> --gloss
-```
-
-Use the session ID from your run; `tokn toknish audit --help` explains log
-locations and authentication checks. **A clean audit does not prove that the
-worker's answer is correct.** You still need tests and appropriate human review.
-
-**Separate experiment: TOKNish-M** benchmarks shorter model answers against
-ordinary prose. It is a benchmark pilot, not an automatic change to live agent
-sessions or a promise of token savings.
+**Honest boundary:** Contracts and audit checks verify declared rules, evidence
+origin, and integrity—they do not replace an OS sandbox, tests, or human review
+before shipping.
 
 ## Local prediction — models beyond chat
 
