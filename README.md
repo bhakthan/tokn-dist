@@ -99,14 +99,16 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **[v0.3.138](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.138)**.
+Updated for **[v0.3.139](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.139)**.
 These are selected capabilities, not the full command catalog:
 
-- **Faster built-in life-sciences compute and safety gates.** Native local
-  compute and clinical/biosecurity/PHI checks across all nine biological and
-  biomolecular domain harnesses now run **39× to 10,000× faster**, with
-  zero heap allocations on clean safety scans and full numerical and gate
-  parity. → [performance highlights](#life-sciences--biomolecular-performance)
+- **Faster built-in compute, safety gates, and tool checks across all 38 domain
+  modes.** Native local compute, PHI/regulatory/security gates, and shared
+  tool-call sanitization now run **60× to 1,000×+ faster** across clinical,
+  compliance, finance, security, engineering, and scientific domains—with
+  deeper local solvers for power grids, robotics, mobility, semiconductors,
+  orbital conjunction, clinical survival, and quantum simulation.
+  → [performance & solver highlights](#built-in-domain--tool-call-performance)
 - **Software factory.** Declare intent, invariants, gates and budgets in one
   spec. Agent roles then refine, build, review, test and release each change,
   with a human approving prod. An observer turns CI failures and incidents into
@@ -220,61 +222,77 @@ flowchart LR
 origin, and integrity—they do not replace an OS sandbox, tests, or human review
 before shipping.
 
-## Life-sciences & biomolecular performance
+## Built-in domain & tool-call performance
 
-TOKN runs scientific checks and core numerical routines locally in its single
-binary—no remote service required for safety gates, QC math, or structural
-checks. In **v0.3.138**, all nine biological and biomolecular domain harnesses
-received a native performance pass while preserving exact numerical and
-safety-gate behavior:
+TOKN runs domain checks, output sanitization, and core numerical solvers locally
+in its single binary—no remote service required for safety gates, regulatory
+checks, or physics/statistical routines. In **v0.3.138–v0.3.139**, every domain
+harness and the shared tool-call sanitization layer received a native
+performance and numerical-rigor pass while preserving exact safety-gate behavior:
 
 ```text
-Built-in Life-Sciences Compute & Safety Gates — Speedup (log10 scale, single CPU)
+Built-in Domain Compute, Safety Gates & Tool Middleware — Speedup (log10 scale, single CPU)
 
-Precision Medicine    PRS risk calibration          ████████████████████  10,250x  (7.69 ms -> 0.75 us)
-Synthetic Biology     Biosecurity seq screening     ████████████████▌        807x  (5.17 ms -> 6.4 us)
-Oncology              HIPAA PHI report scrubbing    ███████████████▌         576x  (26.5 ms -> 46 us)
-Genomics              HGVS variant extraction       ██████████████▌          325x  (16.5 us -> 51 ns)
-Transcriptomics       Batch-confound gate (1K)      █████████████            138x  (73.2 us -> 0.53 us)
-Computational Biology Hypergeometric pathway test   █████████████            130x  (1.26 ms -> 9.7 us)
-Structural Biology    Cryo-EM local resolution      ████████████              99x  (80.2 ms -> 0.81 ms)
-Biomolecular Design   Uncertainty & evidence check  ███████████▌              74x  (1.45 ms -> 20 us)
-Drug Discovery        Typed gate validation         █████████▌                39x  (3.70 us -> 95 ns)
-                                                    +----+----+----+----+
-                                                    1x  10x 100x  1Kx 10Kx
+Precision Medicine    PRS risk calibration             ████████████████████  10,250x  (7.69 ms -> 0.75 us)
+Pharmacovigilance     Clean PHI scan                   █████████████████      1,129x  (0 allocs)
+Trade Compliance      800-party transliterated screen  ████████████████▌        921x
+Synthetic Biology     Biosecurity seq screening        ████████████████▌        807x  (5.17 ms -> 6.4 us)
+Oncology              HIPAA PHI report scrubbing       ███████████████▌         576x  (26.5 ms -> 46 us)
+Legal Analysis        Citation extraction (clean)      ███████████████▌         507x  (0 allocs)
+Neuroscience          IRB compliance check             ██████████████▌          339x
+ESG Reporting         Claims & provenance check        ██████████████▌          323x
+Battery Passport      Schema & payload lookup          ██████████████           301x  (0 allocs)
+Cybersecurity         YARA / ATT&CK mapping            ██████████████           299x
+Shared Tool Layer     YAML / output / secret scan      █████████████▌           281x  (60x end-to-end tool call)
+                                                       +----+----+----+----+
+                                                       1x  10x 100x  1Kx 10Kx
 ```
 
-- **Near-zero overhead on safety & clinical gates.** Clean PHI checks, HLA
-  allele matching, biosecurity pre-screening, Phenopacket checks, and batch-
-  confound validation run in nanoseconds to low microseconds with **0 heap
-  allocations**, so guardrails stay invisible during interactive sessions.
-- **Interactive local scientific compute.** Cryo-EM local resolution and 3D
-  FFT, single-cell PCA/KNN, metabolic flux variability analysis (FVA), Cox
-  survival modeling, and structure validation complete locally in milliseconds
-  without spinning up external runtimes.
-- **Nearly 5× faster multi-domain verification.** Full verification across all
-  nine life-sciences harnesses dropped from ~116 s to ~24 s.
+- **60×–281× faster shared tool-call safety checks.** Output sanitization,
+  YAML scrubbing, and credential scanning now run with zero heap allocations on
+  clean text, cutting end-to-end guarded tool overhead across every mode.
+- **Near-zero overhead on domain safety & regulatory gates.** Clean PHI checks,
+  export-control and dual-use screening, TLP:RED leak detection, privilege
+  checks, financial compliance gates, and biosecurity pre-screening run in
+  nanoseconds to low microseconds on clean inputs.
+- **Stronger built-in engineering & scientific solvers (v0.3.139):**
+  - **Clinical trials:** robust Lin–Wei sandwich variance and mean-centering for
+    weighted survival analysis.
+  - **Power grid:** reactive-power (Q-limit) PV→PQ bus switching and AC optimal
+    power flow (AC-OPF) with energy, loss, and congestion pricing.
+  - **Robotics:** swept-capsule continuous collision detection (CCD) to catch
+    obstacle tunneling between waypoints.
+  - **Mobility:** OpenDRIVE clothoid spiral and parametric-polynomial road
+    geometry validation, plus exact fault-tree analysis beyond 16 cut sets.
+  - **Semiconductors:** token-based Verilog/VHDL linting and nonlinear
+    Diode/MOSFET SPICE DC operating-point and small-signal AC simulation.
+  - **Space & maritime:** full deep-space orbital propagation (GEO/HEO lunar and
+    solar resonances) and covariance-aware B-plane conjunction probability.
+  - **Quantum science:** sparse matrix-vector Lanczos eigensolving plus coherent
+    over-rotation and two-qubit ZZ-crosstalk noise channels.
+- **Hardened domain gates.** Tightened export-control normalization,
+  attack-simulation egress and exfiltration containment, citation and privilege
+  checks, and fail-closed numerical bounds across domains.
 
-<details><summary>All 9 domains — selected before / after capabilities</summary>
+<details><summary>Selected domain & middleware highlights (v0.3.138–v0.3.139)</summary>
 
-| Domain | Capability | Before → After | Memory / Alloc Shift |
+| Area | Capability | Before → After / Speedup | Notes |
 |---|---|---|---|
-| **Precision Medicine** | PRS absolute risk calibration | `7.69 ms → 749 ns` (**10,257×**) | `0 B / 0 allocs` |
-| | HLA allele matching & clean PHI gate | `12.7 µs → 35 ns` (**366×**) · `42.2 µs → 135 ns` (**314×**) | `69 / 225 → 0 allocs` |
-| **Synthetic Biology** | Biosecurity sequence screening | `5.17 ms → 6.4 µs` (**807×**) | `14 KB → 1.2 KB` |
-| | Metabolic Flux Variability Analysis (FVA) | `6.69 ms → 103 µs` (**65×**) | `8,625 → 32 allocs` |
-| **Oncology** | HIPAA Safe Harbor genomic report scrub | `26.5 ms → 46 µs` (**576×**) | `941 KB → 48 B` (`1,016 → 1`) |
-| | Univariate Cox survival (N = 500) | `6.98 ms → 36 µs` (**195×**) | `15 → 1 alloc` |
-| **Genomics** | HGVS variant extraction & Phenopacket check | `16.5 µs → 51 ns` (**325×**) · `130 µs → 581 ns` (**223×**) | `955 → 0 allocs` |
-| **Transcriptomics** | Batch-confound gate (1,000 samples) & QC | `73.2 µs → 531 ns` (**138×**) · `3.0 µs → 594 ns` (**5.1×**) | `45 → 0 allocs` · `32 → 1` |
-| **Computational Biology** | Pathway enrichment & Bonferroni MTC | `1.26 ms → 9.7 µs` (**130×**) · `16.7 ms → 167 µs` (**100×**) | `0 allocs` (enrichment) |
-| | Interval overlap & single-cell KNN / PCA | `24.3 ms → 339 µs` (**72×**) · **20×** KNN · **11×** PCA | `2,002 → 5 allocs` (KNN) |
-| **Structural Biology** | Cryo-EM local resolution (48³) & MRC float16 | `80.2 ms → 811 µs` (**99×**) · `35.1 ms → 1.1 ms` (**32×**) | `1,410 → 29 allocs` |
-| | Non-power-of-2 3D FFT (20³) | `1.43 ms → 74.5 µs` (**19×**) | `22 → 0 allocs` |
-| **Biomolecular Design** | Uncertainty check & 200-case evidence bench | `1.45 ms → 20 µs` (**74×**) · `20.3 ms → 366 µs` (**56×**) | `52.3k → 1.8k allocs` |
-| | Structure confidence validation (128 res) | `13.3 ms → 743 µs` (**17.9×**) | `112.3k → 76 allocs` |
-| **Drug Discovery** | Typed gate validation & response batch decode | `3.7 µs → 95 ns` (**39×**) · `20.3 µs → 1.3 µs` (**15.6×**) | `114 → 16 allocs` |
-| | Provenance JSON & task routing | `9.3 µs → 1.1 µs` (**8.2×**) · `119 µs → 15 µs` (**7.9×**) | `0 allocs` (routing) |
+| **Shared Tool Layer** | Guarded 50-row tool call (end-to-end) | `6.29 ms → 105 µs` (**60×**) | `53,746 → 633 allocs` |
+| | Output & YAML sanitization · secret scan | **230×** · **281×** · **185×** | `0 allocs` on clean text |
+| **Pharmacovigilance** | Clean PHI scan & language check | **1,129×** · **689×** | `0 allocs` |
+| **Trade Compliance** | 800-party transliterated & shipment screen | **921×** · **567×** | exact score parity |
+| **Legal & Compliance** | Citation extract · ESG claims · WorkIQ gate | **507×** · **323×** · **64×** | `0 allocs` on clean paths |
+| **Cybersecurity & AppSec** | YARA / ATT&CK map · CVSS · hook wiring | **299×** · **290×** · **146×** | hardened egress & TLP:RED |
+| **Healthcare & Insurance** | Claim PHI redact · wording check · loss calibration | **225×** · **232×** · **12.7×** | `0 allocs` on clean checks |
+| **Nuclear Science** | Dual-use & criticality pre-screening | **158×** · **57×** | `0 allocs` + NFKC screening |
+| **Battery Passport & Geo** | Payload lookup · schema diff · sensor lookup | **301×** · **37×** · **260×** | `0 allocs` on clean paths |
+| **Scientific & Engineering** | IRB check · 40k-bus OOD · 8,760h balance · pseudopotential | **339×** · **162×** · **62×** · **61×** | + 7 solver upgrades |
+| **Precision Medicine** | PRS risk calibration · HLA match · clean PHI gate | **10,257×** · **366×** · **314×** | `0 allocs` |
+| **Synthetic Biology** | Biosecurity sequence screening · metabolic FVA | **807×** · **65×** | `8,625 → 32 allocs` (FVA) |
+| **Oncology & Genomics** | HIPAA report scrub · HGVS extract · Phenopacket check | **576×** · **325×** · **223×** | `955 → 0 allocs` |
+| **CompBio / StructBio / RNA** | Batch gate · enrichment · Cryo-EM local res · 3D FFT | **138×** · **130×** · **99×** · **19×** | `0 allocs` on gates & FFT |
+| **Biomolecular & Drug Disc.** | Uncertainty check · confidence check · typed validation | **74×** · **17.9×** · **39×** | `112k → 76 allocs` |
 
 </details>
 
@@ -282,7 +300,7 @@ Drug Discovery        Typed gate validation         █████████�
 after optimization with numerical and safety-gate parity verified against
 reference implementations. Real-world end-to-end latency also includes disk I/O,
 external tools, and model inference. Domain checks remain decision support, not
-clinical, biosafety, or regulatory approval.*
+clinical, biosafety, legal, financial, or regulatory approval.*
 
 ## Local prediction — models beyond chat
 

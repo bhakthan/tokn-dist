@@ -4,7 +4,7 @@
 task, use tools, collaborate and check its work. Bring a cloud model or prepare
 a local setup; choose the workflows and controls your task needs.
 
-Updated for **[v0.3.115](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.115)**.
+Updated for **[v0.3.139](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.139)**.
 This is a selected product overview; use the commands below for your installed build.
 Availability depends on your platform, licence, model and installed tools.
 See [platform support](README.md#platform-support) before starting a trial.
@@ -132,28 +132,25 @@ tokn always-on --help
 Walkthroughs: [one intake agent](examples/always-on-claims-intake/README.md)
 and [two collaborating desks](examples/always-on-claims-desks/README.md).
 
-## TOKNish — a checkable receipt for agent work
+## TOKNish — verifiable contracts and checkable receipts
 
-When agents collaborate, "done" is not much to review.
-**TOKNish federation adds a checkable record to the exchange.**
+When an agent edits files, runs checks, or collaborates across workers, "done"
+is not much to review. **TOKNish adds declarative `.tokn` contracts, offline
+proof certificates, and checkable audit records.**
 
-Imagine a worker checking a code change:
+- **Declare boundaries upfront.** Write a `.tokn` contract naming allowed
+  file/command effects, typed inputs with explicit units, preservation rules,
+  and pass/hold conditions. Pass `--contract <file.tokn>` to `tokn agent-run`
+  or `tokn agent-repl` to enforce it live (opt-in; off by default).
+- **Check, prove, and verify offline.**
+  ```sh
+  tokn toknish check task.tokn                    # validate syntax, units, and effects
+  tokn toknish proof update task.tokn             # generate an offline proof certificate
+  tokn toknish proof check task.tokn              # replay the certificate with zero model calls
+  tokn toknish verify-artifact <artifact>         # independently verify emitted artifacts
+  tokn toknish audit <session-id> --gloss         # read a session audit record in plain English
+  ```
 
-| Question | What the record helps you inspect |
-|---|---|
-| What came back? | "Unit tests passed." |
-| What supports it? | A test-run log, with "integration tests not checked" left explicit |
-| Was the recorded exchange altered? | Audit checks on message integrity and, with the shared token, authentication |
-
-This is an illustration, not literal output or a claim that the answer is true.
-For a session that used TOKNish:
-
-```sh
-tokn toknish audit <session-id> --gloss
-```
-
-The command reads the existing audit record and can show a plain-English
-reading. Use `--help` for log locations and authentication options.
 Missing records and unchecked authentication are not proof of verification.
 **A clean exchange still needs correct tests and appropriate human review.**
 
@@ -334,6 +331,17 @@ Battery Passport checks. Full domain workflows require appropriate entitlement;
 some accept only synthetic or sandbox inputs. `synbio` is excluded from
 self-issued trials and requires explicit administrator approval. **A licence
 does not bypass safety gates.** Installing a skill pack does not unlock a domain.
+
+Built-in domain compute, safety/regulatory gates, and shared tool-call checks
+run natively in the single binary (optimized across all 38 domain modes in
+v0.3.138–v0.3.139), including robust Lin–Wei survival variance (`clintrial`),
+AC optimal power flow and reactive-power Q-limit switching (`grideng`),
+swept-capsule continuous collision detection (`robotics`), OpenDRIVE
+spiral/parametric road validation and exact BDD fault-tree analysis
+(`mobility`), token-based HDL linting and nonlinear SPICE DC/AC simulation
+(`semicon`), full deep-space orbital propagation and covariance-aware B-plane
+conjunction screening (`spacemarine`), and sparse Lanczos eigensolving with
+coherent and ZZ-crosstalk noise models (`quantumsci`).
 
 Outputs are decision support, not professional advice, certification or
 permission to make clinical, legal, financial or operational decisions.
