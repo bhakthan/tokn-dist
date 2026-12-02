@@ -1187,6 +1187,28 @@
       ]
     },
     {
+      "id": "freehand-coding",
+      "url": "freehand-coding/README.md",
+      "family": "build-prove",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3",
+        "git"
+      ],
+      "model": "optional",
+      "remote_calls": "optional",
+      "writes": "scratch workspace with .nospace/freehand/<session>/ transcript, logs, and audit journal",
+      "minimum_version": "0.3.143",
+      "last_verified": "2026-12-02",
+      "evidence_kind": "independent unittest pass, >12 KiB spill log, rejected + adopted audit/context-edits.jsonl digests, and --verify-after-edit refusal",
+      "next": [
+        "verified-completion",
+        "checkpoints"
+      ]
+    },
+    {
       "id": "full-stack-app",
       "url": "full-stack-app/README.md",
       "family": "build-prove",

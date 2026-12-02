@@ -1,0 +1,8 @@
+# Never commit local TOKN run state, transcripts, or credentials
+.nospace/
+.tokn/
+.env
+work/
+__pycache__/
+*.pyc
+.pytest_cache/

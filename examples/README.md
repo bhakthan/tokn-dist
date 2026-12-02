@@ -50,6 +50,7 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 | Walkthrough | What it shows | Extra requirements |
 |---|---|---|
 | [factory-evidence-tour](factory-evidence-tour/README.md) | The built-in Software Factory demo walked as an evidence chain: snapshots, signed keys, enterprise spec preflight, worktree cleanup and a receipt you check yourself | TOKN v0.3.141+, Python 3, Git; no model |
+| [freehand-coding](freehand-coding/README.md) | FreeHand community mode (`--mode freehand` / `/freehand`): ~200-word prompt, single guarded shell tool, >12 KiB spill logs, model-owned `transcript.json` editing, tamper rejection, and SHA-256 audit journal — offline deterministic tour plus live OpenAI/Anthropic/AWS Bedrock Ergo/Ollama profiles | TOKN v0.3.143+, Python 3.9+, Git; no model needed offline |
 | [migration-parity](migration-parity/README.md) | Port a small program without silently changing behaviour: record legacy outputs, verify a candidate, ratchet a known-gaps ledger, plus guided `atmchem` and `batterypass` oracles | TOKN v0.3.118+, Python 3; no model |
 | [cli-session-lab](cli-session-lab/README.md) | The CLI front door: REPL, one-shot `-p`, piped input, continue vs resume vs browsing a saved session | none offline; a model for the optional live steps |
 | [airgap-model-preflight](airgap-model-preflight/README.md) | Check what a staged local model can do with no internet: provider doctors, checksums, licence review, then an optional local run | a staged local model for the optional run |
