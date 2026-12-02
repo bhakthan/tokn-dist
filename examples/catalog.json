@@ -1050,8 +1050,8 @@
       "model": "none",
       "remote_calls": "none",
       "writes": "scratch demo repository and store",
-      "minimum_version": null,
-      "last_verified": "2026-11-22",
+      "minimum_version": "0.3.141",
+      "last_verified": "2026-12-01",
       "evidence_kind": "Factory verify JSON receipt",
       "next": [
         "rnaseq-software-factory",
@@ -2090,8 +2090,8 @@
       "model": "optional",
       "remote_calls": "optional",
       "writes": "user-owned RUN_DIR outside checkout",
-      "minimum_version": "0.3.115",
-      "last_verified": "2026-11-22",
+      "minimum_version": "0.3.141",
+      "last_verified": "2026-12-01",
       "evidence_kind": "offline grader and spec-validation JSON",
       "next": [
         "single-agent-loop",

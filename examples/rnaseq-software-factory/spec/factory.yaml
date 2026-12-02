@@ -107,7 +107,13 @@ policies:
     protected_paths: [data, golden]
   secrets: deny_read_outside_vault
   max_retries: 4
+  # Fair priority aging for queued regular items while keeping sev1/sev2 incidents prioritized.
+  aging_window: 15m
+  # Break repetitive or oscillating retry loops into a human gate after escalation tiers are tried.
+  max_identical_failures: 2
 intake:
+  # Suppress noisy recurring signals during cooldown while preserving occurrence records.
+  flapping: { window: 1h, max_recurrences: 3, cooldown: 2h }
   sources:
     - { type: local-ci, name: replayed-ci, uri: '{{INTAKE_DIR}}/ci-replay.jsonl', options: { repo: example-lab/transcriptomics-de } }
     - { type: incidents, name: staging-incidents, uri: '{{INTAKE_DIR}}/incidents.jsonl' }

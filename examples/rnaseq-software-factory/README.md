@@ -30,6 +30,7 @@ subject references. There's no real patient or lab data.
 |---|---|
 | A declarative **FactorySpec** (intent, domain invariants, gates, budgets, intake) | `spec/factory.yaml` |
 | **Mixing models per role** across frontier, open-weights and local models | `spec/models.trio.yaml`, `spec/models.hybrid.yaml` |
+| **Cognitive retries and quality escalation**: classified diagnostics, bounded test tails, prior-attempt trajectories and cross-run lessons improve retries; `implementer` steps up to the frontier model only after a quality gate fails, while `max_identical_failures` stops repetitive loops for human steering | `spec/models.hybrid.yaml`, `spec/factory.yaml` |
 | **Decision models** as typed gate checks, not free-text opinions | `decision:` under the review gate, and `decisions:` in the models files |
 | **Human gates**: prod release and oversized changes | `--approve-prod`, `--approve-blast-radius` |
 | The **continuous loop**: telemetry becomes the next work item | the second loop, after v1 reaches prod |
@@ -40,7 +41,7 @@ subject references. There's no real patient or lab data.
 
 | Profile | Needs | Cost |
 |---|---|---|
-| `offline` | Python 3.10+, `numpy pandas scipy pytest`; Git and TOKN v0.3.115+ for spec validation | none, with no model calls |
+| `offline` | Python 3.10+, `numpy pandas scipy pytest`; Git and TOKN v0.3.141+ for spec validation | none, with no model calls |
 | `trio` | Git, TOKN, PyYAML and the offline Python packages, plus an Anthropic key (Opus), an Azure OpenAI deployment (gpt-6-astra), a decision-model backend, and a TOKN **trial or licence** | Use a model capable of the required tool calls; provider charges and number of turns depend on the run. A missing/failed tool result is unassessed, not a pass. |
 | `hybrid` | the trio requirements, plus a Hugging Face token (open-weights coder) and a local [Ollama](https://ollama.com) with one pulled coder model | frontier roles billed; local roles free |
 | `c2s-hybrid` (optional showcase on `trio`/`hybrid`) | hybrid requirements plus a loopback server, or llama.cpp `llama-server` and a C2S-Scale GGUF (2B Q4_K_M is about 1.6 GB and runs on CPU) | local inference; provider roles still billed |
@@ -55,7 +56,7 @@ Install the Python packages:
 python -m pip install numpy pandas scipy pytest pyyaml
 ```
 
-Download `tokn` v0.3.115 or newer from
+Download `tokn` v0.3.141 or newer from
 [Releases](https://github.com/bhakthan/tokn-dist/releases). Put it on `PATH`,
 drop it in this folder, or pass `--tokn <path>`. `run.py` checks for every
 dependency before it starts. If something is missing, it lists all the gaps at
@@ -195,6 +196,8 @@ models:
       env: hf
       fallback:
         - { provider: ollama, model: '{{OLLAMA_MODEL}}', env: ollama-local }
+      escalate_to:
+        - { provider: anthropic, model: '{{OPUS_MODEL}}', env: anthropic-gateway }
     reviewer:    { provider: azure-openai, model: '{{ASTRA_MODEL}}', env: azure-astra }
     test:        { provider: ollama, model: '{{OLLAMA_MODEL}}', env: ollama-local, data_boundary: local }
     observer:    { provider: ollama, model: '{{OLLAMA_MODEL}}', env: ollama-local, data_boundary: local }
@@ -423,12 +426,24 @@ Inspect a run yourself from the `seed/` directory:
 tokn factory status --json      # items, stage, state, retries, spend
 tokn factory events --json      # the full audit trail (JSON Lines)
 tokn factory verify --json      # re-check the chain, blobs and gate semantics
+tokn factory snapshot --json           # fast startup checkpoint
+tokn factory snapshot --status --json  # inspect checkpoint status
+tokn factory rollback <item-id> --env staging --reason "..."  # requires rollback_command
+tokn factory gc --delete-branches       # reclaim completed-item worktrees
 ```
 
-### Results: offline profile (observed)
+Snapshots accelerate startup, and `verify` detects truncation or an incomplete
+checkpoint. Cognitive retries carry classified diagnostics, bounded test-output
+tails, prior-attempt trajectories and cross-run lessons into later attempts.
+In the hybrid profile, `implementer` uses `fallback` for availability failures
+without touching the workspace; after a quality-gate failure, `escalate_to`
+steps up to the frontier model. Repetitive failures hit `max_identical_failures`
+and stop for human steering.
+
+### Results: offline profile (observed with `tokn v0.3.141`)
 
 Run: `python run.py --profile offline --tokn <path-to-tokn>` (no keys or network).
-Spec validation needs `tokn` v0.3.115 or later. Artifacts land in the printed
+Spec validation needs `tokn` v0.3.141 or later. Artifacts land in the printed
 `RUN_DIR` under `~/tokn-runs/rnaseq-software-factory/` by default.
 
 | Check | Result | Artifact |
@@ -468,6 +483,15 @@ decision records or agent commits. A `trio` or `hybrid` run produces them. Per s
   question, the `test.thresholds`, `blast_radius` and `budget`.
 - **Your own approvers:** list them in `release.prod.approvers`. Spec changes
   and prod releases always stop for a human.
+- **Signed multi-principal approvals:** generate a key for every approver with
+  `tokn factory keys gen --actor <name>`, set
+  `policies.inbox_auth.mode: signed`, provide `TOKN_FACTORY_SIGNING_KEY`, and
+  inspect the approval with `tokn factory keys receipt <id>`.
+- **Container-isolated write roles:** set `policies.sandbox.backend: container`
+  with `require_isolated_write: true` for unattended or team-run write access.
+- **Additional intake signals:** bind `type: pr-reviews` and `type: alerts`
+  sources; `intake.flapping` suppresses recurrent noise during its cooldown
+  while retaining occurrence records.
 
 ## Cleanup
 

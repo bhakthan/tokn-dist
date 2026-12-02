@@ -16,8 +16,12 @@ models:
       provider: huggingface
       model: '{{HF_CODER_MODEL}}'
       env: hf
+      # fallback switches models on availability failures while the workspace is untouched;
+      # escalate_to steps up to the frontier model only after a quality gate fails.
       fallback:
         - { provider: ollama, model: '{{OLLAMA_MODEL}}', env: ollama-local }
+      escalate_to:
+        - { provider: anthropic, model: '{{OPUS_MODEL}}', env: anthropic-gateway }
     reviewer:  { provider: azure-openai, model: '{{ASTRA_MODEL}}', env: azure-astra }
     test:      { provider: ollama, model: '{{OLLAMA_MODEL}}', env: ollama-local, data_boundary: local }
     release:   { provider: azure-openai, model: '{{ASTRA_MODEL}}', env: azure-astra }

@@ -1,0 +1,2 @@
+{"status":"firing","alertname":"HighCheckoutLatency","severity":"critical","labels":{"service":"checkout","env":"staging"},"summary":"p99 checkout latency exceeded 500ms"}
+{"status":"resolved","alertname":"TransientCacheMiss","severity":"warning"}

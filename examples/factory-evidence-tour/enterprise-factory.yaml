@@ -1,0 +1,84 @@
+apiVersion: factory/v1
+name: sample-enterprise-factory
+intent: |
+  Turn synthetic pull-request feedback and staging alerts into small,
+  reviewed, tested, and auditable changes to a sample service.
+domain:
+  invariants:
+    - "checkout latency alerts must include a service label and a deployment environment"
+    - "a rejected pull request must have a regression test before it can reach release"
+pipeline:
+  stages: [refine, design, implement, review, test, release]
+  gates:
+    review:
+      min_reviewer_score: 0.85
+    test:
+      command: "python --version"
+      timeout: 5m
+    release:
+      staging:
+        approval: auto
+        command: "git --version"
+        verify_command: "git --version"
+        rollback_command: "git --version"
+        auto_rollback_on_verify_fail: true
+      prod:
+        approval: human
+        approvers: [alice]
+        command: "git --version"
+        reconcile_command: "git --version"
+        rollback_command: "git --version"
+policies:
+  budget: { per_run_tokens: 400000, per_item_usd: 10, daily_usd: 50, warn_at: 0.8 }
+  blast_radius:
+    max_files_per_change: 10
+    max_lines_per_change: 500
+    protected_paths: [enterprise-factory.yaml]
+  secrets: deny_read_outside_vault
+  max_retries: 3
+  aging_window: 15m
+  max_identical_failures: 2
+  sandbox:
+    backend: container
+    image: tokn-worker:latest
+    require_isolated_write: true
+    memory_mb: 2048
+    cpus: 2
+  inbox_auth:
+    mode: signed
+    max_command_ttl: 30m
+    approver_keys:
+      # Example public key only — replace with your own from 'tokn factory keys gen --actor alice'
+      alice: "y1bJhpLHSPQ3njL3XwwcmVM0WUQAiQgoWmpeOZkOpzo="
+intake:
+  sources:
+    - type: pr-reviews
+      name: pr-feedback
+      uri: sample-pr-reviews.jsonl
+      options: { replay: "true" }
+    - type: alerts
+      name: staging-alerts
+      uri: sample-alerts.jsonl
+      options: { min_severity: sev2 }
+  flapping:
+    window: 1h
+    max_recurrences: 2
+    cooldown: 2h
+models:
+  default:
+    provider: ollama
+    model: "qwen3:8b"
+    data_boundary: local
+  roles:
+    implementer:
+      provider: ollama
+      model: "qwen3:8b"
+      data_boundary: local
+      escalate_to:
+        - provider: ollama
+          model: "qwen3:32b"
+  decisions:
+    observer_triage:
+      backend: local
+    draft_check:
+      backend: local
