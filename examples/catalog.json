@@ -1253,6 +1253,27 @@
       ]
     },
     {
+      "id": "gemini-multimodal-decisions",
+      "url": "gemini-multimodal-decisions/README.md",
+      "family": "integration",
+      "level": "guided",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "gemini-api-key"
+      ],
+      "model": "optional",
+      "remote_calls": "provider",
+      "writes": "optional local session logs under .nospace or .tokn",
+      "minimum_version": "0.3.145",
+      "last_verified": "2026-12-03",
+      "evidence_kind": "calibrated media score/choice/noul JSON with SHA-256 media digest and per-modality tokens",
+      "next": [
+        "decisions-api",
+        "gemini-api"
+      ]
+    },
+    {
       "id": "geospatial",
       "url": "geospatial/README.md",
       "family": "domain",
@@ -1894,6 +1915,26 @@
       ]
     },
     {
+      "id": "post-quantum-attestation",
+      "url": "post-quantum-attestation/README.md",
+      "family": "model-safety",
+      "level": "worked",
+      "tier": "community",
+      "requires": [
+        "tokn"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "scratch op.key, op.key.pub, and ephemeral org pack outside git",
+      "minimum_version": "0.3.145",
+      "last_verified": "2026-12-03",
+      "evidence_kind": "canonical body hash, hybrid PQC signature JSON, and rejected Ed25519 downgrade check",
+      "next": [
+        "delegation-and-signoff",
+        "claim-scrub"
+      ]
+    },
+    {
       "id": "postgresql-auto-ontology",
       "url": "postgresql-auto-ontology/README.md",
       "family": "knowledge",
@@ -2426,6 +2467,26 @@
       "next": [
         "solution-graphs",
         "single-agent-loop"
+      ]
+    },
+    {
+      "id": "terminal-mission-control",
+      "url": "terminal-mission-control/README.md",
+      "family": "start",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn"
+      ],
+      "model": "optional",
+      "remote_calls": "optional",
+      "writes": "scratch .tokn/playgrounds/*.html and optional REPL session state",
+      "minimum_version": "0.3.145",
+      "last_verified": "2026-12-03",
+      "evidence_kind": "TopBar/Mission Control/theme inspection and standalone HTML playground export",
+      "next": [
+        "cli-session-lab",
+        "loops-and-ship-ready"
       ]
     },
     {

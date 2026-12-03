@@ -1,0 +1,7 @@
+# Never commit private keys, local TOKN run state, or credentials
+.nospace/
+.tokn/
+.env
+work/
+*.key
+*.key.pub

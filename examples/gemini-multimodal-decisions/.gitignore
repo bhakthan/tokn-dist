@@ -1,0 +1,5 @@
+# Never commit local TOKN run state, credentials, or scratch outputs
+.nospace/
+.tokn/
+.env
+work/

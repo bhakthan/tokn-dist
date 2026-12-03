@@ -1,0 +1,52 @@
+{
+  "schema": "tokn-dist.gemini-media-rubrics/1",
+  "model": "gemini-decision-1",
+  "inline_limit_bytes": 20971520,
+  "supported_modalities": {
+    "video": [".mp4", ".mov", ".webm", ".avi", ".mpeg", ".wmv", ".flv", ".3gp"],
+    "audio": [".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".opus", ".aiff"],
+    "image": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", ".heic", ".heif"],
+    "document": [".pdf"]
+  },
+  "rubrics": [
+    {
+      "id": "video-walkthrough-qa",
+      "mode": "score",
+      "media_example": "demo.mp4",
+      "resolution": "medium",
+      "task": "Evaluate walkthrough clarity, audio legibility, and pacing for a developer onboarding video",
+      "levels": [
+        "0:Unusable - severe audio/video corruption or wrong topic",
+        "1:Poor - rushed pacing, unreadable code/UI, or unclear narrative",
+        "2:Acceptable - key workflow visible with minor pacing or framing rough spots",
+        "3:Strong - clear narration, legible UI transitions, well-paced",
+        "4:Excellent - publication-ready pacing, crisp legibility, cohesive walkthrough"
+      ],
+      "repl_command": "/decide-media score demo.mp4 --resolution medium --levels \"0:Unusable,1:Poor,2:Acceptable,3:Strong,4:Excellent\" --task \"Evaluate walkthrough clarity and pacing\"",
+      "cli_command": "tokn system-one media --media demo.mp4 --mode score --resolution medium --levels \"0:Unusable,1:Poor,2:Acceptable,3:Strong,4:Excellent\" --task \"Evaluate walkthrough clarity and pacing\""
+    },
+    {
+      "id": "support-call-triage",
+      "mode": "choice",
+      "media_example": "call.wav",
+      "task": "Route a customer support call recording based on resolution completeness, customer sentiment, and follow-up commitments",
+      "choices": {
+        "resolved": "Caller's issue was fully resolved with clear confirmation and no pending actions",
+        "escalate": "Unresolved defect, compliance concern, billing dispute, or high frustration requiring supervisor review",
+        "callback": "Agent promised a follow-up update or ticket verification callback"
+      },
+      "repl_command": "/decide-media choice call.wav --choices resolved,escalate,callback --task \"Route customer support call\"",
+      "cli_command": "tokn system-one media --media call.wav --mode choice --choices \"resolved=Issue resolved,escalate=Needs supervisor escalation,callback=Needs promised callback\" --task \"Route customer support call\""
+    },
+    {
+      "id": "lecture-audio-qc",
+      "mode": "check",
+      "media_example": "lecture.mp3",
+      "task": "Audio is free of clipping, dropouts, and distracting background noise",
+      "true_description": "Clean speech intelligibility with no sustained clipping, hum, or dropouts",
+      "false_description": "Contains clipping distortion, dead air dropouts, or distracting background noise",
+      "repl_command": "/decide-media check lecture.mp3 --task \"Audio is free of clipping and background noise\"",
+      "cli_command": "tokn system-one media --media lecture.mp3 --mode check --task \"Audio is free of clipping and background noise\" --true \"Clean speech\" --false \"Clipping or noisy\""
+    }
+  ]
+}

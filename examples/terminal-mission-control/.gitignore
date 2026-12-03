@@ -1,0 +1,7 @@
+# Never commit local TOKN run state, transcripts, generated playgrounds, or credentials
+.nospace/
+.tokn/
+.env
+work/
+my-playground.html
+custom-playground.html
