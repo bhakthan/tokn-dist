@@ -1,0 +1,19 @@
+{
+  "dataset_ref": {
+    "id": "synthetic-mini-cns",
+    "version": "v1.0",
+    "materialization": "mat-2026-11-02",
+    "sha256": "9401113eebceb094acc6502973c421b2d0c5df8a67414c0d5d3e33c715893aa9"
+  },
+  "fragments": [
+    { "id": "900000000000000101", "synaptic_degree": 412, "downstream_reach": 36, "autoproof_ready": true, "reviewed": false },
+    { "id": "900000000000000102", "synaptic_degree": 188, "downstream_reach": 9, "autoproof_ready": false, "reviewed": false },
+    { "id": "900000000000000103", "synaptic_degree": 131, "downstream_reach": 22, "autoproof_ready": false, "reviewed": true },
+    { "id": "900000000000000104", "synaptic_degree": 96, "downstream_reach": 4, "autoproof_ready": false, "reviewed": false },
+    { "id": "900000000000000105", "synaptic_degree": 240, "downstream_reach": 15, "autoproof_ready": true, "reviewed": false },
+    { "id": "900000000000000106", "synaptic_degree": 55, "downstream_reach": 2, "autoproof_ready": true, "reviewed": false },
+    { "id": "900000000000000107", "synaptic_degree": 22, "downstream_reach": 1, "autoproof_ready": false, "reviewed": false }
+  ],
+  "min_synapses": 120,
+  "autoproof_min": 40
+}

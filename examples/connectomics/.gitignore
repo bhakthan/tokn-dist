@@ -1,0 +1,12 @@
+# Runtime output from this walkthrough; never commit it.
+.env
+.nospace/
+.tokn/
+work/
+scratch/
+checkpoints/
+provenance*.json
+neuroglancer-state*.json
+*.key
+*.pem
+__pycache__/

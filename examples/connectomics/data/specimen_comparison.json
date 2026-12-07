@@ -1,0 +1,70 @@
+{
+  "pairs": [
+    {
+      "edge_id": "AOTU-A->AOTU-B",
+      "observations_a": [
+        { "specimen_id": "SPC-M01", "hemisphere": "L", "synapses": 62 },
+        { "specimen_id": "SPC-M01", "hemisphere": "R", "synapses": 58 },
+        { "specimen_id": "SPC-M02", "hemisphere": "L", "synapses": 66 },
+        { "specimen_id": "SPC-M02", "hemisphere": "R", "synapses": 60 }
+      ],
+      "observations_b": [
+        { "specimen_id": "SPC-F01", "hemisphere": "L", "synapses": 41 },
+        { "specimen_id": "SPC-F01", "hemisphere": "R", "synapses": 44 },
+        { "specimen_id": "SPC-F02", "hemisphere": "L", "synapses": 38 },
+        { "specimen_id": "SPC-F02", "hemisphere": "R", "synapses": 40 }
+      ],
+      "bilateral_consistent": true
+    },
+    {
+      "edge_id": "single-animal-pair",
+      "observations_a": [
+        { "specimen_id": "SPC-M03", "hemisphere": "L", "synapses": 120 },
+        { "specimen_id": "SPC-M03", "hemisphere": "R", "synapses": 125 }
+      ],
+      "observations_b": [
+        { "specimen_id": "SPC-F03", "hemisphere": "L", "synapses": 15 },
+        { "specimen_id": "SPC-F03", "hemisphere": "R", "synapses": 18 }
+      ],
+      "bilateral_consistent": true
+    },
+    {
+      "edge_id": "AOTU-A->AOTU-D",
+      "observations_a": [
+        { "specimen_id": "SPC-M04", "hemisphere": "L", "synapses": 71 },
+        { "specimen_id": "SPC-M04", "hemisphere": "R", "synapses": 69 },
+        { "specimen_id": "SPC-M05", "hemisphere": "L", "synapses": 74 },
+        { "specimen_id": "SPC-M05", "hemisphere": "R", "synapses": 72 },
+        { "specimen_id": "SPC-M06", "hemisphere": "L", "synapses": 70 },
+        { "specimen_id": "SPC-M06", "hemisphere": "R", "synapses": 73 }
+      ],
+      "observations_b": [
+        { "specimen_id": "SPC-F04", "hemisphere": "L", "synapses": 36 },
+        { "specimen_id": "SPC-F04", "hemisphere": "R", "synapses": 34 },
+        { "specimen_id": "SPC-F05", "hemisphere": "L", "synapses": 33 },
+        { "specimen_id": "SPC-F05", "hemisphere": "R", "synapses": 35 },
+        { "specimen_id": "SPC-F06", "hemisphere": "L", "synapses": 35 },
+        { "specimen_id": "SPC-F06", "hemisphere": "R", "synapses": 34 }
+      ],
+      "bilateral_consistent": true
+    },
+    {
+      "edge_id": "sparse-edge",
+      "observations_a": [
+        { "specimen_id": "SPC-M01", "synapses": 3 },
+        { "specimen_id": "SPC-M02", "synapses": 2 }
+      ],
+      "observations_b": [
+        { "specimen_id": "SPC-F01", "synapses": 4 },
+        { "specimen_id": "SPC-F02", "synapses": 1 }
+      ]
+    }
+  ],
+  "options": {
+    "dataset_a": { "id": "synthetic-male-cns", "version": "v1.0" },
+    "dataset_b": { "id": "synthetic-flywire-like", "version": "v1.0" },
+    "preset": "male-cns_vs_flywire",
+    "sex_metadata_verified": true,
+    "bilateral_consistent": true
+  }
+}

@@ -89,6 +89,7 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 | [lead-advancement](lead-advancement/README.md) | Hit-to-lead advancement triage for six compounds in a kinase series | trial, optional Python deps |
 | [mission-compliance](mission-compliance/README.md) | Pre-pass go/no-go for a five-satellite LEO constellation: orbit, link margin, debris disposal | trial |
 | [neuro-recording-qc](neuro-recording-qc/README.md) | Data-quality and ethics review of six recordings before a group analysis | trial, optional Python deps |
+| [connectomics](connectomics/README.md) | Synthetic mini-connectome from segmentation QC to a receipt-gated release, then circuit, comparison, and functional-claim gates | trial; the `/conn-*` steps need no model, the agent steps need one |
 | [rnaseq-qc](rnaseq-qc/README.md) | RNA-seq library QC gate before differential expression, including batch confounding | trial |
 | [well-work-orders](well-work-orders/README.md) | Pre-job safety and design review for six pad work orders | trial |
 | [wgs-report-readiness](wgs-report-readiness/README.md) | WGS run QC and report-readiness review for six samples, including consent | trial |

@@ -1,0 +1,14 @@
+# Synthetic mini-connectome neuron. Illustrative geometry, not a reconstruction.
+# Columns: id type x y z radius parent
+# Coordinates are expanded-frame micrometres; physical = coordinate / expansion_factor (4.0 in this walkthrough).
+# Soma is multipoint (ids 1 and 2 both type 1): one biological soma.
+# Neurite type is left generic (3) on purpose: compartment polarity comes from synapse flow, not from the label.
+1 1 0.0 0.0 0.0 6.0 -1  # soma sample 1 (root)
+2 1 8.0 0.0 0.0 6.0 1   # soma sample 2
+3 3 24.0 0.0 0.0 1.5 2
+4 3 48.0 6.0 0.0 1.4 3  # branch point
+5 3 72.0 12.0 0.0 1.3 4
+6 3 96.0 12.0 0.0 1.2 5 # bifurcation: children 7 and 8
+7 3 120.0 24.0 0.0 1.1 6 # distal terminal (about 6.7 um physical, kept)
+8 3 100.0 -2.0 0.0 0.9 6 # short terminal twig (about 3.6 um physical, pruned)
+9 3 72.0 -18.0 0.0 1.2 4 # second terminal branch (about 8.5 um physical, kept)

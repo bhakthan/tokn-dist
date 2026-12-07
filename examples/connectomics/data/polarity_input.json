@@ -1,0 +1,30 @@
+{
+  "neuron_id": "900000000000000001",
+  "nodes": [
+    { "id": 1, "type": 1, "x": 0.0, "y": 0.0, "z": 0.0, "radius": 1.5, "parent": -1 },
+    { "id": 2, "type": 1, "x": 2.0, "y": 0.0, "z": 0.0, "radius": 1.5, "parent": 1 },
+    { "id": 3, "type": 3, "x": 6.0, "y": 0.0, "z": 0.0, "radius": 0.375, "parent": 2 },
+    { "id": 4, "type": 3, "x": 12.0, "y": 1.5, "z": 0.0, "radius": 0.35, "parent": 3 },
+    { "id": 5, "type": 3, "x": 18.0, "y": 3.0, "z": 0.0, "radius": 0.325, "parent": 4 },
+    { "id": 6, "type": 3, "x": 24.0, "y": 3.0, "z": 0.0, "radius": 0.3, "parent": 5 },
+    { "id": 7, "type": 3, "x": 30.0, "y": 6.0, "z": 0.0, "radius": 0.275, "parent": 6 },
+    { "id": 8, "type": 3, "x": 25.0, "y": -0.5, "z": 0.0, "radius": 0.225, "parent": 6 },
+    { "id": 9, "type": 3, "x": 18.0, "y": -4.5, "z": 0.0, "radius": 0.3, "parent": 4 }
+  ],
+  "synapses": [
+    { "node_id": 1, "input_count": 1 },
+    { "node_id": 3, "input_count": 2 },
+    { "node_id": 4, "input_count": 1 },
+    { "node_id": 5, "output_count": 4 },
+    { "node_id": 6, "output_count": 6 },
+    { "node_id": 7, "output_count": 9 },
+    { "node_id": 8, "output_count": 8 },
+    { "node_id": 9, "input_count": 17, "output_count": 1 }
+  ],
+  "contacts": [
+    { "id": "c-01", "pre_neuron_id": "900000000000000001", "pre_node_id": 7, "post_neuron_id": "900000000000000003", "post_node_id": 12, "weight": 9 }
+  ],
+  "partner_compartments": {
+    "900000000000000003": { "12": "dendrite" }
+  }
+}

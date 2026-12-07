@@ -1759,6 +1759,27 @@
       ]
     },
     {
+      "id": "connectomics",
+      "url": "connectomics/README.md",
+      "family": "domain",
+      "level": "guided",
+      "tier": "trial",
+      "requires": [
+        "tokn",
+        "trial"
+      ],
+      "model": "optional",
+      "remote_calls": "optional",
+      "writes": "scratch .nospace state; provenance only when you ask for it",
+      "minimum_version": "0.3.150",
+      "last_verified": null,
+      "evidence_kind": "receipt-backed gate outcomes and deterministic tool results",
+      "next": [
+        "neuro-recording-qc",
+        "structural-biology"
+      ]
+    },
+    {
       "id": "oncology-governance",
       "url": "oncology-governance/README.md",
       "family": "domain",

@@ -1,0 +1,23 @@
+{
+  "dataset_id": "synthetic-mini-cns",
+  "dataset_source_uri": "https://storage.example.org/synthetic-mini-cns/versions/v1.0/9401113eebceb094acc6502973c421b2d0c5df8a67414c0d5d3e33c715893aa9/segmentation",
+  "dataset_version": "v1.0",
+  "materialization_tag": "mat-2026-11-02",
+  "source_sha256": "9401113eebceb094acc6502973c421b2d0c5df8a67414c0d5d3e33c715893aa9",
+  "voxel_nm": [8, 8, 8],
+  "position": [512, 384, 96],
+  "dimensions": [1024, 1024, 256],
+  "selected_segments": ["900000000000000001", "900000000000000002", "9007199254740993", "18446744073709551615"],
+  "cut_point_annotations": [
+    { "id": "cut-001", "label": "proposed split (human review)", "position": [512, 384, 96], "kind": "split_candidate" }
+  ],
+  "additional_layers": [
+    {
+      "name": "em",
+      "type": "image",
+      "source_uri": "https://storage.example.org/synthetic-mini-cns/versions/v1.0/190595445fe0d0605426864e90388fa2c88175aecf14413076ce8e8a6f42d0cb/em",
+      "version": "v1.0",
+      "sha256": "190595445fe0d0605426864e90388fa2c88175aecf14413076ce8e8a6f42d0cb"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_ref": {
+    "id": "synthetic-mini-cns",
+    "version": "v1.0",
+    "materialization": "mat-2026-11-02",
+    "sha256": "9401113eebceb094acc6502973c421b2d0c5df8a67414c0d5d3e33c715893aa9"
+  },
+  "nodes": [
+    { "id": "900000000000000001", "soma_count": 1 },
+    { "id": "900000000000000002", "soma_count": 1 },
+    { "id": "900000000000000003", "soma_count": 1 },
+    { "id": "900000000000000004", "soma_count": 0, "orphan_fragment": true }
+  ],
+  "edges": [
+    { "pre": "900000000000000001", "post": "900000000000000002", "polarity": "pre_to_post", "pre_compartment": "axon", "post_compartment": "dendrite", "weight_proxy": "synapse_count" },
+    { "pre": "900000000000000001", "post": "900000000000000003", "polarity": "pre_to_post", "pre_compartment": "axon", "post_compartment": "dendrite", "weight_proxy": "synapse_count" },
+    { "pre": "900000000000000002", "post": "900000000000000003", "polarity": "pre_to_post", "pre_compartment": "axon", "post_compartment": "dendrite", "weight_proxy": "synapse_count" },
+    { "pre": "900000000000000003", "post": "900000000000000003", "polarity": "pre_to_post", "pre_compartment": "axon", "post_compartment": "dendrite", "weight_proxy": "synapse_count" },
+    { "pre": "900000000000000001", "post": "900000000000000004", "polarity": "pre_to_post", "pre_compartment": "axon", "post_compartment": "unassigned", "weight_proxy": "synapse_count" }
+  ],
+  "presyn_completeness": 0.93,
+  "postsyn_completeness": 0.42,
+  "connection_completeness": 0.4,
+  "residual_error_estimate": 0.03,
+  "modality_supports_gap_junctions": false
+}
