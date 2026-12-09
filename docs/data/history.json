@@ -623,6 +623,10 @@
     "2026-12-07": {
       "count": 7,
       "uniques": 5
+    },
+    "2026-12-08": {
+      "count": 36,
+      "uniques": 15
     }
   },
   "downloads_daily": {
@@ -767,7 +771,8 @@
     "2026-12-05": 21,
     "2026-12-06": 13,
     "2026-12-07": 22,
-    "2026-12-08": 0
+    "2026-12-08": 0,
+    "2026-12-09": 32
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2465,95 +2470,23 @@
         "tokn_windows_amd64.exe": 14
       },
       "total": 1425
+    },
+    "2026-12-09": {
+      "assets": {
+        "SHA256SUMS": 15,
+        "SHA256SUMS.sig": 15,
+        "tokn_darwin_amd64": 11,
+        "tokn_darwin_arm64": 15,
+        "tokn_linux_amd64": 15,
+        "tokn_linux_arm64": 12,
+        "tokn_windows_amd64.exe": 15
+      },
+      "total": 1457
     }
   },
   "downloads_state_v2": {
-    "banked": 1334,
+    "banked": 1359,
     "keys": {
-      "v0.3.143/SHA256SUMS": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.143/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.143/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.143/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.143/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.143/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.143/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/SHA256SUMS": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.144/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.145/SHA256SUMS": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.145/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.145/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.145/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.145/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.145/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.145/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
       "v0.3.146/SHA256SUMS": {
         "carry": 0,
         "last": 1
@@ -2736,7 +2669,7 @@
       },
       "v0.3.152/tokn_darwin_arm64": {
         "carry": 0,
-        "last": 3
+        "last": 4
       },
       "v0.3.152/tokn_linux_amd64": {
         "carry": 0,
@@ -2749,18 +2682,102 @@
       "v0.3.152/tokn_windows_amd64.exe": {
         "carry": 0,
         "last": 3
+      },
+      "v0.3.153/SHA256SUMS": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.153/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.153/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.153/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.153/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.153/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.153/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.154/SHA256SUMS": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.154/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.154/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.154/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.154/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.154/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.154/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/SHA256SUMS": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.155/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
       }
     }
   },
   "paths": [
     {
-      "count": 53,
+      "count": 59,
       "path": "/bhakthan/tokn-dist",
       "title": "Overview",
       "uniques": 3
     },
     {
-      "count": 17,
+      "count": 14,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
@@ -2772,7 +2789,7 @@
       "uniques": 1
     },
     {
-      "count": 9,
+      "count": 8,
       "path": "/bhakthan/tokn-dist/pulse",
       "title": "/pulse",
       "uniques": 1
@@ -2785,8 +2802,14 @@
     },
     {
       "count": 5,
-      "path": "/bhakthan/tokn-dist/tree/main",
-      "title": "/tree/main",
+      "path": "/bhakthan/tokn-dist/actions",
+      "title": "/actions",
+      "uniques": 1
+    },
+    {
+      "count": 5,
+      "path": "/bhakthan/tokn-dist/releases/tag/v0.3.152",
+      "title": "/releases/tag/v0.3.152",
       "uniques": 1
     },
     {
@@ -2803,14 +2826,8 @@
     },
     {
       "count": 4,
-      "path": "/bhakthan/tokn-dist/tree/main/examples/connectomics",
-      "title": "/tree/main/examples/connectomics",
-      "uniques": 1
-    },
-    {
-      "count": 3,
-      "path": "/bhakthan/tokn-dist/tree/main/examples/biomolecular-modeling/programmable-design",
-      "title": "/tree/main/examples/biomolecular-modeling/programmable-design",
+      "path": "/bhakthan/tokn-dist/actions/runs/48132881438",
+      "title": "/actions/runs/48132881438",
       "uniques": 1
     }
   ],
@@ -2832,7 +2849,7 @@
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-08T18:40:21.749697+00:00",
+  "updated_at": "2026-12-09T21:13:07.310078+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3456,6 +3473,10 @@
     },
     "2026-12-07": {
       "count": 23,
+      "uniques": 1
+    },
+    "2026-12-08": {
+      "count": 29,
       "uniques": 1
     }
   }
