@@ -57,7 +57,7 @@ python -m pip install numpy pandas scipy pytest pyyaml
 ```
 
 Download `tokn` v0.3.141 or newer from
-[Releases](https://github.com/bhakthan/tokn-dist/releases). Put it on `PATH`,
+[Latest release](https://github.com/bhakthan/tokn-dist/releases/latest). Put it on `PATH`,
 drop it in this folder, or pass `--tokn <path>`. `run.py` checks for every
 dependency before it starts. If something is missing, it lists all the gaps at
 once with install commands for your OS.

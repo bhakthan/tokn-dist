@@ -16,7 +16,7 @@ $here = $PSScriptRoot
 # Preflight: every dependency this flow needs, reported together.
 $missing = @()
 if (-not (Get-Command tokn -ErrorAction SilentlyContinue)) {
-    $missing += 'tokn   - builds the server. Install: https://github.com/bhakthan/tokn-dist/releases (put tokn on PATH)'
+    $missing += 'tokn   - builds the server. Install: https://github.com/bhakthan/tokn-dist/releases/latest (put tokn on PATH)'
 }
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
     $missing += 'python - runs the data generator, the server and check.py. Install Python 3.10+: winget install Python.Python.3.12'

@@ -4,7 +4,8 @@
 task, use tools, collaborate and check its work. Bring a cloud model or prepare
 a local setup; choose the workflows and controls your task needs.
 
-Updated for **[v0.3.139](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.139)**.
+Updated for **v0.3.139**. Get current binaries from the
+[latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 This is a selected product overview; use the commands below for your installed build.
 Availability depends on your platform, licence, model and installed tools.
 See [platform support](README.md#platform-support) before starting a trial.

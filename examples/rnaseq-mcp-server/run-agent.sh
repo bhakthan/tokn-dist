@@ -11,7 +11,7 @@ MAX_STEPS="${MAX_STEPS:-40}"
 
 # Preflight: every dependency this flow needs, reported together.
 missing=()
-command -v tokn >/dev/null 2>&1 || missing+=("tokn    - builds the server. Install: https://github.com/bhakthan/tokn-dist/releases (put tokn on PATH)")
+command -v tokn >/dev/null 2>&1 || missing+=("tokn    - builds the server. Install: https://github.com/bhakthan/tokn-dist/releases/latest (put tokn on PATH)")
 command -v python3 >/dev/null 2>&1 || missing+=("python3 - runs the data generator, the server and check.py. Install Python 3.10+ (macOS: brew install python; Debian/Ubuntu: sudo apt install python3)")
 if [ ${#missing[@]} -gt 0 ]; then
   printf 'Missing dependencies:\n'; printf '  %s\n' "${missing[@]}"; exit 2

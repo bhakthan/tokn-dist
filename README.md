@@ -99,7 +99,8 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **[v0.3.139](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.139)**.
+Updated for **v0.3.139**. Get current binaries from the
+[latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
 - **Faster built-in compute, safety gates, and tool checks across all 38 domain
@@ -418,18 +419,21 @@ Grab the latest build for your platform from the
 
 | OS | Architecture | File |
 |----|--------------|------|
-| Windows | x64 | `tokn_windows_amd64.exe` |
-| macOS | Apple Silicon | `tokn_darwin_arm64` |
-| macOS | Intel | `tokn_darwin_amd64` |
-| Linux | x86_64 | `tokn_linux_amd64` |
-| Linux | arm64 | `tokn_linux_arm64` |
+| Windows | x64 | [tokn_windows_amd64.exe](https://github.com/bhakthan/tokn-dist/releases/latest/download/tokn_windows_amd64.exe) |
+| macOS | Apple Silicon | [tokn_darwin_arm64](https://github.com/bhakthan/tokn-dist/releases/latest/download/tokn_darwin_arm64) |
+| macOS | Intel | [tokn_darwin_amd64](https://github.com/bhakthan/tokn-dist/releases/latest/download/tokn_darwin_amd64) |
+| Linux | x86_64 | [tokn_linux_amd64](https://github.com/bhakthan/tokn-dist/releases/latest/download/tokn_linux_amd64) |
+| Linux | arm64 | [tokn_linux_arm64](https://github.com/bhakthan/tokn-dist/releases/latest/download/tokn_linux_arm64) |
 
-Every release also publishes **`SHA256SUMS`** and **`SHA256SUMS.sig`**. Download
+Every release also publishes **[SHA256SUMS](https://github.com/bhakthan/tokn-dist/releases/latest/download/SHA256SUMS)**
+and **[SHA256SUMS.sig](https://github.com/bhakthan/tokn-dist/releases/latest/download/SHA256SUMS.sig)**. Download
 them too — you need both for step 2.
 
 The commands below pass **no tag**, so `gh` resolves the current latest release.
 Prefer that over pinning a version in a document: a pinned tag in a README goes
-stale on the next release and silently hands newcomers an old binary.
+stale on the next release and can stop working when an older release is removed.
+Only the ten most recent releases are retained. Always use `/releases/latest`
+or `/releases/latest/download/ASSET_NAME` in download instructions.
 
 **Windows (PowerShell)**
 ```powershell
@@ -445,9 +449,11 @@ gh release download --repo bhakthan/tokn-dist \
   --dir . --clobber
 ```
 
-To pin a specific build instead, insert the tag as the first argument, e.g.
-`gh release download v0.3.44 --repo bhakthan/tokn-dist …`. Prefer these URLs
-over scraping the releases page: the assets are the artifact, the HTML is not.
+Get the binary, manifest and signature from the same release. The single `gh`
+command above resolves one release for the set. If a release changes between
+manual downloads, repeat the set before verifying. For a reproducible installation,
+retain your verified binary, signed manifest, signature and version locally;
+an old release URL is not a permanent archive. Do not scrape release-page HTML.
 
 ## 2. Verify what you downloaded
 

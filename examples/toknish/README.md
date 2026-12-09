@@ -82,8 +82,8 @@ compact-answer reliability; the worker run and benchmark test those separately.
 
 ### Install TOKN
 
-Use TOKN v0.3.90 or newer. Download a numbered release from the
-[public releases page](https://github.com/bhakthan/tokn-dist/releases), verify
+Use TOKN v0.3.90 or newer. Download the current build from the
+[latest public release](https://github.com/bhakthan/tokn-dist/releases/latest), verify
 its published checksum, then add the binary to `PATH`. Do not pipe a mutable
 remote installer into a shell. Open a new terminal and run `tokn version`.
 If `tokn` is not found, the run scripts stop with an actionable hint.

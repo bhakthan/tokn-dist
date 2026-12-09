@@ -5,9 +5,12 @@ source scan or document about future tooling is not proof about that binary.
 
 ## What is available
 
-The **v0.3.100** public release lists five platform binaries,
-`SHA256SUMS` and `SHA256SUMS.sig`. It lists **no SBOM assets**.
-This guide does not claim public build-provenance coverage for those downloads.
+Inspect the [latest public release](https://github.com/bhakthan/tokn-dist/releases/latest)
+for the current platform binaries, `SHA256SUMS` and `SHA256SUMS.sig`.
+The release inspected for this guide, **v0.3.153**, lists five platform binaries
+and those two verification files, with no SBOM assets. That version is audit
+metadata, not a download pin. This guide does not claim public build-provenance
+coverage for those downloads.
 
 Start with the [checksum and signature procedure](../../README.md#2-verify-what-you-downloaded).
 That verifies the actual downloaded bytes against the signed manifest.
@@ -31,16 +34,19 @@ does not establish provenance for the public binary you downloaded.
 With GitHub CLI installed:
 
 ```sh
-gh release view v0.3.100 --repo bhakthan/tokn-dist --json tagName,assets
-gh api repos/bhakthan/tokn-dist/releases/tags/v0.3.100 --jq '{tag: .tag_name, immutable: .immutable}'
+gh release view --repo bhakthan/tokn-dist --json tagName,assets
+gh api repos/bhakthan/tokn-dist/releases/latest --jq '{tag: .tag_name, immutable: .immutable}'
 ```
 
 Alternatively, open the
-[release page](https://github.com/bhakthan/tokn-dist/releases/tag/v0.3.100).
-For this tag, the release API reports `immutable: false`.
+[latest release page](https://github.com/bhakthan/tokn-dist/releases/latest).
+Read the API's `immutable` field rather than assuming a tag cannot change.
 A new version tag is useful identification, but is not itself an immutability
 or authenticity guarantee. Retain the verified digest with your installation
 record.
+Only the ten most recent releases are retained. Keep a local verified copy and
+its signed manifest if you need that exact build later; do not rely on an old
+release URL remaining available.
 
 ## Operational use
 

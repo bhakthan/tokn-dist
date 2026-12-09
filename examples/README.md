@@ -7,7 +7,10 @@ that each run one real task end to end. None of them contain real data.
 Reviewed against **v0.3.118**; see the
 [releases page](https://github.com/bhakthan/tokn-dist/releases/latest) for the
 latest binary. Minimum versions are per walkthrough; an older minimum is not
-release news.
+release news. Only the ten most recent releases are retained. Use
+`https://github.com/bhakthan/tokn-dist/releases/latest` for the release page or
+`https://github.com/bhakthan/tokn-dist/releases/latest/download/ASSET_NAME`
+for a binary, checksum manifest or signature. Do not pin download links to a tag.
 Hosted-model examples need your own provider access and may incur charges;
 local-model examples need a running model server and staged weights.
 Offline/catalog examples explicitly say when no model call is needed.
