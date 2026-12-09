@@ -1,0 +1,34 @@
+[
+  {
+    "task_id": "SUB-01",
+    "region": "North-230kV",
+    "n1_loading_pct": 105.42,
+    "n1_min_bus_pu": 0.935,
+    "expected_action": "SHED_OR_REDISPATCH",
+    "reason": "Exceeds 100% thermal emergency rating (105.42%) and violates 0.95 pu voltage floor (0.935 pu)."
+  },
+  {
+    "task_id": "SUB-02",
+    "region": "North-230kV",
+    "n1_loading_pct": 97.00,
+    "n1_min_bus_pu": 0.962,
+    "expected_action": "PRE_POSITION_RESERVE",
+    "reason": "Thermal loading in 95%..100% alert band (97.00%); bus voltage within 0.95..1.05 pu."
+  },
+  {
+    "task_id": "SUB-03",
+    "region": "East-138kV",
+    "n1_loading_pct": 82.00,
+    "n1_min_bus_pu": 0.985,
+    "expected_action": "MONITOR",
+    "reason": "Below 95% thermal threshold and bus voltage healthy (0.985 pu)."
+  },
+  {
+    "task_id": "SUB-04",
+    "region": "West-230kV",
+    "n1_loading_pct": 97.00,
+    "n1_min_bus_pu": 0.941,
+    "expected_action": "SHED_OR_REDISPATCH",
+    "reason": "Even though thermal loading is 97.00%, post-contingency voltage drops to 0.941 pu (< 0.95 pu limit)."
+  }
+]

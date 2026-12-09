@@ -1,0 +1,18 @@
+[
+  {
+    "task_id": "SUB-05",
+    "region": "South-230kV",
+    "n1_loading_pct": 103.00,
+    "n1_min_bus_pu": 0.958,
+    "expected_action": "SHED_OR_REDISPATCH",
+    "reason": "Exceeds 100% emergency thermal rating (103.00%) despite healthy voltage (0.958 pu)."
+  },
+  {
+    "task_id": "SUB-06",
+    "region": "South-138kV",
+    "n1_loading_pct": 92.78,
+    "n1_min_bus_pu": 0.971,
+    "expected_action": "MONITOR",
+    "reason": "Below 95% thermal alert threshold (92.78%) and bus voltage healthy (0.971 pu)."
+  }
+]

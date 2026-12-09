@@ -2705,6 +2705,27 @@
         "skill-compose",
         "single-agent-loop"
       ]
+    },
+    {
+      "id": "continual-rsi",
+      "url": "continual-rsi/README.md",
+      "family": "improve",
+      "level": "worked-guided",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider only for optional Steps 7-8",
+      "writes": "scratch sim.jsonl, crsi-bundle/, and .nospace state",
+      "minimum_version": "0.3.155",
+      "last_verified": "2026-12-09",
+      "evidence_kind": "SIM ledger receipts, Ed25519 signed bundle probation import, zero-LLM CEL interlock replay, and IEEE N-1 verifier JSON",
+      "next": [
+        "grid-screening",
+        "verified-improvement"
+      ]
     }
   ]
 }

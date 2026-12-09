@@ -37,7 +37,7 @@ exactly what that walkthrough needs.
 | **Start without a model** | [first-ten-minutes](first-ten-minutes/README.md) → [judgments](judgments/README.md) → [factory-evidence-tour](factory-evidence-tour/README.md) | No (one optional live step) |
 | **Talk to a model safely** | [cli-session-lab](cli-session-lab/README.md) → [airgap-model-preflight](airgap-model-preflight/README.md) → [checkpoints](checkpoints/README.md) | Optional, then yes |
 | **Build and prove a change** | [full-stack-app](full-stack-app/README.md) → [verified-completion](verified-completion/README.md) → [migration-parity](migration-parity/README.md) | Yes, then no |
-| **Measure and improve** | [loop-engineering](loop-engineering/README.md) → [quality-flywheel](quality-flywheel/README.md) → [verified-improvement](verified-improvement/README.md) → [session-drift-lab](session-drift-lab/README.md) | Yes, yes, then optional, then no |
+| **Measure and improve** | [loop-engineering](loop-engineering/README.md) → [quality-flywheel](quality-flywheel/README.md) → [verified-improvement](verified-improvement/README.md) → [session-drift-lab](session-drift-lab/README.md) → [continual-rsi](continual-rsi/README.md) | Yes, yes, optional, no, optional |
 | **Know what you can use** | [skillpack-preflight](skillpack-preflight/README.md) → [cited-local-knowledge](cited-local-knowledge/README.md) → [knowledge-bundles](knowledge-bundles/README.md) | No (last step optional) |
 | **Coordinate** | [flows](flows/README.md) → [peer-collab](peer-collab/README.md) → [agent-organization](agent-organization/README.md) → [federation](federation/README.md) | Varies |
 | **Apply a domain** | Pick a domain row in the table below. Check its entitlement, tools and which decisions stay with a human. | Usually |
@@ -52,6 +52,7 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 
 | Walkthrough | What it shows | Extra requirements |
 |---|---|---|
+| [continual-rsi](continual-rsi/README.md) | Power Grid N-1 operations with ContinualRSI (`tokn crsi`): guarded-domain SIM sidecar, Ed25519 air-gapped bundle handoff, copy-only cross-model rebase (`tokn crsi rebase`), and pure-Go CEL behavioral interlocks with zero-LLM replay (`tokn crsi interlock`) | TOKN v0.3.155+, Python 3.9+; Steps 1–6 need no model (optional live steps use any provider + trial for `--mode powergrid`) |
 | [factory-evidence-tour](factory-evidence-tour/README.md) | The built-in Software Factory demo walked as an evidence chain: snapshots, signed keys, enterprise spec preflight, worktree cleanup and a receipt you check yourself | TOKN v0.3.141+, Python 3, Git; no model |
 | [terminal-mission-control](terminal-mission-control/README.md) | Pinned TopBar dock (`/topbar`, `Ctrl+X g`, `OSC 9;4`), `/tasks` Mission Control 6-tab TUI (`Ctrl+X t`), 7 WCAG themes (`/theme`), `/keys`, all 38 domain `/learn` lessons, and standalone `/playground` HTML export | TOKN v0.3.145+; no model needed offline |
 | [post-quantum-attestation](post-quantum-attestation/README.md) | Zero-dependency NIST FIPS 204 ML-DSA & Hybrid Ed25519+ML-DSA signatures (`tokn attest`, `tokn org`, `tokn factory keys`, `tokn council --trust-root-key`, `--workiq-require-pqc`) with fail-closed downgrade rejection | TOKN v0.3.145+; 100% offline, no model |

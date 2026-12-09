@@ -1,0 +1,7 @@
+substation_id,region,rated_mva,base_load_mva,n1_transfer_mva,n1_min_bus_pu,split
+SUB-01,North-230kV,120.0,88.0,126.5,0.935,evolve
+SUB-02,North-230kV,150.0,118.0,145.5,0.962,evolve
+SUB-03,East-138kV,100.0,64.0,82.0,0.985,evolve
+SUB-04,West-230kV,200.0,152.0,194.0,0.941,evolve
+SUB-05,South-230kV,180.0,140.0,185.4,0.958,heldout
+SUB-06,South-138kV,90.0,62.0,83.5,0.971,heldout

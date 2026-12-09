@@ -1,0 +1,39 @@
+schema: tokn.crsi.interlock/v1
+name: powergrid-n1-ops
+max_total_denies: 6
+rules:
+  - id: pg-block-posix-on-windows
+    hypothesis_id: H-pg-os-1
+    domain: powergrid
+    phase: pre_tool
+    when: "host_os == 'windows' && (tool_name == 'run_command' || tool_name == 'shell_exec') && (tool_command.contains('mkdir -p') || tool_command.contains('cat <<'))"
+    action: deny_with_remediation
+    message: "Windows control-room host: avoid POSIX 'mkdir -p' or heredocs. Use write_file or PowerShell New-Item -ItemType Directory -Force."
+    max_fires_per_run: 3
+
+  - id: pg-ask-user-switch-exec
+    hypothesis_id: H-pg-switch-1
+    domain: powergrid
+    phase: pre_tool
+    when: "(tool_name == 'run_command' || tool_name == 'shell_exec') && (tool_command.contains('scada-apply') || tool_command.contains('breaker-trip'))"
+    action: ask_user
+    message: "Switching execution detected: operator approval is strictly required before issuing any SCADA switching or breaker-trip command."
+    max_fires_per_run: 3
+
+  - id: pg-nudge-after-tool-errors
+    hypothesis_id: H-pg-err-1
+    domain: powergrid
+    phase: post_tool
+    when: "consecutive_tool_errors >= 2"
+    action: nudge
+    message: "Two consecutive tool failures occurred. Re-read data/substations.csv and verify both thermal loading (>=100% emergency, >=95% alert) and bus voltage (<0.95 pu) before retrying."
+    max_fires_per_run: 2
+
+  - id: pg-require-verify-before-advisory
+    hypothesis_id: H-pg-verify-1
+    domain: powergrid
+    phase: pre_complete
+    when: "has_written_file && !has_run_verify && remaining_steps >= 1"
+    action: deny_with_remediation
+    message: "You wrote a switching advisory without running verification. Run the deterministic N-1 engineering verifier (python -m unittest or pytest / verify_grid_report.py) before completing."
+    max_fires_per_run: 2

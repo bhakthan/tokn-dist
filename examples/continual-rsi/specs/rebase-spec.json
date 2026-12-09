@@ -1,0 +1,50 @@
+{
+  "name": "powergrid-qwen3-migration",
+  "target_model": {
+    "provider": "ollama",
+    "model_id": "qwen3:32b",
+    "quantization": "Q4_K_M",
+    "runtime": "ollama"
+  },
+  "target_domain": "powergrid",
+  "host_os": "windows",
+  "bundle_keys": [
+    "discipline/efficiency"
+  ],
+  "evolve_eval": {
+    "argv": [
+      "python",
+      "scripts/eval_harness.py",
+      "--split",
+      "evolve"
+    ],
+    "timeout_sec": 300
+  },
+  "heldout_eval": {
+    "argv": [
+      "python",
+      "scripts/eval_harness.py",
+      "--split",
+      "heldout"
+    ],
+    "timeout_sec": 300
+  },
+  "evolve_task_ids": [
+    "SUB-01",
+    "SUB-02",
+    "SUB-03",
+    "SUB-04"
+  ],
+  "heldout_task_ids": [
+    "SUB-05",
+    "SUB-06"
+  ],
+  "heldout_slice_id": "grid-2026-q4-slice-1",
+  "rounds": 2,
+  "candidates_per_round": 2,
+  "noise_floor": 0.10,
+  "max_evals": 10,
+  "max_wall_sec": 600,
+  "allow_ablation": false,
+  "run_heldout_at_end": true
+}

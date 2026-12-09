@@ -1,0 +1,12 @@
+.env
+.nospace/
+.tokn/
+work/
+crsi-bundle/
+rebase-runs/
+*.key
+*.pub
+sim*.jsonl
+witness*.log
+__pycache__/
+*.pyc
