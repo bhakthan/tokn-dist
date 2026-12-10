@@ -772,7 +772,8 @@
     "2026-12-06": 13,
     "2026-12-07": 22,
     "2026-12-08": 0,
-    "2026-12-09": 32
+    "2026-12-09": 32,
+    "2026-12-10": 3
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2482,6 +2483,18 @@
         "tokn_windows_amd64.exe": 15
       },
       "total": 1457
+    },
+    "2026-12-10": {
+      "assets": {
+        "SHA256SUMS": 16,
+        "SHA256SUMS.sig": 16,
+        "tokn_darwin_amd64": 11,
+        "tokn_darwin_arm64": 15,
+        "tokn_linux_amd64": 16,
+        "tokn_linux_arm64": 12,
+        "tokn_windows_amd64.exe": 15
+      },
+      "total": 1460
     }
   },
   "downloads_state_v2": {
@@ -2741,11 +2754,11 @@
       },
       "v0.3.155/SHA256SUMS": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.155/SHA256SUMS.sig": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.155/tokn_darwin_amd64": {
         "carry": 0,
@@ -2757,7 +2770,7 @@
       },
       "v0.3.155/tokn_linux_amd64": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.155/tokn_linux_arm64": {
         "carry": 0,
@@ -2849,7 +2862,7 @@
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-09T21:13:07.310078+00:00",
+  "updated_at": "2026-12-10T22:57:13.742548+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
