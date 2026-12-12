@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
-  title: Vanguard Ledger Settlement API
+  title: Vanguard Ledger Settlement API (Fictitious Org Example)
   version: 2026.4.0
-  description: Synthetic quarterly-release contract for ledger transfer operations.
+  description: Synthetic quarterly-release contract for a fictitious org example covering ledger transfer operations.
   contact:
-    name: Vanguard Platform Architecture
+    name: Vanguard Platform Architecture (Fictitious Org Example)
 servers:
   - url: https://api.example.invalid
 tags:

@@ -1,4 +1,4 @@
-# Helios Energy & Robotics Platform
+# Helios Energy & Robotics Platform (Fictitious Org Example)
 
 ## Zero-trust gRPC domain tool service and cross-domain handoff runbook
 
@@ -7,9 +7,11 @@ specialized climate, nuclear, physical-AI, synthetic-biology, atmospheric,
 genomics, drug-discovery, materials, and neuroscience tools are exposed to
 internal callers.
 
-> **Safety and scope.** Every JSON file in this example is synthetic. It is not a
-> production robotics policy, nuclear-safety basis, or authorization to operate
-> equipment.
+> **Fictitious org example & safety scope.** *Helios Energy & Robotics Platform* is
+> a fictional organization created purely for this walkthrough and is unaffiliated
+> with any real-world company. Every JSON file in this example is synthetic and is
+> not a production robotics policy, nuclear-safety basis, or authorization to
+> operate equipment.
 
 | Metadata | Value |
 |---|---|

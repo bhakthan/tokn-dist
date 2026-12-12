@@ -1,6 +1,8 @@
-# Northstar Payments — INC-4812
+# Northstar Payments (Fictitious Org Example) — INC-4812
 
 **Multi-repo incident steering with a pinned contract root, resumable audit trail, and cross-model review**
+
+> **Fictitious org example:** *Northstar Payments* and incident *INC-4812* are fictional and unaffiliated with any real-world company. All code, contracts, and alerts are synthetic.
 
 | Metadata | Value |
 |---|---|

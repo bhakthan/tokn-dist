@@ -1,6 +1,8 @@
-# Vanguard FinTech Platform — Quarterly API Release
+# Vanguard FinTech Platform (Fictitious Org Example) — Quarterly API Release
 
 ## Budget-gated orchestration, audited deploys & content-addressable SDK provenance
+
+> **Fictitious org example:** *Vanguard FinTech Platform* is a fictional organization created purely for this walkthrough and is unaffiliated with any real-world company. All specs, benchmarks, and deploy receipts are synthetic.
 
 | Field | Value |
 |---|---|
@@ -10,10 +12,10 @@
 | Model | **Optional** — all REPL orchestration and preflight steps use deterministic offline scaffold mode; a live model is optional |
 | Working example | `examples/orchestration-primitives-and-provenance/` |
 
-This enterprise runbook shows how Vanguard's platform architecture and release
-engineering teams prepare the quarterly `ledger-api` release without allowing
-planning loops, copied context, provider calls, or generated artifacts to become
-uncontrolled release risk.
+This enterprise runbook shows how the fictitious Vanguard FinTech Platform's
+platform architecture and release engineering teams prepare the quarterly
+`ledger-api` release without allowing planning loops, copied context, provider
+calls, or generated artifacts to become uncontrolled release risk.
 
 ```text
 Plan-Ensemble / Speculate
@@ -527,8 +529,9 @@ as content-addressed values, not by filename or by an untrusted local path.
 
 # Production hardening preflight
 
-Use these checks for the Vanguard enterprise rollout. Each requirement is
-phrased as an operator benefit, not an implementation detail.
+Use these checks for the fictitious Vanguard FinTech Platform enterprise
+rollout. Each requirement is phrased as an operator benefit, not an
+implementation detail.
 
 | # | Operator verification | Enterprise benefit / pass evidence | Fail-closed action |
 |---|---|---|---|

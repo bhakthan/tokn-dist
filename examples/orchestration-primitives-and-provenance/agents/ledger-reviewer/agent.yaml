@@ -2,8 +2,8 @@ apiVersion: tokn.dev/v1
 kind: Agent
 metadata:
   name: ledger-reviewer
-  description: Reviews Vanguard ledger release evidence for bounded, auditable go/no-go decisions.
-  owner: vanguard-platform-architecture
+  description: Reviews ledger release evidence for a fictitious org example (Vanguard FinTech Platform) supporting bounded, auditable go/no-go decisions.
+  owner: vanguard-fictitious-org-example
   labels:
     tier: community
     purpose: release-review

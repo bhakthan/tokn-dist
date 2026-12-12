@@ -1,6 +1,10 @@
-# Meridian Enterprise Diagnostics & Distill
+# Meridian Enterprise Diagnostics & Distill (Fictitious Org Example)
 
 **Weekly fleet governance, knowledge hygiene, and local-only visual inspection**
+
+> **Fictitious org example:** *Meridian Regulated Engineering Operations* is a
+> fictional organization created purely for this walkthrough and is unaffiliated
+> with any real-world company. All failure logs, runbooks, and charts are synthetic.
 
 | Field | Value |
 |---|---|
@@ -12,9 +16,9 @@
 | Network posture | 100% offline |
 | Operating owner | AI Platform Governance Lead |
 
-This worked example closes three enterprise loops for Meridian Regulated
-Engineering Operations. Its six fleets are `precmed`, `powergrid`, `finrisk`,
-`compbio`, `geospatial`, and `legalai`.
+This worked example closes three enterprise loops for the fictitious Meridian
+Regulated Engineering Operations organization. Its six fleets are `precmed`,
+`powergrid`, `finrisk`, `compbio`, `geospatial`, and `legalai`.
 
 ```text
 6 Verticals
