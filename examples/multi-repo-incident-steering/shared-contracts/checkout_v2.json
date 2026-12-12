@@ -1,0 +1,8 @@
+{
+  "version": "2.0",
+  "max_retries": 3,
+  "backoff_base_ms": 250,
+  "max_backoff_ms": 2000,
+  "idempotency_ttl_seconds": 86400,
+  "webhook_max_skew_seconds": 300
+}

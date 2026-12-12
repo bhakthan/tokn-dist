@@ -1,0 +1,65 @@
+{
+  "schema": "helios.robotics.policy-envelope.v1",
+  "artifact_id": "HELIOS-WM-247-POLICY-001",
+  "status": "approved-for-staging",
+  "robot_family": "HEL-WM-247",
+  "coordinate_frame": "robot_base",
+  "units": {
+    "angle": "rad",
+    "velocity": "m/s",
+    "torque": "N*m",
+    "force": "N"
+  },
+  "joint_limits": [
+    {
+      "joint": "base_yaw",
+      "position_rad": [-3.1415927, 3.1415927],
+      "max_velocity_rad_s": 1.25,
+      "max_torque_nm": 620.0
+    },
+    {
+      "joint": "shoulder_pitch",
+      "position_rad": [-1.5707963, 1.5707963],
+      "max_velocity_rad_s": 1.05,
+      "max_torque_nm": 740.0
+    },
+    {
+      "joint": "elbow_pitch",
+      "position_rad": [-2.3561945, 0.7853982],
+      "max_velocity_rad_s": 1.4,
+      "max_torque_nm": 410.0
+    },
+    {
+      "joint": "wrist_roll",
+      "position_rad": [-6.2831853, 6.2831853],
+      "max_velocity_rad_s": 2.6,
+      "max_torque_nm": 95.0
+    }
+  ],
+  "tool_center_point_limits": {
+    "workspace": {
+      "x_m": [-0.35, 1.35],
+      "y_m": [-0.85, 0.85],
+      "z_m": [0.12, 1.95]
+    },
+    "max_tcp_velocity_m_s": 0.8,
+    "max_payload_force_n": 420.0
+  },
+  "controller_guards": {
+    "emergency_stop_latency_ms_max": 18,
+    "torque_derate_percent": 15,
+    "collision_override_allowed": false,
+    "human_presence_sensing_required": true
+  },
+  "assumptions": [
+    "Synthetic warehouse-cell geometry; no production facility dimensions.",
+    "Limits apply to the approved payload class and calibrated robot only.",
+    "Commissioning evidence must independently validate the physical envelope."
+  ],
+  "approval": {
+    "authority": "Helios Robotics Safety Board (synthetic example)",
+    "review_ticket": "HERSB-247-EXAMPLE",
+    "valid_from": "2026-12-12",
+    "valid_until": "2027-03-31"
+  }
+}

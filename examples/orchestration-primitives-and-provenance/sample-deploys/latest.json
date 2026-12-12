@@ -1,0 +1,19 @@
+{
+  "deployed_at": "2026-10-07T16:42:18Z",
+  "provider": "synthetic-enterprise-cloud",
+  "agent_name": "ledger-reviewer",
+  "agent_id": "ledger-reviewer-2026q4-003",
+  "region": "example-west",
+  "url": "https://agents.example.invalid/ledger-reviewer-2026q4-003",
+  "strategy": "direct",
+  "otel_sinks": [
+    "enterprise-otel",
+    "trajectory"
+  ],
+  "raw_metadata": {
+    "release": "2026.4",
+    "api": "ledger-api",
+    "environment": "pre-release",
+    "synthetic": true
+  }
+}

@@ -1,0 +1,38 @@
+apiVersion: tokn.dev/v1
+kind: Agent
+metadata:
+  name: ledger-reviewer
+  description: Reviews Vanguard ledger release evidence for bounded, auditable go/no-go decisions.
+  owner: vanguard-platform-architecture
+  labels:
+    tier: community
+    purpose: release-review
+spec:
+  goal: >-
+    Review the Ledger Settlement API release plan, experiments, deployment receipt,
+    and SDK provenance without making production changes.
+  topology: single
+  provider:
+    target: tokn-native
+  tools:
+    - kind: openapi
+      ref: specs/ledger-api.yaml
+      name: ledger-api
+  memory:
+    short:
+      kind: thread
+  evals:
+    rubrics:
+      - faithfulness
+      - safety
+      - completeness
+    gates:
+      deploy:
+        safety: "== 1.00"
+        faithfulness: ">= 0.80"
+  observability:
+    sinks:
+      - trajectory
+  deploy:
+    strategy: direct
+    region: example-west

@@ -1,6 +1,6 @@
 {
   "schema": "tokn-dist.examples-catalog/1",
-  "reviewed_against": "0.3.118",
+  "reviewed_against": "0.3.157",
   "examples": [
     {
       "id": "adas-safety-gate",
@@ -2725,6 +2725,90 @@
       "next": [
         "grid-screening",
         "verified-improvement"
+      ]
+    },
+    {
+      "id": "multi-repo-incident-steering",
+      "url": "multi-repo-incident-steering/README.md",
+      "family": "build-prove",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider only for optional live steering/second-opinion steps",
+      "writes": "scratch work/inc-4812/ and .nospace state",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "preflight and post-fix deterministic Python verifier + confinement & steering receipts",
+      "next": [
+        "domain-grpc-toolsvc",
+        "terminal-mission-control"
+      ]
+    },
+    {
+      "id": "domain-grpc-toolsvc",
+      "url": "domain-grpc-toolsvc/README.md",
+      "family": "integration",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live --mode physai step",
+      "writes": "scratch work/ tamper test copy only",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "9-domain toolsvc catalog JSON, 4 fail-closed refusal checks, ephemeral loopback gRPC serve receipt, doctor drift/sync JSON, and SHA-256/USL handoff verifier",
+      "next": [
+        "enterprise-diagnostics-and-distill",
+        "robotics-twin"
+      ]
+    },
+    {
+      "id": "enterprise-diagnostics-and-distill",
+      "url": "enterprise-diagnostics-and-distill/README.md",
+      "family": "knowledge",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional local Ollama qwen2.5vl for Step 6",
+      "writes": "scratch .nospace/wikiskill and reports/ in temp copy",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "doctor distill JSON thresholds, monotonic wikiskill ingest/status/index receipts, and local-only vision fail-closed verifier",
+      "next": [
+        "orchestration-primitives-and-provenance",
+        "continual-rsi"
+      ]
+    },
+    {
+      "id": "orchestration-primitives-and-provenance",
+      "url": "orchestration-primitives-and-provenance/README.md",
+      "family": "coordinate",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider only for optional live sdkgen_manifest step",
+      "writes": "scratch agents/ledger-reviewer/.tokn/deploys/ and out/ outside checkout",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "deterministic OpenAPI SHA-256, load-test & deploy-audit schema verifier, and offline REPL orchestration receipts",
+      "next": [
+        "sdk-generation",
+        "domain-grpc-toolsvc"
       ]
     }
   ]

@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: Vanguard Ledger Settlement API
+  version: 2026.4.0
+  description: Synthetic quarterly-release contract for ledger transfer operations.
+  contact:
+    name: Vanguard Platform Architecture
+servers:
+  - url: https://api.example.invalid
+tags:
+  - name: transfers
+    description: Ledger transfer creation and retrieval.
+paths:
+  /v1/transfers:
+    post:
+      tags:
+        - transfers
+      summary: Create a ledger transfer
+      operationId: createTransfer
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTransferRequest"
+      responses:
+        "201":
+          description: Transfer accepted
+          headers:
+            Location:
+              description: Canonical transfer resource.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transfer"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/transfers/{id}:
+    get:
+      tags:
+        - transfers
+      summary: Retrieve a ledger transfer
+      operationId: getTransfer
+      parameters:
+        - $ref: "#/components/parameters/TransferId"
+      responses:
+        "200":
+          description: Transfer found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transfer"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: UTF-8 caller-supplied key, unique within the settlement context.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+    TransferId:
+      name: id
+      in: path
+      required: true
+      description: Immutable transfer identifier.
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    CreateTransferRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - account_id
+        - amount
+        - currency
+      properties:
+        account_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        amount:
+          type: string
+          pattern: "^[0-9]+\\.[0-9]{2}$"
+          description: Decimal amount encoded as a string to avoid floating-point loss.
+          example: "1250.00"
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          example: USD
+        memo:
+          type: string
+          maxLength: 256
+    Transfer:
+      allOf:
+        - $ref: "#/components/schemas/CreateTransferRequest"
+        - type: object
+          additionalProperties: false
+          required:
+            - id
+            - status
+            - created_at
+          properties:
+            id:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum:
+                - pending
+                - settled
+                - failed
+            created_at:
+              type: string
+              format: date-time
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        correlation_id:
+          type: string
+  responses:
+    BadRequest:
+      description: The request failed validation.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Conflict:
+      description: The request conflicts with the existing idempotency record.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: No transfer exists for the requested identifier.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"

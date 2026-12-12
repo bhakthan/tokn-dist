@@ -1,0 +1,9 @@
+.env
+.nospace/
+.tokn/
+work/
+*.pem
+*.key
+*.crt
+__pycache__/
+*.pyc

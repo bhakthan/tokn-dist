@@ -1,0 +1,76 @@
+{
+  "benchmark": "ledger-api-quarterly-release",
+  "metrics": {
+    "p99_ms": "lower-is-better",
+    "error_rate": "lower-is-better",
+    "throughput_rps": "higher-is-better"
+  },
+  "trials": [
+    {
+      "id": "exp-01",
+      "parameters": {
+        "pool_size": 16,
+        "batch": 50
+      },
+      "p99_ms": 142,
+      "error_rate": 0.012,
+      "throughput_rps": 1810,
+      "kept": true
+    },
+    {
+      "id": "exp-02",
+      "parameters": {
+        "pool_size": 16,
+        "batch": 100
+      },
+      "p99_ms": 173,
+      "error_rate": 0.018,
+      "throughput_rps": 1965,
+      "kept": true
+    },
+    {
+      "id": "exp-03",
+      "parameters": {
+        "pool_size": 32,
+        "batch": 25
+      },
+      "p99_ms": 91,
+      "error_rate": 0.004,
+      "throughput_rps": 2260,
+      "kept": true
+    },
+    {
+      "id": "exp-04",
+      "parameters": {
+        "pool_size": 32,
+        "batch": 50
+      },
+      "p99_ms": 96,
+      "error_rate": 0.006,
+      "throughput_rps": 2715,
+      "kept": true
+    },
+    {
+      "id": "exp-05",
+      "parameters": {
+        "pool_size": 64,
+        "batch": 50
+      },
+      "p99_ms": 84,
+      "error_rate": 0.009,
+      "throughput_rps": 3180,
+      "kept": true
+    },
+    {
+      "id": "exp-06",
+      "parameters": {
+        "pool_size": 64,
+        "batch": 100
+      },
+      "p99_ms": 137,
+      "error_rate": 0.021,
+      "throughput_rps": 2890,
+      "kept": false
+    }
+  ]
+}

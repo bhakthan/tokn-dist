@@ -1,0 +1,39 @@
+{
+  "schema": "helios.nucsci.criticality-case.v1",
+  "case_id": "HELIOS-NUC-SFSR-20261212-014",
+  "classification": "synthetic-training-example",
+  "facility": {
+    "name": "Helios Spent-Fuel Storage Cell 3",
+    "system": "stainless-steel wet storage rack",
+    "fuel_type": "commercial-light-water-reactor-spent-assembly-synthetic",
+    "irradiation_state": "post-operation",
+    "moderator": "light water"
+  },
+  "analysis": {
+    "code": "Synthetic Monte Carlo Verification",
+    "calculation_date": "2026-12-12",
+    "active_cases": 1,
+    "keff": 0.91372,
+    "sigma": 0.00041,
+    "usl": 0.92,
+    "upper_confidence_rule": "keff + 2*sigma < usl",
+    "upper_confidence_value": 0.91454,
+    "post_cooling_margin_check": {
+      "cooling_time_years": 12,
+      "minimum_required_cooling_time_years": 8,
+      "usl_minus_upper_confidence": 0.00546,
+      "passed": true
+    }
+  },
+  "bounding_assumptions": [
+    "All synthetic assemblies are modeled at the stated maximum fresh-fuel enrichment.",
+    "Rack pitch, poison coupon placement, and water density are at conservative bounds.",
+    "Exactly one active case is permitted for this educational handoff.",
+    "No result authorizes operation of real nuclear equipment."
+  ],
+  "review": {
+    "independent_reviewer": "Criticality Safety Review (synthetic role)",
+    "disposition": "within-training-usl",
+    "requires_real_program_approval": true
+  }
+}

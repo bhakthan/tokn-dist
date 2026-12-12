@@ -1,0 +1,11 @@
+version: 2
+service: checkout
+rate_limits:
+  requests_per_minute: 120
+  burst: 20
+  retry_after_header_seconds: 30
+payload:
+  max_amount_cents: 100000000
+  max_idempotency_key_bytes: 128
+webhooks:
+  max_skew_seconds: 300

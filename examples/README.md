@@ -4,7 +4,7 @@ Synthetic, non-sensitive input files referenced by
 [GETTING_STARTED.md](../GETTING_STARTED.md), plus step-by-step walkthroughs
 that each run one real task end to end. None of them contain real data.
 
-Reviewed against **v0.3.118**; see the
+Reviewed against **v0.3.157**; see the
 [releases page](https://github.com/bhakthan/tokn-dist/releases/latest) for the
 latest binary. Minimum versions are per walkthrough; an older minimum is not
 release news. Only the ten most recent releases are retained. Use
@@ -52,6 +52,10 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 
 | Walkthrough | What it shows | Extra requirements |
 |---|---|---|
+| [multi-repo-incident-steering](multi-repo-incident-steering/README.md) | Multi-workspace P1 incident runbook: inode-pinned `/add-dir` & `/remove-dir` confinement, mid-task `/steer`, `/tool-result` forensics, anchored `/resume`, live `[model · sN]` task watch, and cross-model `/second-opinion` | TOKN v0.3.157+, Python 3.9+; offline preflight & verifier need no model (optional live steps use any provider) |
+| [domain-grpc-toolsvc](domain-grpc-toolsvc/README.md) | Zero-trust gRPC domain tool services (`tokn toolsvc list\|serve` across all 9 domains): fail-closed TLS & env-token matrix, active domain blocking hooks, pinned `--repo-root`, `tokn doctor drift\|sync`, and SHA-256 / USL cross-domain handoff verification | TOKN v0.3.157+, Python 3.9+; 100% offline (optional OpenSSL for staging TLS cert, optional trial + provider for live `--mode physai`) |
+| [enterprise-diagnostics-and-distill](enterprise-diagnostics-and-distill/README.md) | Weekly fleet governance runbook: cross-domain failure distillation (`tokn doctor distill`), monotonic org wiki ingestion & `/wikiskill propose`, local-only visual inspection (`tokn vision reason` under `TOKN_VISION_LOCAL_ONLY=1`), and consent-gated k-anonymous `/rle federated` | TOKN v0.3.157+, Python 3.9+; Steps 1–5 are 100% offline (optional local Ollama `qwen2.5vl` for live local vision) |
+| [orchestration-primitives-and-provenance](orchestration-primitives-and-provenance/README.md) | Quarterly API release runbook: budget-gated `/plan-ensemble`, `/speculate`, session-isolated `/pgr-turn`, `/compound` experiments, bounded `/iterate`, audited `/forge deploys`, content-addressable `sdkgen` provenance (`templates_hash`), and production hardening preflight | TOKN v0.3.157+, Python 3.9+; offline scaffold & verifier need no model (optional provider for live `sdkgen_manifest` step) |
 | [continual-rsi](continual-rsi/README.md) | Power Grid N-1 operations with ContinualRSI (`tokn crsi`): guarded-domain SIM sidecar, Ed25519 air-gapped bundle handoff, copy-only cross-model rebase (`tokn crsi rebase`), and pure-Go CEL behavioral interlocks with zero-LLM replay (`tokn crsi interlock`) | TOKN v0.3.155+, Python 3.9+; Steps 1–6 need no model (optional live steps use any provider + trial for `--mode powergrid`) |
 | [factory-evidence-tour](factory-evidence-tour/README.md) | The built-in Software Factory demo walked as an evidence chain: snapshots, signed keys, enterprise spec preflight, worktree cleanup and a receipt you check yourself | TOKN v0.3.141+, Python 3, Git; no model |
 | [terminal-mission-control](terminal-mission-control/README.md) | Pinned TopBar dock (`/topbar`, `Ctrl+X g`, `OSC 9;4`), `/tasks` Mission Control 6-tab TUI (`Ctrl+X t`), 7 WCAG themes (`/theme`), `/keys`, all 38 domain `/learn` lessons, and standalone `/playground` HTML export | TOKN v0.3.145+; no model needed offline |

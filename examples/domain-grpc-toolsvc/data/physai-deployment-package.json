@@ -1,0 +1,36 @@
+{
+  "schema": "helios.physai.robotics-deployment-package.v1",
+  "package_id": "HELIOS-PHYSAI-WM247-20261212-001",
+  "classification": "synthetic-training-example",
+  "source_domain": "physai",
+  "receiving_domain": "robotics",
+  "target": {
+    "site": "North Ridge Logistics Cell 7",
+    "asset_id": "WM-247",
+    "application": "warehouse-manipulator",
+    "controller_release": "helios-motion-4.8.2",
+    "deployment_channel": "staging"
+  },
+  "payload": {
+    "class": "sealed-carton",
+    "mass_kg": 11.8,
+    "center_of_mass_offset_m": [0.0, 0.0, 0.18]
+  },
+  "policy_artifact": {
+    "path": "data/policy-envelope.json",
+    "media_type": "application/json",
+    "sha256": "5113d88eb159a719d3e061db9796a9bcfd83951e9bc4b8f0965c2ae501421bf2"
+  },
+  "verification": {
+    "kinematics_review": "HERSB-247-EXAMPLE",
+    "hardware_firmware_pinned": true,
+    "human_presence_sensor_required": true,
+    "accepted_risk_level": "conditional-staging"
+  },
+  "handoff": {
+    "producer": "physai-agent@helios.example",
+    "receiver": "robotics-deployment@helios.example",
+    "created_at": "2026-12-12T14:20:00Z",
+    "requires_independent_commissioning": true
+  }
+}
