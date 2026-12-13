@@ -1,0 +1,101 @@
+{
+  "schema": "solstice.physai-workcell/1",
+  "scenario": "Synthetic 7-DOF Franka-Panda-class warehouse pick-and-place cell for the Solstice Applied Research & Industrial Engineering Lab (fictional organization). Simulation and engineering pre-audit only: no hardware, no certification.",
+  "robot": {
+    "model": "franka_panda",
+    "dof": 7,
+    "name": "cobot_panda",
+    "max_speed_mps": 0.25,
+    "effective_mass_kg": 4.0,
+    "stopping_time_s": 0.15,
+    "reaction_time_s": 0.05
+  },
+  "scene": {
+    "robot_model": "franka_panda",
+    "obstacles": [
+      {"name": "central_pillar", "pos": [0.0, 0.0, 0.4], "size": [0.1, 0.15, 0.3]},
+      {"name": "pick_table", "pos": [0.5, 0.0, 0.1], "size": [0.2, 0.3, 0.1]}
+    ],
+    "note": "Obstacle names must be unique and must not reuse the built-in name floor."
+  },
+  "sim_env": {
+    "scenario": "pick_place",
+    "timestep_s": 0.002,
+    "substeps": 4,
+    "max_natural_freq_hz": 20.0,
+    "obs_dim": 14,
+    "action_dim": 7
+  },
+  "domain_randomize": {
+    "scenario": "bin_pick",
+    "num_variants": 4,
+    "seed": 99
+  },
+  "planner_query": {
+    "start_pose": [-0.5, 0.0, 0.4],
+    "goal_pose": [0.5, 0.0, 0.4],
+    "clearance_m": 0.03,
+    "obstacles": [
+      {"name": "pillar", "center": [0.0, 0.0, 0.4], "half_extents": [0.1, 0.15, 0.3]}
+    ],
+    "query_note": "The planner query models only the central pillar, as in the reference test. A real cell must also inflate the pick table.",
+    "straight_line_must_collide": true,
+    "reference_detour_waypoints": [[-0.5, 0.0, 0.4], [-0.2, 0.3, 0.4], [0.2, 0.3, 0.4], [0.5, 0.0, 0.4]],
+    "reference_detour_min_length_m": 1.0
+  },
+  "grasp": {
+    "package_name": "carton_4x6x12cm",
+    "dimensions_m": [0.04, 0.06, 0.12],
+    "max_gripper_width_m": 0.085,
+    "corner_points_m": [
+      [-0.02, -0.03, 0.0], [-0.02, -0.03, 0.12],
+      [-0.02, 0.03, 0.0], [-0.02, 0.03, 0.12],
+      [0.02, -0.03, 0.0], [0.02, -0.03, 0.12],
+      [0.02, 0.03, 0.0], [0.02, 0.03, 0.12]
+    ]
+  },
+  "policy": {
+    "demonstrations": "data/physai-demos.json",
+    "ridge_lambda": 0.000001,
+    "min_val_r2": 0.999,
+    "max_mse": 0.00001,
+    "closed_loop_scenarios": [
+      {"start_state": [0.7, -0.5], "goal_state": [0.0, 0.0], "max_steps": 80, "dt_s": 0.05, "tolerance": 0.05},
+      {"start_state": [-0.6, 0.8], "goal_state": [0.0, 0.0], "max_steps": 80, "dt_s": 0.05, "tolerance": 0.05}
+    ]
+  },
+  "dynamics": {
+    "source": "data/physai-demos.json#dynamics_transitions",
+    "ridge_lambda": 0.00000001,
+    "min_one_step_r2": 0.9999,
+    "contractive_required": true
+  },
+  "safety_audit": {
+    "robot_name": "cobot_panda",
+    "max_speed_mps": 0.25,
+    "effective_mass_kg": 4.0,
+    "stopping_time_s": 0.15,
+    "reaction_time_s": 0.05,
+    "human_approach_speed_mps": 1.6,
+    "intrusion_margin_m": 0.1,
+    "position_uncertainty_m": 0.0,
+    "body_region": "hand",
+    "contact_area_cm2": 2.0
+  },
+  "negative_safety_audit": {
+    "robot_name": "cobot_panda",
+    "max_speed_mps": 0.05,
+    "effective_mass_kg": 4.0,
+    "stopping_time_s": 0.1,
+    "body_region": "skull",
+    "expected_outcome": "prohibited_contact_region true; within_iso_15066_limits false; force_only_speed_ceiling_mps 0"
+  },
+  "expected_receipts": {
+    "ssm_separation_m": 0.47,
+    "estimated_contact_force_n": 49.4535,
+    "average_contact_pressure_ncm2": 24.7268,
+    "physical_certification": false,
+    "hardware_ready": false,
+    "hardware_started": false
+  }
+}

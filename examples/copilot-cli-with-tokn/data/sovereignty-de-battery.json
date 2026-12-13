@@ -1,0 +1,6 @@
+{
+  "region": "DE",
+  "verified_resource_regions": {
+    "battery-de-ai.openai.azure.com": "germanywestcentral"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "synthetic",
+  "organization": "Ironbridge Grid, Robotics & Air-Quality Systems (fictional)",
+  "scenario": "US utility engineering residency boundary; not a FedRAMP authorization",
+  "region": "US",
+  "allows": {
+    "cloud_regions": ["us-east-1"],
+    "hosts": ["api.openai.com"]
+  },
+  "refuses": ["eu-central-1", "ap-northeast-1"],
+  "notes": [
+    "This is a deliberately narrow example policy, not a complete copy of TOKN's US regional profile.",
+    "The verifier confirms us-east-1 and api.openai.com are allowed and the named non-US regions are not in the US allowlist."
+  ]
+}

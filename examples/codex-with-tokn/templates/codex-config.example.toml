@@ -1,0 +1,3 @@
+[mcp_servers.tokn]
+command = "tokn"
+args = ["serve", "--profile", "simple", "--tools", "route_,go_ast_summary,git_,tabular_", "--tool-prefix", "tokn_"]

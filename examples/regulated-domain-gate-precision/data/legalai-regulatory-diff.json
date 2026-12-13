@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "comparison": "local_snapshot_only",
+  "baseline": {
+    "snapshot_id": "veridian-baseline-2026-11-01",
+    "rules": [
+      {
+        "id": "VR-100",
+        "title": "Synthetic review retention",
+        "jurisdiction": "EXAMPLE",
+        "effective_date": "2026-01-01",
+        "authority_layer": "statute",
+        "body": "SYNTHETIC BASELINE BODY: retain the example packet for twelve months."
+      },
+      {
+        "id": "VR-200",
+        "title": "Synthetic review deadline",
+        "jurisdiction": "EXAMPLE",
+        "effective_date": "2026-02-01",
+        "authority_layer": "regulation",
+        "body": "SYNTHETIC BASELINE BODY: complete the example review in thirty days."
+      },
+      {
+        "id": "VR-300",
+        "title": "Retired synthetic guidance",
+        "jurisdiction": "EXAMPLE",
+        "effective_date": "2025-01-01",
+        "authority_layer": "guidance",
+        "body": "SYNTHETIC REMOVED BODY: superseded example checklist."
+      }
+    ]
+  },
+  "current": {
+    "snapshot_id": "veridian-current-2026-12-01",
+    "rules": [
+      {
+        "id": "VR-400",
+        "title": "New synthetic human signoff",
+        "jurisdiction": "EXAMPLE",
+        "effective_date": "2027-01-01",
+        "authority_layer": "guidance",
+        "body": "SYNTHETIC ADDED BODY: an example reviewer records the decision."
+      },
+      {
+        "id": "VR-200",
+        "title": "Synthetic review deadline",
+        "jurisdiction": "EXAMPLE",
+        "effective_date": "2027-01-01",
+        "authority_layer": "regulation",
+        "body": "SYNTHETIC CURRENT BODY: complete the example review in twenty days."
+      },
+      {
+        "id": "VR-100",
+        "title": "Synthetic review retention",
+        "jurisdiction": "EXAMPLE",
+        "effective_date": "2026-01-01",
+        "authority_layer": "statute",
+        "body": "SYNTHETIC BASELINE BODY: retain the example packet for twelve months."
+      }
+    ]
+  },
+  "expected_diff": {
+    "added": ["VR-400"],
+    "removed": ["VR-300"],
+    "modified": [
+      {
+        "id": "VR-200",
+        "changed_fields": ["body", "effective_date"]
+      }
+    ]
+  },
+  "output_policy": {
+    "include_raw_bodies": false,
+    "claims": "Snapshot differences only; no live monitoring, authenticity check, legal advice, or legal clearance."
+  }
+}

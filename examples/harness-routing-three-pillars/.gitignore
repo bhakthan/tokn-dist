@@ -1,0 +1,7 @@
+.env
+.tokn/
+work/
+artifacts/
+*.exe
+__pycache__/
+*.pyc

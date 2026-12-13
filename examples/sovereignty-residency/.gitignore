@@ -1,0 +1,8 @@
+.env
+.nospace/
+.tokn/
+work/
+out/
+__pycache__/
+*.pyc
+*.log

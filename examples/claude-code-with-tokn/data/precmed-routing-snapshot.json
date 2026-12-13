@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "task_id": "synthetic-precmed-board-review-001",
+  "prompt": "Independently review this synthetic oncology variant-board interpretation for evidence gaps and conflicting assumptions; do not make a treatment decision.",
+  "domain": "precmed",
+  "mode": "precmed",
+  "live_case_id": "synthetic-case-0042",
+  "stakes": "safety_critical",
+  "candidates": [
+    {
+      "id": "clinical-worker-google",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "family": "google",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8081/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "independent-reviewer-openai",
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "family": "openai",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8082/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "backup-reviewer-mai",
+      "provider": "mai",
+      "model": "mai-code-2",
+      "family": "mai",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8083/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    }
+  ],
+  "external_host_caller": true,
+  "external_host_name": "mcp",
+  "authorized_tools": [
+    "route_context",
+    "route_harness",
+    "route_intelligence",
+    "route_token"
+  ],
+  "authorized_tools_bound": true
+}

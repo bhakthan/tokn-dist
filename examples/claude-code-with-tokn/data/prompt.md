@@ -1,0 +1,3 @@
+# Authorized live-mode prompt — synthetic training fixture only
+
+Review a synthetic oncology variant-board packet associated with `synthetic-case-0042`. Check the evidence trail and data-quality assumptions using the active `precmed` domain tools and gates. Report every requested finding with its identifier; do not silently suppress lower-priority items. Distinguish missing evidence, uncertainty, and a hard gate. Do not recommend treatment, make an eligibility decision, or infer facts that are absent from the synthetic packet. If the case is not actually bound in the active TOKN session, or a required gate/verifier is unavailable, stop and tell the operator what must be bound or reviewed. Do not edit source data.

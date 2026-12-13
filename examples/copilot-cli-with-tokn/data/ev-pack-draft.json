@@ -1,0 +1,28 @@
+{
+  "synthetic_fixture": true,
+  "organization": "Nordlicht Mobility & Battery Engineering GmbH (fictional)",
+  "passport": {
+    "passport_id": "synthetic-ev-pack-2026-001",
+    "battery_type": "electric_vehicle_battery",
+    "market": "EU",
+    "regulation_reference": "EU 2023/1542 (illustrative reference only)",
+    "declared_chemistry": "LFP",
+    "cathode_active_material_formula": "LiNi0.6Mn0.2Co0.2O2",
+    "chemistry_review_status": "intentionally_inconsistent_fixture",
+    "carbon_footprint": {
+      "functional_unit": "1 kWh of battery capacity",
+      "carbon_footprint_kg_co2e_per_kwh": 62.4,
+      "total_carbon_footprint_kg_co2e": 18720,
+      "lifecycle_stage_kg_co2e": {
+        "raw_material_acquisition_and_preprocessing": 25.1,
+        "main_product_production": 29.6,
+        "distribution": 2.3,
+        "end_of_life_and_recycling": 5.4
+      },
+      "performance_class": "C (synthetic placeholder)",
+      "methodology_reference": "synthetic-placeholder-not-a-validated-methodology",
+      "verification_status": "not_verified",
+      "data_quality_note": "All values are invented solely for the walkthrough; do not report or rely on them."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "task_id": "kestrel-fr-10k-basel3-q4-review",
+  "prompt": "Review the quarterly 10-K risk disclosures against the Basel III market-risk capital figures and list each figure that needs a source citation.",
+  "domain": "finrisk",
+  "live_case_id": "FR-2026-Q4-10K-BASEL3",
+  "stakes": "normal",
+  "profile": "balance",
+  "session_id": "kestrel-fr-10k-session-1",
+  "context_tokens_used": 92000,
+  "mandatory_tokens": 18000,
+  "tool_schema_tokens": 6000,
+  "output_reserve_tokens": 4096,
+  "expected_output_tokens": 2000,
+  "candidate_file_count": 18,
+  "largest_tool_output_bytes": 65536,
+  "parallel_workstreams": 3,
+  "horizon_turns": 4,
+  "dollar_budget_remaining": 40,
+  "dollar_budget_used_frac": 0.35,
+  "required_tools": ["filing_section_extract"],
+  "optional_tools": ["citation_lookup", "peer_disclosure_search"],
+  "authorized_tools": ["filing_section_extract", "citation_lookup", "peer_disclosure_search", "finrisk_var_check", "finrisk_var_verify"],
+  "authorized_tools_bound": true,
+  "candidates": [
+    {
+      "id": "fr-std-openai",
+      "provider": "openai",
+      "model": "gpt-6-astra",
+      "family": "openai",
+      "tier": "standard",
+      "context_window": 128000,
+      "capability_score": 0.78,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 2.50,
+        "cache_read_per_million": 0.25,
+        "cache_write_per_million": 3.125,
+        "output_per_million": 10.00
+      }
+    },
+    {
+      "id": "fr-std-gemini",
+      "provider": "gemini",
+      "model": "gemini-4-argon",
+      "family": "google",
+      "tier": "standard",
+      "context_window": 128000,
+      "capability_score": 0.70,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 1.10,
+        "cache_read_per_million": 0.11,
+        "cache_write_per_million": 1.375,
+        "output_per_million": 4.40
+      }
+    },
+    {
+      "id": "fr-frontier-gemini",
+      "provider": "gemini",
+      "model": "gemini-4-neon",
+      "family": "google",
+      "tier": "frontier",
+      "context_window": 128000,
+      "capability_score": 0.90,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 7.00,
+        "cache_read_per_million": 0.70,
+        "cache_write_per_million": 8.75,
+        "output_per_million": 28.00
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Solstice Battery Passport Registry (fictional)",
+    "version": "0.1.0",
+    "description": "Synthetic EU Battery Regulation 2023/1542-style passport API for the Solstice Applied Research & Industrial Engineering Lab, a fictional organization created for this walkthrough. It is not a conformant or certified passport implementation and contains no real product data."
+  },
+  "paths": {
+    "/passports": {
+      "get": {
+        "operationId": "listPassports",
+        "summary": "List battery passports",
+        "responses": {
+          "200": {
+            "description": "A page of passports",
+            "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/BatteryPassport"}}}}
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPassport",
+        "summary": "Create a battery passport",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BatteryPassport"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BatteryPassport"}}}
+          },
+          "422": {
+            "description": "Validation failed",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/passports/summary": {
+      "get": {
+        "operationId": "getPassportSummary",
+        "summary": "Counts by battery category. Static route: must win over /passports/{id} for the literal path 'summary'.",
+        "responses": {
+          "200": {
+            "description": "Summary counts",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PassportSummary"}}}
+          }
+        }
+      }
+    },
+    "/passports/{id}": {
+      "parameters": [
+        {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}
+      ],
+      "get": {
+        "operationId": "getPassport",
+        "summary": "Fetch one passport",
+        "responses": {
+          "200": {
+            "description": "The passport",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BatteryPassport"}}}
+          },
+          "404": {
+            "description": "Not found",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      },
+      "put": {
+        "operationId": "replacePassport",
+        "summary": "Replace one passport",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BatteryPassport"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Replaced",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BatteryPassport"}}}
+          },
+          "404": {
+            "description": "Not found",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/passports/{id}/carbon-footprint": {
+      "parameters": [
+        {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}
+      ],
+      "get": {
+        "operationId": "getCarbonFootprint",
+        "summary": "Carbon footprint of one passport",
+        "responses": {
+          "200": {
+            "description": "Carbon footprint",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CarbonFootprint"}}}
+          },
+          "404": {
+            "description": "Not found",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Manufacturer": {
+        "type": "object",
+        "required": ["name", "country_iso2"],
+        "properties": {
+          "name": {"type": "string"},
+          "country_iso2": {"type": "string", "minLength": 2, "maxLength": 2},
+          "site_id": {"type": "string"}
+        }
+      },
+      "LifecycleStageFootprint": {
+        "type": "object",
+        "required": ["stage", "kgco2e"],
+        "properties": {
+          "stage": {"type": "string", "enum": ["raw_material", "cell_manufacturing", "distribution", "use", "end_of_life"]},
+          "kgco2e": {"type": "number", "minimum": 0}
+        }
+      },
+      "CarbonFootprint": {
+        "type": "object",
+        "required": ["total_kgco2e", "lifecycle_stages"],
+        "properties": {
+          "total_kgco2e": {"type": "number", "minimum": 0},
+          "functional_unit_kwh": {"type": "number", "exclusiveMinimum": 0},
+          "performance_class": {"type": "string", "enum": ["A", "B", "C"]},
+          "lifecycle_stages": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/LifecycleStageFootprint"}
+          }
+        }
+      },
+      "MaterialComposition": {
+        "type": "object",
+        "required": ["material", "mass_fraction"],
+        "properties": {
+          "material": {"type": "string"},
+          "mass_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+          "constituents": {
+            "type": "array",
+            "description": "Recursive bill of materials: a constituent is itself a MaterialComposition.",
+            "items": {"$ref": "#/components/schemas/MaterialComposition"}
+          }
+        }
+      },
+      "DueDiligenceRecord": {
+        "type": "object",
+        "required": ["status", "evidence_refs"],
+        "properties": {
+          "status": {"type": "string", "enum": ["not_started", "in_review", "verified"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "BatteryPassport": {
+        "type": "object",
+        "required": ["id", "batteryCategory", "manufacturer"],
+        "properties": {
+          "id": {"type": "string"},
+          "batteryCategory": {"type": "string", "enum": ["EV", "industrial", "LMT", "SLI", "portable"]},
+          "manufacturer": {"$ref": "#/components/schemas/Manufacturer"},
+          "carbonFootprint": {"$ref": "#/components/schemas/CarbonFootprint"},
+          "materials": {"type": "array", "items": {"$ref": "#/components/schemas/MaterialComposition"}},
+          "dueDiligence": {"$ref": "#/components/schemas/DueDiligenceRecord"}
+        }
+      },
+      "PassportSummary": {
+        "type": "object",
+        "required": ["count", "by_category"],
+        "properties": {
+          "count": {"type": "integer", "minimum": 0},
+          "by_category": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {"error": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "solstice.kinase-fep-work/1",
+  "scenario": "Synthetic kinase KIN-7 lead-optimization pair L07 -> L11. Fictional target and compounds, invented for this walkthrough; not a real assay or dataset.",
+  "temperature_k": 298.15,
+  "gas_constant_kcal_mol_k": 0.00198720425864083,
+  "conventions": {
+    "forward_work": "U1 - U0 sampled in state A (L07), kcal/mol",
+    "reverse_work": "B -> A work sampled in state B (L11), kcal/mol; reverse values carry the opposite sign of the forward process",
+    "hysteresis_work_mode": "|forward Zwanzig - reverse Zwanzig|",
+    "hysteresis_replica_mode": "|mean(replica_ddg) + mean(reverse_replica_ddg)|"
+  },
+  "cases": [
+    {
+      "id": "constant-work-analytical",
+      "lesson": "A perfectly constant work sample returns the exact point estimate, but its BAR variance is exactly zero. It is not overlap-qualified, and the placeholder SEM is not an uncertainty.",
+      "forward_work_kcalmol": [2.25, 2.25, 2.25, 2.25],
+      "reverse_work_kcalmol": [-2.25, -2.25, -2.25, -2.25],
+      "expected": {
+        "ddg_kcalmol": 2.25,
+        "ddg_forward_zwanzig_kcalmol": 2.25,
+        "ddg_reverse_zwanzig_kcalmol": 2.25,
+        "hysteresis_kcalmol": 0.0,
+        "overlap_sufficient": false,
+        "uncertainty": "insufficient_overlap_or_nonpositive_variance",
+        "sem_kcalmol_placeholder": 1.0
+      }
+    },
+    {
+      "id": "saturated-poor-overlap-trap",
+      "lesson": "One sample per side with a 500 kcal/mol work value. The BAR root is a symmetric zero, the exponential averages collapse onto one sample, and the overlap check must fail closed.",
+      "forward_work_kcalmol": [500.0],
+      "reverse_work_kcalmol": [500.0],
+      "expected": {
+        "ddg_kcalmol": 0.0,
+        "ddg_forward_zwanzig_kcalmol": 500.0,
+        "ddg_reverse_zwanzig_kcalmol": -500.0,
+        "hysteresis_kcalmol": 1000.0,
+        "overlap_sufficient": false,
+        "uncertainty": "insufficient_overlap_or_nonpositive_variance",
+        "sem_kcalmol_placeholder": 1.0
+      }
+    },
+    {
+      "id": "noisy-overlap-well-sampled",
+      "lesson": "A realistic spread in work values gives a positive BAR variance. This is the only work-sample case here where an analytical SEM is defined, and the BAR estimate lies between the two one-sided Zwanzig estimates.",
+      "forward_work_kcalmol": [1.8, 2.4, 2.1, 2.7, 1.6, 2.2, 2.0, 2.5],
+      "reverse_work_kcalmol": [-2.0, -2.6, -1.9, -2.3, -2.1, -1.7, -2.4, -2.2],
+      "expected": {
+        "ddg_kcalmol": 2.1564713676601537,
+        "ddg_forward_zwanzig_kcalmol": 2.064902207151579,
+        "ddg_reverse_zwanzig_kcalmol": 2.2103215430361436,
+        "hysteresis_kcalmol": 0.14541933588456457,
+        "overlap_sufficient": true,
+        "uncertainty": "bar_analytical_sem",
+        "sem_kcalmol": 0.0759695501421208
+      }
+    },
+    {
+      "id": "replica-statistics-student-t",
+      "lesson": "Three independent replicas give a Student-t 95% interval with df = 2. Reverse replicas are B -> A, so their mean enters the hysteresis with the sign shown.",
+      "replica_ddg_kcalmol": [1.0, 2.0, 3.0],
+      "reverse_replica_ddg_kcalmol": [-1.0, -2.0, -3.0],
+      "expected": {
+        "ddg_kcalmol": 2.0,
+        "sem_kcalmol": 0.5773502691896258,
+        "ci95_half_width_kcalmol": 2.48433820832296,
+        "ci_method": "student_t_95",
+        "replication_verified": true,
+        "hysteresis_kcalmol": 0.0
+      }
+    },
+    {
+      "id": "single-replicate-trap",
+      "lesson": "One replica has no spread. The tool reports SEM 0.0 with insufficient_replicates. Zero here means unknown, not precise.",
+      "replica_ddg_kcalmol": [1.5],
+      "expected": {
+        "ddg_kcalmol": 1.5,
+        "sem_kcalmol": 0.0,
+        "uncertainty": "insufficient_replicates",
+        "ci_method": "undefined_for_one_replica"
+      }
+    }
+  ],
+  "student_t_95_df2": {
+    "tool_table_value": 4.303,
+    "exact_closed_form": "sqrt(722/39) = 4.30265...",
+    "note": "For df = 2 the two-sided 95% critical value has the closed form sqrt(8q/(1-4q)) with q = 0.475^2, which equals sqrt(722/39)."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "synthetic",
+  "organization": "Ironbridge Grid, Robotics & Air-Quality Systems (fictional)",
+  "scenario": "air-gapped factory-floor workcell",
+  "region": "LOCAL",
+  "air_gap": true,
+  "allows": {
+    "endpoints": ["http://127.0.0.1:11434/v1"]
+  },
+  "refuses": ["https://api.openai.com/v1", "all other external endpoints"],
+  "notes": [
+    "LOCAL means loopback/on-premise only; local_on_prem candidates must still use the approved local endpoint.",
+    "The fixture is synthetic and does not configure a production firewall."
+  ]
+}

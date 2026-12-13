@@ -1,0 +1,8 @@
+{
+  "region": "EU",
+  "allowed_hosts": [
+    "gateway.rhein-alpen.example.eu"
+  ],
+  "suppress_external_telemetry": true,
+  "locked": true
+}

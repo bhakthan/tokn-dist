@@ -149,4 +149,7 @@ made by an earlier delegated task.
 
 ## Related
 
+- [Copilot CLI + TOKN](../copilot-cli-with-tokn/README.md): end-to-end GitHub Copilot CLI workflow for EU Battery Passport (`batterypass`), ESG, DE sovereignty, MCP routing parity, and integrity auditing.
+- [Claude Code + TOKN](../claude-code-with-tokn/README.md): end-to-end Claude Code workflow for Precision Oncology (`precmed`, `oncology`, `clintrial`, `drugdisc`, `synbio`), Swiss `CH` residency, cross-family councils over MCP, and integrity auditing.
+- [Codex CLI + TOKN](../codex-with-tokn/README.md): end-to-end OpenAI Codex CLI workflow for Power Grid (`powergrid`), cobot (`physai`), and NAAQS (`atmchem`) systems with `.codex/config.toml`, `AGENTS.md`, `US`/`LOCAL` sovereignty, MCP routing, and gRPC `toolsvc`.
 - [t3code](../t3code/README.md): drive TOKN from T3 Code over ACP.

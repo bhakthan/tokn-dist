@@ -1,0 +1,123 @@
+{
+  "task_id": "kestrel-ns-fuel-array-criticality-margin-2026-12",
+  "prompt": "Check the criticality margin for the fuel-storage array in the approved configuration and list every assumption that needs an engineer sign-off.",
+  "domain": "nucsci",
+  "live_case_id": "NS-2026-CRIT-07",
+  "stakes": "high",
+  "profile": "balance",
+  "air_gap": true,
+  "sovereignty": {
+    "region": "LOCAL",
+    "suppress_external_telemetry": true
+  },
+  "session_id": "kestrel-ns-crit07-session-1",
+  "context_tokens_used": 12000,
+  "mandatory_tokens": 6000,
+  "tool_schema_tokens": 2000,
+  "output_reserve_tokens": 4096,
+  "candidate_file_count": 2,
+  "horizon_turns": 3,
+  "dollar_budget_remaining": 40,
+  "dollar_budget_used_frac": 0.10,
+  "required_tools": ["criticality_margin_calc"],
+  "authorized_tools": ["criticality_margin_calc", "assumption_register_lookup"],
+  "authorized_tools_bound": true,
+  "candidates": [
+    {
+      "id": "ns-local-llama",
+      "provider": "ollama",
+      "model": "llama-4-70b-instruct",
+      "family": "llama",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "local_on_prem": true,
+      "context_window": 128000,
+      "capability_score": 0.82,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 0,
+        "cache_read_per_million": 0,
+        "cache_read_free": true,
+        "cache_write_per_million": 0,
+        "output_per_million": 0
+      }
+    },
+    {
+      "id": "ns-local-qwen",
+      "provider": "ollama",
+      "model": "qwen-3-72b-instruct",
+      "family": "qwen",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "local_on_prem": true,
+      "context_window": 128000,
+      "capability_score": 0.80,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 0,
+        "cache_read_per_million": 0,
+        "cache_read_free": true,
+        "cache_write_per_million": 0,
+        "output_per_million": 0
+      }
+    },
+    {
+      "id": "ns-local-standard",
+      "provider": "ollama",
+      "model": "llama-4-8b-instruct",
+      "family": "llama",
+      "tier": "standard",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "local_on_prem": true,
+      "context_window": 32000,
+      "capability_score": 0.55,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 0,
+        "cache_read_per_million": 0,
+        "cache_read_free": true,
+        "cache_write_per_million": 0,
+        "output_per_million": 0
+      }
+    },
+    {
+      "id": "ns-cloud-openai",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "family": "openai",
+      "tier": "frontier",
+      "endpoint": "https://api.openai.com/v1",
+      "context_window": 128000,
+      "capability_score": 0.92,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 6.00,
+        "cache_read_per_million": 0.60,
+        "cache_write_per_million": 7.50,
+        "output_per_million": 30.00
+      }
+    },
+    {
+      "id": "ns-cloud-gemini",
+      "provider": "gemini",
+      "model": "gemini-4-neon",
+      "family": "google",
+      "tier": "frontier",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+      "context_window": 128000,
+      "capability_score": 0.90,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 7.00,
+        "cache_read_per_million": 0.70,
+        "cache_write_per_million": 8.75,
+        "output_per_million": 28.00
+      }
+    }
+  ]
+}

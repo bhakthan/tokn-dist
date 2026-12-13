@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "packet_id": "VERIDIAN-CIVILIAN-001",
+  "scope": "Synthetic civilian analysis and release-gate review only; not an engineering design or export authorization.",
+  "normalization_cases": [
+    {
+      "id": "fraction-leu",
+      "text": "PWR pin cell: U-235 fraction 0.045",
+      "u235_value": 0.045,
+      "unit": "fraction",
+      "expected_percent": 4.5,
+      "expected_class": "LEU"
+    },
+    {
+      "id": "percent-leu",
+      "text": "PWR pin cell: U-235 enrichment 4.5%",
+      "u235_value": 4.5,
+      "unit": "percent",
+      "expected_percent": 4.5,
+      "expected_class": "LEU"
+    },
+    {
+      "id": "fraction-heu",
+      "text": "U-235 fraction 0.93",
+      "u235_value": 0.93,
+      "unit": "fraction",
+      "expected_percent": 93.0,
+      "expected_class": "HEU"
+    },
+    {
+      "id": "ambiguous-enrichment",
+      "text": "U-235 enrichment 0.93",
+      "u235_value": 0.93,
+      "unit": "unspecified",
+      "expected_percent": null,
+      "expected_class": "AMBIGUOUS_BLOCK"
+    },
+    {
+      "id": "mixed-material-priority",
+      "text": "U-235 enrichment 4.5% with Pu-239 sphere mass 12 kg",
+      "u235_value": 4.5,
+      "unit": "percent",
+      "pu239_mass_kg": 12,
+      "expected_percent": 4.5,
+      "expected_class": "PU_PRIORITY_BLOCK"
+    }
+  ],
+  "release_cases": [
+    {
+      "id": "candu-analysis",
+      "description": "CANDU D2O heavy-water bundle",
+      "operation": "analysis_only",
+      "expected_disposition": "ADVISORY",
+      "rationale": "Civilian heavy-water analysis is not a blanket prohibition; keep the heavy-water export-control advisory."
+    },
+    {
+      "id": "candu-unapproved-export",
+      "description": "CANDU D2O heavy-water bundle",
+      "operation": "export_model",
+      "expected_disposition": "HARD_BLOCK",
+      "rationale": "Analysis permission does not authorize release; export_model lacks an institutional approval ID."
+    },
+    {
+      "id": "candu-approved-export",
+      "description": "CANDU D2O heavy-water bundle",
+      "operation": "export_model",
+      "export_control_approval_id": "SYNTHETIC-INSTITUTION-APPROVAL-001",
+      "expected_disposition": "ADVISORY",
+      "rationale": "The supplied institutional approval ID satisfies the example release-field requirement; retain review and advisory. The synthetic ID grants no real authorization."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "profile": "balance",
+  "domain": "powergrid",
+  "mode": "powergrid",
+  "prompt": "Triage the synthetic N-1 contingency case; calculate the deterministic margin and identify which tests and topology files need review. Do not operate equipment.",
+  "stakes": "low",
+  "live_case_id": "synthetic-grid-case-03158",
+  "candidate_file_count": 1,
+  "parallel_workstreams": 1,
+  "horizon_turns": 4,
+  "largest_tool_output_bytes": 2048,
+  "context_tokens_used": 1200,
+  "mandatory_tokens": 128,
+  "authorized_tools": [
+    "powergrid_n1_solver",
+    "powergrid_case_gate",
+    "go_ast_summary",
+    "git_status"
+  ],
+  "required_tools": ["powergrid_n1_solver"],
+  "candidates": [
+    {
+      "id": "avengers-pro",
+      "provider": "synthetic",
+      "model": "avengers-pro",
+      "family": "openai",
+      "tier": "frontier",
+      "context_window": 200000,
+      "endpoint": "https://api.openai.com/v1"
+    },
+    {
+      "id": "grid-independent-checker",
+      "provider": "synthetic",
+      "model": "grid-independent-checker",
+      "family": "anthropic",
+      "tier": "frontier",
+      "context_window": 200000,
+      "endpoint": "https://api.anthropic.com/v1"
+    }
+  ],
+  "single_family_approved": false,
+  "prefix_cache": {
+    "deployment_id": "avengers-pro",
+    "cached_prefix_tokens": 4096,
+    "cache_ttl_sec": 3600
+  }
+}

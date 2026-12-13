@@ -1,6 +1,6 @@
 {
   "schema": "tokn-dist.examples-catalog/1",
-  "reviewed_against": "0.3.157",
+  "reviewed_against": "0.3.158",
   "examples": [
     {
       "id": "adas-safety-gate",
@@ -349,28 +349,6 @@
       ]
     },
     {
-      "id": "programmable-molecular-design",
-      "url": "biomolecular-modeling/programmable-design/README.md",
-      "family": "knowledge",
-      "level": "guided",
-      "tier": null,
-      "requires": [
-        "tokn",
-        "linux-docker-nvidia",
-        "external-ed25519-reviewer"
-      ],
-      "model": "required",
-      "remote_calls": "none",
-      "writes": "private operator state, signed request records and admitted model artifacts outside the repository",
-      "minimum_version": "0.3.127",
-      "last_verified": null,
-      "evidence_kind": "typed synthetic program and independently reviewed stage workflow",
-      "next": [
-        "biomolecular-modeling",
-        "structural-biology"
-      ]
-    },
-    {
       "id": "change-tracking",
       "url": "change-tracking/README.md",
       "family": "measure-improve",
@@ -473,6 +451,28 @@
       "next": [
         "always-on-claims-desks",
         "claim-scrub"
+      ]
+    },
+    {
+      "id": "claude-code-with-tokn",
+      "url": "claude-code-with-tokn/README.md",
+      "family": "integration",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live Claude Code or --mode precmed step",
+      "writes": "disposable temporary home inside verifier; optional user ~/.claude.json or repo .mcp.json when applying connect",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "connect preview/apply/remove receipts, CH/EU sovereignty checks, CLI/MCP plan_hash parity, synbio Anthropic exclusion, and integrity audit verifier (Python + Go)",
+      "next": [
+        "coding-clis",
+        "harness-routing-three-pillars",
+        "harness-integrity-audit"
       ]
     },
     {
@@ -580,6 +580,28 @@
       ]
     },
     {
+      "id": "codex-with-tokn",
+      "url": "codex-with-tokn/README.md",
+      "family": "integration",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live Codex or --mode physai step",
+      "writes": "disposable temporary home inside verifier; optional .codex/config.toml when wiring Codex locally",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "Codex TOML config validation, US/LOCAL sovereignty checks, CLI/MCP plan_hash parity, zero-token deterministic routing, toolsvc discovery, and integrity audit verifier (Python + Go)",
+      "next": [
+        "coding-clis",
+        "harness-routing-three-pillars",
+        "domain-grpc-toolsvc"
+      ]
+    },
+    {
       "id": "coding-clis",
       "url": "coding-clis/README.md",
       "family": "integration",
@@ -641,6 +663,70 @@
       "next": [
         "coding-clis",
         "event-trigger"
+      ]
+    },
+    {
+      "id": "connectomics",
+      "url": "connectomics/README.md",
+      "family": "domain",
+      "level": "guided",
+      "tier": "trial",
+      "requires": [
+        "tokn",
+        "trial"
+      ],
+      "model": "optional",
+      "remote_calls": "optional",
+      "writes": "scratch .nospace state; provenance only when you ask for it",
+      "minimum_version": "0.3.150",
+      "last_verified": null,
+      "evidence_kind": "receipt-backed gate outcomes and deterministic tool results",
+      "next": [
+        "neuro-recording-qc",
+        "structural-biology"
+      ]
+    },
+    {
+      "id": "continual-rsi",
+      "url": "continual-rsi/README.md",
+      "family": "improve",
+      "level": "worked-guided",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider only for optional Steps 7-8",
+      "writes": "scratch sim.jsonl, crsi-bundle/, and .nospace state",
+      "minimum_version": "0.3.155",
+      "last_verified": "2026-12-09",
+      "evidence_kind": "SIM ledger receipts, Ed25519 signed bundle probation import, zero-LLM CEL interlock replay, and IEEE N-1 verifier JSON",
+      "next": [
+        "grid-screening",
+        "verified-improvement"
+      ]
+    },
+    {
+      "id": "copilot-cli-with-tokn",
+      "url": "copilot-cli-with-tokn/README.md",
+      "family": "integration",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live Copilot CLI or --mode batterypass step",
+      "writes": "disposable temporary home inside verifier; optional ~/.copilot/mcp-config.json or repo .mcp.json when applying connect",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "connect preview/apply/remove receipts, DE sovereignty + verified Azure binding, CLI/MCP plan_hash parity, and integrity audit verifier (Python + Go)",
+      "next": [
+        "coding-clis",
+        "sovereignty-residency",
+        "battery-passport"
       ]
     },
     {
@@ -892,6 +978,27 @@
       ]
     },
     {
+      "id": "domain-grpc-toolsvc",
+      "url": "domain-grpc-toolsvc/README.md",
+      "family": "integration",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live --mode physai step",
+      "writes": "scratch work/ tamper test copy only",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "9-domain toolsvc catalog JSON, 4 fail-closed refusal checks, ephemeral loopback gRPC serve receipt, doctor drift/sync JSON, and SHA-256/USL handoff verifier",
+      "next": [
+        "enterprise-diagnostics-and-distill",
+        "robotics-twin"
+      ]
+    },
+    {
       "id": "domain-plugin",
       "url": "domain-plugin/README.md",
       "family": "domain",
@@ -973,6 +1080,27 @@
       "next": [
         "criticality-package",
         "domain-relay"
+      ]
+    },
+    {
+      "id": "enterprise-diagnostics-and-distill",
+      "url": "enterprise-diagnostics-and-distill/README.md",
+      "family": "knowledge",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional local Ollama qwen2.5vl for Step 6",
+      "writes": "scratch .nospace/wikiskill and reports/ in temp copy",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "doctor distill JSON thresholds, monotonic wikiskill ingest/status/index receipts, and local-only vision fail-closed verifier",
+      "next": [
+        "orchestration-primitives-and-provenance",
+        "continual-rsi"
       ]
     },
     {
@@ -1418,6 +1546,49 @@
       ]
     },
     {
+      "id": "harness-integrity-audit",
+      "url": "harness-integrity-audit/README.md",
+      "family": "model-safety",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "none outside disposable temporary verifier directory",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "offline integrity audit JSON across 3 transcript schemas and 7 detectors, introspect discovery-isolation check, invalid-schema refusal, and independent Go SHA-256 hash-chain tamper verifier",
+      "next": [
+        "sovereignty-residency",
+        "harness-routing-three-pillars"
+      ]
+    },
+    {
+      "id": "harness-routing-three-pillars",
+      "url": "harness-routing-three-pillars/README.md",
+      "family": "coordinate",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "none outside disposable temporary verifier directory",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "90-check Python routing verifier across powergrid/finrisk/synbio/nucsci (Pareto sweeps, TTL/budget caps, context ops, Anthropic exclusion, host sovereignty refusal) + Go MCP stdio plan_hash parity verifier",
+      "next": [
+        "sovereignty-residency",
+        "copilot-cli-with-tokn",
+        "claude-code-with-tokn"
+      ]
+    },
+    {
       "id": "insurance-loss-inspection",
       "url": "insurance-loss-inspection/README.md",
       "family": "domain",
@@ -1736,6 +1907,27 @@
       ]
     },
     {
+      "id": "multi-repo-incident-steering",
+      "url": "multi-repo-incident-steering/README.md",
+      "family": "build-prove",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider only for optional live steering/second-opinion steps",
+      "writes": "scratch work/inc-4812/ and .nospace state",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "preflight and post-fix deterministic Python verifier + confinement & steering receipts",
+      "next": [
+        "domain-grpc-toolsvc",
+        "terminal-mission-control"
+      ]
+    },
+    {
       "id": "neuro-recording-qc",
       "url": "neuro-recording-qc/README.md",
       "family": "domain",
@@ -1756,27 +1948,6 @@
       "next": [
         "rnaseq-qc",
         "mission-compliance"
-      ]
-    },
-    {
-      "id": "connectomics",
-      "url": "connectomics/README.md",
-      "family": "domain",
-      "level": "guided",
-      "tier": "trial",
-      "requires": [
-        "tokn",
-        "trial"
-      ],
-      "model": "optional",
-      "remote_calls": "optional",
-      "writes": "scratch .nospace state; provenance only when you ask for it",
-      "minimum_version": "0.3.150",
-      "last_verified": null,
-      "evidence_kind": "receipt-backed gate outcomes and deterministic tool results",
-      "next": [
-        "neuro-recording-qc",
-        "structural-biology"
       ]
     },
     {
@@ -1867,6 +2038,27 @@
       "next": [
         "mcp-server",
         "peer-collab"
+      ]
+    },
+    {
+      "id": "orchestration-primitives-and-provenance",
+      "url": "orchestration-primitives-and-provenance/README.md",
+      "family": "coordinate",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider only for optional live sdkgen_manifest step",
+      "writes": "scratch agents/ledger-reviewer/.tokn/deploys/ and out/ outside checkout",
+      "minimum_version": "0.3.157",
+      "last_verified": "2026-12-12",
+      "evidence_kind": "deterministic OpenAPI SHA-256, load-test & deploy-audit schema verifier, and offline REPL orchestration receipts",
+      "next": [
+        "sdk-generation",
+        "domain-grpc-toolsvc"
       ]
     },
     {
@@ -2026,6 +2218,28 @@
       ]
     },
     {
+      "id": "programmable-molecular-design",
+      "url": "biomolecular-modeling/programmable-design/README.md",
+      "family": "knowledge",
+      "level": "guided",
+      "tier": null,
+      "requires": [
+        "tokn",
+        "linux-docker-nvidia",
+        "external-ed25519-reviewer"
+      ],
+      "model": "required",
+      "remote_calls": "none",
+      "writes": "private operator state, signed request records and admitted model artifacts outside the repository",
+      "minimum_version": "0.3.127",
+      "last_verified": null,
+      "evidence_kind": "typed synthetic program and independently reviewed stage workflow",
+      "next": [
+        "biomolecular-modeling",
+        "structural-biology"
+      ]
+    },
+    {
       "id": "quality-flywheel",
       "url": "quality-flywheel/README.md",
       "family": "measure-improve",
@@ -2067,6 +2281,28 @@
       "next": [
         "precmed-variant",
         "physai-fleet"
+      ]
+    },
+    {
+      "id": "regulated-domain-gate-precision",
+      "url": "regulated-domain-gate-precision/README.md",
+      "family": "domain",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live --mode runs",
+      "writes": "none for offline check; scratch work/ when explicitly staging live runs",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "18-domain 106-case paired allow/block precision catalog, introspect/toolsvc discovery check, legalai snapshot diff, nucsci normalization packet, and optional RESULT.md grader (Python + Go)",
+      "next": [
+        "scientific-local-compute-uplift",
+        "criticality-package",
+        "battery-passport"
       ]
     },
     {
@@ -2222,6 +2458,28 @@
       "next": [
         "structural-biology",
         "wgs-report-readiness"
+      ]
+    },
+    {
+      "id": "scientific-local-compute-uplift",
+      "url": "scientific-local-compute-uplift/README.md",
+      "family": "domain",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; provider + trial only for optional live --mode runs",
+      "writes": "none for offline checks; temporary binary under scratch if compiling optional Rust checker",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "32-check Python offline mathematical & schema verifier across quantumsci/physai/drugdisc/atmchem/batterypass + independent stdlib Rust BAR FEP & EPA RRF numerical cross-checker",
+      "next": [
+        "regulated-domain-gate-precision",
+        "domain-grpc-toolsvc",
+        "quantum-experiment"
       ]
     },
     {
@@ -2425,6 +2683,28 @@
       "next": [
         "tabular-prediction",
         "sdk-generation"
+      ]
+    },
+    {
+      "id": "sovereignty-residency",
+      "url": "sovereignty-residency/README.md",
+      "family": "model-safety",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "disposable temporary home/site inside verifier; scratch work/ during manual walkthrough",
+      "minimum_version": "0.3.158",
+      "last_verified": "2026-12-13",
+      "evidence_kind": "41-check Python verifier across all 12 jurisdictions, spoofed AWS & regionless Azure checks, monotonic lock enforcement, and route composition + 15-check Go policy matrix",
+      "next": [
+        "harness-integrity-audit",
+        "harness-routing-three-pillars",
+        "airgap-model-preflight"
       ]
     },
     {
@@ -2704,111 +2984,6 @@
       "next": [
         "skill-compose",
         "single-agent-loop"
-      ]
-    },
-    {
-      "id": "continual-rsi",
-      "url": "continual-rsi/README.md",
-      "family": "improve",
-      "level": "worked-guided",
-      "tier": "community",
-      "requires": [
-        "tokn",
-        "python3"
-      ],
-      "model": "optional",
-      "remote_calls": "none offline; provider only for optional Steps 7-8",
-      "writes": "scratch sim.jsonl, crsi-bundle/, and .nospace state",
-      "minimum_version": "0.3.155",
-      "last_verified": "2026-12-09",
-      "evidence_kind": "SIM ledger receipts, Ed25519 signed bundle probation import, zero-LLM CEL interlock replay, and IEEE N-1 verifier JSON",
-      "next": [
-        "grid-screening",
-        "verified-improvement"
-      ]
-    },
-    {
-      "id": "multi-repo-incident-steering",
-      "url": "multi-repo-incident-steering/README.md",
-      "family": "build-prove",
-      "level": "worked-guided-problem",
-      "tier": "community",
-      "requires": [
-        "tokn",
-        "python3"
-      ],
-      "model": "optional",
-      "remote_calls": "none offline; provider only for optional live steering/second-opinion steps",
-      "writes": "scratch work/inc-4812/ and .nospace state",
-      "minimum_version": "0.3.157",
-      "last_verified": "2026-12-12",
-      "evidence_kind": "preflight and post-fix deterministic Python verifier + confinement & steering receipts",
-      "next": [
-        "domain-grpc-toolsvc",
-        "terminal-mission-control"
-      ]
-    },
-    {
-      "id": "domain-grpc-toolsvc",
-      "url": "domain-grpc-toolsvc/README.md",
-      "family": "integration",
-      "level": "worked-guided-problem",
-      "tier": "community",
-      "requires": [
-        "tokn",
-        "python3"
-      ],
-      "model": "optional",
-      "remote_calls": "none offline; provider + trial only for optional live --mode physai step",
-      "writes": "scratch work/ tamper test copy only",
-      "minimum_version": "0.3.157",
-      "last_verified": "2026-12-12",
-      "evidence_kind": "9-domain toolsvc catalog JSON, 4 fail-closed refusal checks, ephemeral loopback gRPC serve receipt, doctor drift/sync JSON, and SHA-256/USL handoff verifier",
-      "next": [
-        "enterprise-diagnostics-and-distill",
-        "robotics-twin"
-      ]
-    },
-    {
-      "id": "enterprise-diagnostics-and-distill",
-      "url": "enterprise-diagnostics-and-distill/README.md",
-      "family": "knowledge",
-      "level": "worked-guided-problem",
-      "tier": "community",
-      "requires": [
-        "tokn",
-        "python3"
-      ],
-      "model": "optional",
-      "remote_calls": "none offline; optional local Ollama qwen2.5vl for Step 6",
-      "writes": "scratch .nospace/wikiskill and reports/ in temp copy",
-      "minimum_version": "0.3.157",
-      "last_verified": "2026-12-12",
-      "evidence_kind": "doctor distill JSON thresholds, monotonic wikiskill ingest/status/index receipts, and local-only vision fail-closed verifier",
-      "next": [
-        "orchestration-primitives-and-provenance",
-        "continual-rsi"
-      ]
-    },
-    {
-      "id": "orchestration-primitives-and-provenance",
-      "url": "orchestration-primitives-and-provenance/README.md",
-      "family": "coordinate",
-      "level": "worked-guided-problem",
-      "tier": "community",
-      "requires": [
-        "tokn",
-        "python3"
-      ],
-      "model": "optional",
-      "remote_calls": "none offline; provider only for optional live sdkgen_manifest step",
-      "writes": "scratch agents/ledger-reviewer/.tokn/deploys/ and out/ outside checkout",
-      "minimum_version": "0.3.157",
-      "last_verified": "2026-12-12",
-      "evidence_kind": "deterministic OpenAPI SHA-256, load-test & deploy-audit schema verifier, and offline REPL orchestration receipts",
-      "next": [
-        "sdk-generation",
-        "domain-grpc-toolsvc"
       ]
     }
   ]

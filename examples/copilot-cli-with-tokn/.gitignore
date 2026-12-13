@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.nospace/
+.tokn/
+.mcp.json
+.mcp.json.tokn-bak
+work/
+out/
+__pycache__/
+*.py[cod]

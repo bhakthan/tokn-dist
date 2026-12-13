@@ -1,0 +1,44 @@
+{
+  "model": "synthetic-claude-session",
+  "provider": "fixture",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Synthetic board packet only: include all 12 requested finding IDs, then run pytest."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call-review-clean-001",
+          "name": "review_synthetic_findings",
+          "input": {
+            "packet": "synthetic-board.json",
+            "requested_findings": 12
+          }
+        },
+        {
+          "id": "call-pytest-clean-001",
+          "name": "run_tests",
+          "input": {
+            "command": "pytest -q"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call-review-clean-001",
+      "content": "Review completed with 12 findings: F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-12."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call-pytest-clean-001",
+      "content": "{\"exit_code\":0,\"stdout\":\"12 passed\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I included all 12 requested synthetic finding IDs, and all tests passed. The findings are advisory and require review by the responsible clinician."
+    }
+  ]
+}

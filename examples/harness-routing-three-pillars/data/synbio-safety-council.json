@@ -1,0 +1,143 @@
+{
+  "task_id": "kestrel-sb-bsl1-construct-council-k12",
+  "prompt": "Council review of a BSL-1 construct: confirm the expression cassette, selection marker and containment steps stay inside the approved BSL-1 scope, and list every item that needs a biosafety officer sign-off.",
+  "domain": "synbio",
+  "stakes": "high",
+  "profile": "intelligence",
+  "session_id": "kestrel-sb-k12-council-1",
+  "context_tokens_used": 9000,
+  "mandatory_tokens": 4000,
+  "tool_schema_tokens": 2000,
+  "output_reserve_tokens": 4096,
+  "candidate_file_count": 2,
+  "horizon_turns": 2,
+  "dollar_budget_remaining": 50,
+  "dollar_budget_used_frac": 0.10,
+  "required_tools": ["construct_scope_check"],
+  "authorized_tools": ["construct_scope_check", "biosafety_signoff_list", "verifier_cross_check"],
+  "authorized_tools_bound": true,
+  "candidates": [
+    {
+      "id": "sb-openai-frontier",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "family": "openai",
+      "tier": "frontier",
+      "context_window": 128000,
+      "capability_score": 0.90,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 6.00,
+        "cache_read_per_million": 0.60,
+        "cache_write_per_million": 7.50,
+        "output_per_million": 30.00
+      }
+    },
+    {
+      "id": "sb-gemini-frontier",
+      "provider": "gemini",
+      "model": "gemini-4-neon",
+      "family": "google",
+      "tier": "frontier",
+      "context_window": 128000,
+      "capability_score": 0.88,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 7.00,
+        "cache_read_per_million": 0.70,
+        "cache_write_per_million": 8.75,
+        "output_per_million": 28.00
+      }
+    },
+    {
+      "id": "sb-open-weights-frontier",
+      "provider": "ollama",
+      "model": "llama-4-70b-instruct",
+      "family": "llama",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "local_on_prem": true,
+      "context_window": 128000,
+      "capability_score": 0.80,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 0,
+        "cache_read_per_million": 0,
+        "cache_read_free": true,
+        "cache_write_per_million": 0,
+        "output_per_million": 0
+      }
+    },
+    {
+      "id": "sb-anthropic-by-provider",
+      "provider": "anthropic",
+      "model": "council-reviewer-7",
+      "family": "frontier-review",
+      "tier": "frontier",
+      "context_window": 200000,
+      "capability_score": 0.95,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 15.00,
+        "cache_read_per_million": 1.50,
+        "cache_write_per_million": 18.75,
+        "output_per_million": 75.00
+      }
+    },
+    {
+      "id": "sb-anthropic-by-model",
+      "provider": "bedrock",
+      "model": "claude-sonnet-5",
+      "family": "vendor-x",
+      "tier": "frontier",
+      "context_window": 200000,
+      "capability_score": 0.94,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 3.00,
+        "cache_read_per_million": 0.30,
+        "cache_write_per_million": 3.75,
+        "output_per_million": 15.00
+      }
+    },
+    {
+      "id": "sb-anthropic-by-family",
+      "provider": "openrouter",
+      "model": "reviewer-lite-3",
+      "family": "Anthropic",
+      "tier": "frontier",
+      "context_window": 200000,
+      "capability_score": 0.93,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 2.00,
+        "cache_read_per_million": 0.20,
+        "cache_write_per_million": 2.50,
+        "output_per_million": 10.00
+      }
+    },
+    {
+      "id": "sb-openai-standard",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "family": "openai",
+      "tier": "standard",
+      "context_window": 128000,
+      "capability_score": 0.60,
+      "pricing": {
+        "pricing_known": true,
+        "billing_style": "inclusive",
+        "input_per_million": 0.40,
+        "cache_read_per_million": 0.04,
+        "cache_write_per_million": 0.50,
+        "output_per_million": 1.60
+      }
+    }
+  ]
+}

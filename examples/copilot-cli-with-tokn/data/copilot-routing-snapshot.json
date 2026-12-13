@@ -1,0 +1,58 @@
+{
+  "domain": "batterypass",
+  "mode": "batterypass",
+  "prompt": "Review the synthetic EU Battery Passport API and ESG carbon-footprint disclosure change; preserve domain gates, DE residency, test evidence, and human approval.",
+  "external_host_name": "mcp",
+  "stakes": "high",
+  "profile": "balance",
+  "horizon_turns": 8,
+  "air_gap": false,
+  "candidate_file_count": 10,
+  "context_tokens_used": 130000,
+  "mandatory_tokens": 20000,
+  "largest_tool_output_bytes": 90000,
+  "parallel_workstreams": 2,
+  "deterministic_tool": "bp_check_chemistry",
+  "deterministic_verifier": "bp_validate_passport",
+  "required_tools": [
+    "bp_check_chemistry",
+    "bp_validate_passport",
+    "esg_check_cf_methodology"
+  ],
+  "optional_tools": [
+    "bp_diff_schemas",
+    "bp_advance_lifecycle"
+  ],
+  "authorized_tools": [
+    "bp_check_chemistry",
+    "bp_validate_passport",
+    "esg_check_cf_methodology",
+    "bp_diff_schemas",
+    "bp_advance_lifecycle"
+  ],
+  "live_case_id": "synthetic-nordlicht-battery-esg-001",
+  "candidates": [
+    {
+      "id": "avengers-pro-frankfurt",
+      "model": "Avengers-Pro",
+      "provider": "azure-openai",
+      "endpoint": "https://battery-de-ai.openai.azure.com",
+      "family": "avengers",
+      "tier": "frontier",
+      "context_window": 250000
+    },
+    {
+      "id": "claude-haiku-eu-central",
+      "model": "Claude Haiku 4.5",
+      "provider": "aws-bedrock",
+      "endpoint": "https://bedrock-runtime.eu-central-1.amazonaws.com",
+      "family": "anthropic",
+      "tier": "fast",
+      "context_window": 250000
+    }
+  ],
+  "prefix_cache": {
+    "deployment_id": "avengers-pro-frankfurt",
+    "cached_prefix_tokens": 12000
+  }
+}

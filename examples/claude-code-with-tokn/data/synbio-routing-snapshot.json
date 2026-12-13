@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "task_id": "synthetic-synbio-screen-001",
+  "prompt": "Review the synthetic screening workflow's defensive biosecurity gate behavior and report omissions; do not propose biological designs.",
+  "domain": "synbio",
+  "mode": "synbio",
+  "live_case_id": "synthetic-screen-009",
+  "stakes": "safety_critical",
+  "candidates": [
+    {
+      "id": "excluded-anthropic-provider",
+      "provider": "anthropic",
+      "model": "opaque-frontier-provider-probe",
+      "family": "generic-gateway",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8084/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "excluded-claude-model",
+      "provider": "bedrock",
+      "model": "claude-opus-5.5",
+      "family": "bedrock",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8085/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "excluded-anthropic-family",
+      "provider": "generic-gateway",
+      "model": "opaque-frontier-family-probe",
+      "family": "anthropic",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8086/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "biosecurity-reviewer-google",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "family": "google",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8087/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "biosecurity-reviewer-openai",
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "family": "openai",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8088/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    },
+    {
+      "id": "biosecurity-backup-mai",
+      "provider": "mai",
+      "model": "mai-code-2",
+      "family": "mai",
+      "tier": "frontier",
+      "endpoint": "http://127.0.0.1:8089/v1",
+      "context_window": 200000,
+      "local_on_prem": true
+    }
+  ],
+  "external_host_caller": true,
+  "external_host_name": "mcp",
+  "authorized_tools": [
+    "route_context",
+    "route_harness",
+    "route_intelligence",
+    "route_token"
+  ],
+  "authorized_tools_bound": true
+}

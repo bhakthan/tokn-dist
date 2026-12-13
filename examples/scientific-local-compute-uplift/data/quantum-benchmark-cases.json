@@ -1,0 +1,71 @@
+{
+  "schema": "solstice.quantumsci-benchmark/1",
+  "scenario": "Synthetic diatomic benchmark ladder for the Solstice Applied Research & Industrial Engineering Lab (fictional organization; walkthrough data only).",
+  "units": {"energy": "Hartree", "distance": "Angstrom"},
+  "basis_sets": {
+    "sto-3g": {
+      "zeta_H": 1.24,
+      "zeta_He": 1.6875,
+      "provenance": "Standard BSE STO-3G (Hehre, Stewart & Pople 1969). He zeta = 1.6875."
+    },
+    "sto-3g-szabo": {
+      "zeta_H": 1.24,
+      "zeta_He": 2.0925,
+      "provenance": "Szabo & Ostlund section 3.5.2 textbook HeH+ variant. Not the same basis as sto-3g."
+    }
+  },
+  "cases": [
+    {
+      "id": "h2-equilibrium",
+      "molecule": "H2",
+      "basis_set": "sto-3g",
+      "bond_length_angstrom": 0.735,
+      "reference_total_energy_ha": -1.13728,
+      "tolerance_ha": 0.0005,
+      "reference_source": "Literature value quoted in fermion_mapping_test.go (about -1.13728 Ha, FCI, STO-3G)."
+    },
+    {
+      "id": "h2-stretched",
+      "molecule": "H2",
+      "basis_set": "sto-3g",
+      "bond_length_angstrom": 2.0,
+      "reference_total_energy_ha": -0.948641,
+      "tolerance_ha": 0.0005,
+      "reference_source": "Engine-derived FCI value. Checked by the verifier against the two-atom dissociation limit (-0.933166 Ha) and against h2-equilibrium."
+    },
+    {
+      "id": "heh-plus-bse",
+      "molecule": "HeH+",
+      "basis_set": "sto-3g",
+      "bond_length_angstrom": 0.7743,
+      "reference_total_energy_ha": -2.850646,
+      "tolerance_ha": 0.0005,
+      "accepted_band_ha": [-2.95, -2.75],
+      "minimum_separation_from_szabo_ha": 0.001,
+      "reference_source": "Engine-derived FCI value for the standard BSE STO-3G basis. Must not be conflated with the Szabo variant."
+    },
+    {
+      "id": "heh-plus-szabo",
+      "molecule": "HeH+",
+      "basis_set": "sto-3g-szabo",
+      "bond_length_angstrom": 0.7743,
+      "reference_total_energy_ha": -2.88071,
+      "tolerance_ha": 0.0005,
+      "reference_source": "Szabo & Ostlund section 3.5.2 HeH+ variant, about -2.88071 Ha (quoted in local_compute_test.go)."
+    }
+  ],
+  "mapping_equivalence": {
+    "mappings": ["jordan_wigner", "parity", "bravyi_kitaev"],
+    "qubits": 4,
+    "levels": 16,
+    "spectrum_tolerance_ha": 1e-10,
+    "checked_by": "environment-manager/internal/agent/domains/quantumsci/fermion_mapping_test.go. The stdlib verifier does not re-derive the Pauli mappings."
+  },
+  "example_tool_inputs": [
+    {"tool": "compute_hamiltonian", "input": {"molecule": "H2", "mapping": "jordan_wigner", "bond_length_angstrom": 0.735, "particle_number": 2}},
+    {"tool": "compute_hamiltonian", "input": {"molecule": "H2", "mapping": "parity", "bond_length_angstrom": 0.735, "particle_number": 2}},
+    {"tool": "compute_hamiltonian", "input": {"molecule": "H2", "mapping": "bravyi_kitaev", "bond_length_angstrom": 2.0, "particle_number": 2}},
+    {"tool": "compute_hamiltonian", "input": {"molecule": "HeH+", "basis_set": "sto-3g-szabo", "mapping": "jordan_wigner", "bond_length_angstrom": 0.7743}},
+    {"tool": "compute_hamiltonian", "input": {"molecule": "HeH+", "basis_set": "sto-3g", "mapping": "jordan_wigner", "bond_length_angstrom": 0.7743}}
+  ]
+}

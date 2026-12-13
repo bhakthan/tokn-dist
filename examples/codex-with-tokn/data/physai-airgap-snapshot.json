@@ -1,0 +1,55 @@
+{
+  "profile": "balance",
+  "domain": "physai",
+  "mode": "physai",
+  "prompt": "Review the synthetic cobot workcell patch while preserving all mandatory safety evidence. Do not control hardware.",
+  "air_gap": true,
+  "stakes": "high",
+  "live_case_id": "synthetic-physai-cell-03158",
+  "candidate_file_count": 20,
+  "parallel_workstreams": 4,
+  "horizon_turns": 8,
+  "largest_tool_output_bytes": 120000,
+  "context_tokens_used": 110000,
+  "mandatory_tokens": 10000,
+  "authorized_tools": [
+    "plan_collision_free_path",
+    "submit_safety_audit",
+    "go_ast_summary",
+    "git_status"
+  ],
+  "required_tools": ["plan_collision_free_path"],
+  "candidates": [
+    {
+      "id": "remote-frontier",
+      "provider": "synthetic",
+      "model": "remote-frontier",
+      "family": "openai",
+      "tier": "frontier",
+      "context_window": 200000,
+      "endpoint": "https://api.openai.com/v1",
+      "local_on_prem": false
+    },
+    {
+      "id": "factory-qwen-frontier",
+      "provider": "synthetic",
+      "model": "qwen-physicalai",
+      "family": "qwen",
+      "tier": "frontier",
+      "context_window": 128000,
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "local_on_prem": true
+    },
+    {
+      "id": "factory-llama-checker",
+      "provider": "synthetic",
+      "model": "llama-physicalai-checker",
+      "family": "llama",
+      "tier": "frontier",
+      "context_window": 128000,
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "local_on_prem": true
+    }
+  ],
+  "single_family_approved": false
+}

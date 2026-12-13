@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "tokn": {
+      "command": "tokn",
+      "args": [
+        "serve",
+        "--mode",
+        "mcp",
+        "--profile",
+        "simple",
+        "--tools",
+        "route_,git_,go_ast_summary,ts_ast_summary",
+        "--tool-prefix",
+        "tokn_"
+      ]
+    }
+  }
+}
