@@ -639,6 +639,14 @@
     "2026-12-11": {
       "count": 7,
       "uniques": 4
+    },
+    "2026-12-12": {
+      "count": 29,
+      "uniques": 16
+    },
+    "2026-12-13": {
+      "count": 20,
+      "uniques": 9
     }
   },
   "downloads_daily": {
@@ -788,7 +796,8 @@
     "2026-12-10": 3,
     "2026-12-11": 7,
     "2026-12-12": 14,
-    "2026-12-13": 6
+    "2026-12-13": 6,
+    "2026-12-15": 6
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2546,6 +2555,18 @@
         "tokn_windows_amd64.exe": 15
       },
       "total": 1487
+    },
+    "2026-12-15": {
+      "assets": {
+        "SHA256SUMS": 20,
+        "SHA256SUMS.sig": 18,
+        "tokn_darwin_amd64": 12,
+        "tokn_darwin_arm64": 15,
+        "tokn_linux_amd64": 18,
+        "tokn_linux_arm64": 12,
+        "tokn_windows_amd64.exe": 15
+      },
+      "total": 1493
     }
   },
   "downloads_state_v2": {
@@ -2805,27 +2826,27 @@
       },
       "v0.3.158/SHA256SUMS": {
         "carry": 0,
-        "last": 4
+        "last": 5
       },
       "v0.3.158/SHA256SUMS.sig": {
         "carry": 0,
-        "last": 2
+        "last": 3
       },
       "v0.3.158/tokn_darwin_amd64": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.158/tokn_darwin_arm64": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.158/tokn_linux_amd64": {
         "carry": 0,
-        "last": 2
+        "last": 3
       },
       "v0.3.158/tokn_linux_arm64": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.158/tokn_windows_amd64.exe": {
         "carry": 0,
@@ -2841,21 +2862,15 @@
       "uniques": 3
     },
     {
-      "count": 16,
+      "count": 20,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
     },
     {
       "count": 7,
-      "path": "/bhakthan/tokn-dist/graphs/traffic",
-      "title": "/graphs/traffic",
-      "uniques": 1
-    },
-    {
-      "count": 7,
-      "path": "/bhakthan/tokn-dist/pulse",
-      "title": "/pulse",
+      "path": "/bhakthan/tokn-dist/actions",
+      "title": "/actions",
       "uniques": 1
     },
     {
@@ -2866,8 +2881,14 @@
     },
     {
       "count": 6,
-      "path": "/bhakthan/tokn-dist/actions",
-      "title": "/actions",
+      "path": "/bhakthan/tokn-dist/graphs/traffic",
+      "title": "/graphs/traffic",
+      "uniques": 1
+    },
+    {
+      "count": 6,
+      "path": "/bhakthan/tokn-dist/pulse",
+      "title": "/pulse",
       "uniques": 1
     },
     {
@@ -2897,7 +2918,7 @@
   ],
   "referrers": [
     {
-      "count": 28,
+      "count": 30,
       "referrer": "github.com",
       "uniques": 1
     },
@@ -2913,7 +2934,7 @@
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-13T21:49:40.195691+00:00",
+  "updated_at": "2026-12-15T01:59:08.600308+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3554,6 +3575,14 @@
     "2026-12-11": {
       "count": 15,
       "uniques": 3
+    },
+    "2026-12-12": {
+      "count": 22,
+      "uniques": 1
+    },
+    "2026-12-13": {
+      "count": 21,
+      "uniques": 4
     }
   }
 }
