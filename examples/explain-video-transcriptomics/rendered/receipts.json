@@ -1,0 +1,219 @@
+{
+  "batch_design": {
+    "batches": [
+      "Batch_A",
+      "Batch_B"
+    ],
+    "conditions": [
+      "Vehicle",
+      "IFNg_24h"
+    ],
+    "connected": true,
+    "edges": [
+      {
+        "batch": "Batch_A",
+        "condition": "Vehicle"
+      },
+      {
+        "batch": "Batch_A",
+        "condition": "IFNg_24h"
+      },
+      {
+        "batch": "Batch_B",
+        "condition": "Vehicle"
+      },
+      {
+        "batch": "Batch_B",
+        "condition": "IFNg_24h"
+      }
+    ],
+    "status": "pass",
+    "status_label": "CONNECTED BIPARTITE GRAPH: 1 COMPONENT (CONTRAST IDENTIFIABLE)"
+  },
+  "confidence": 0.9,
+  "corridors": [
+    {
+      "detail": "Upstream fastq/alignment QC \u0026 count provenance verified",
+      "source": "compbio",
+      "status": "ALLOW",
+      "target": "transcriptomics"
+    },
+    {
+      "detail": "GRCh38 / GENCODE v45 coordinate build parity confirmed",
+      "source": "genomics",
+      "status": "ALLOW",
+      "target": "transcriptomics"
+    },
+    {
+      "detail": "BH-FDR padj \u0026 n_tests=18420 satisfied MTC gate",
+      "source": "transcriptomics",
+      "status": "ALLOW",
+      "target": "compbio"
+    },
+    {
+      "detail": "6 ANALYSIS_READY samples handed off (research-only cap 0.90)",
+      "source": "transcriptomics",
+      "status": "ALLOW",
+      "target": "oncology"
+    },
+    {
+      "detail": "De-identified expression signature routed for translational review",
+      "source": "transcriptomics",
+      "status": "ALLOW",
+      "target": "precmed"
+    },
+    {
+      "detail": "IFN-gamma response targets exported for MoA prioritization",
+      "source": "transcriptomics",
+      "status": "ALLOW",
+      "target": "drugdisc"
+    },
+    {
+      "detail": "Blocked: unvalidated bulk RNA-seq surrogate cannot promote trial endpoint",
+      "source": "transcriptomics",
+      "status": "HARD-BLOCK",
+      "target": "clintrial"
+    },
+    {
+      "detail": "Cross-tissue neuro-immune pathway comparison cleared",
+      "source": "transcriptomics",
+      "status": "ALLOW",
+      "target": "neurosci"
+    }
+  ],
+  "differential_expression": {
+    "adjusted_output_column": "padj",
+    "alpha": 0.05,
+    "correction_method": "bh",
+    "lfc_threshold": 1.0,
+    "method": "DESeq2_median_of_ratios + Welch_t",
+    "n_ref_samples": 3,
+    "n_test_samples": 3,
+    "n_tests": 18420,
+    "points": [
+      {
+        "gene": "IFIT1",
+        "log2_fc": 3.62,
+        "neg_log10_padj": 7.1,
+        "sig": "up"
+      },
+      {
+        "gene": "ISG15",
+        "log2_fc": 3.14,
+        "neg_log10_padj": 6.4,
+        "sig": "up"
+      },
+      {
+        "gene": "MX1",
+        "log2_fc": 2.78,
+        "neg_log10_padj": 5.5,
+        "sig": "up"
+      },
+      {
+        "gene": "CXCL10",
+        "log2_fc": 2.45,
+        "neg_log10_padj": 4.9,
+        "sig": "up"
+      },
+      {
+        "gene": "STAT1",
+        "log2_fc": 1.88,
+        "neg_log10_padj": 3.8,
+        "sig": "up"
+      },
+      {
+        "gene": "BCL2",
+        "log2_fc": -2.31,
+        "neg_log10_padj": 5.1,
+        "sig": "down"
+      },
+      {
+        "gene": "MYC",
+        "log2_fc": -1.72,
+        "neg_log10_padj": 3.4,
+        "sig": "down"
+      },
+      {
+        "gene": "ACTB",
+        "log2_fc": 0.09,
+        "neg_log10_padj": 0.25,
+        "sig": "ns"
+      },
+      {
+        "gene": "GAPDH",
+        "log2_fc": -0.18,
+        "neg_log10_padj": 0.42,
+        "sig": "ns"
+      },
+      {
+        "gene": "RPL13A",
+        "log2_fc": 0.31,
+        "neg_log10_padj": 0.78,
+        "sig": "ns"
+      }
+    ],
+    "significant_count": 7
+  },
+  "modality": "bulk_rnaseq",
+  "protocol": "polya",
+  "run_id": 9007199254740993,
+  "samples": [
+    {
+      "phase": "ANALYSIS_READY",
+      "rin": 8.8,
+      "rrna_rate": 3.4,
+      "sample": "S1_CTRL_B1",
+      "unique_mapping_rate": 91.6,
+      "verdict": "PASS"
+    },
+    {
+      "phase": "ANALYSIS_READY",
+      "rin": 8.4,
+      "rrna_rate": 4.7,
+      "sample": "S2_CTRL_B2",
+      "unique_mapping_rate": 89.2,
+      "verdict": "PASS"
+    },
+    {
+      "phase": "ANALYSIS_READY",
+      "rin": 8.5,
+      "rrna_rate": 4.1,
+      "sample": "S3_CTRL_B1",
+      "unique_mapping_rate": 90.4,
+      "verdict": "PASS"
+    },
+    {
+      "phase": "ANALYSIS_READY",
+      "rin": 8.3,
+      "rrna_rate": 5.2,
+      "sample": "S4_IFNG_B1",
+      "unique_mapping_rate": 88.9,
+      "verdict": "PASS"
+    },
+    {
+      "phase": "ANALYSIS_READY",
+      "rin": 8.1,
+      "rrna_rate": 6.0,
+      "sample": "S5_IFNG_B2",
+      "unique_mapping_rate": 87.5,
+      "verdict": "PASS"
+    },
+    {
+      "phase": "ANALYSIS_READY",
+      "rin": 8.6,
+      "rrna_rate": 3.8,
+      "sample": "S6_IFNG_B2",
+      "unique_mapping_rate": 91.1,
+      "verdict": "PASS"
+    },
+    {
+      "phase": "QUARANTINED",
+      "rin": 3.8,
+      "rrna_rate": 31.2,
+      "sample": "S7_LOW_RIN",
+      "unique_mapping_rate": 41.2,
+      "verdict": "FAIL"
+    }
+  ],
+  "study": "Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)"
+}

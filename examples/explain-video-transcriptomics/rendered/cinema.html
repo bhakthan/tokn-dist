@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer — TOKN Explainer Cinema</title>
+<style>
+  :root {
+    --bg: #050811;
+    --panel: #0c1322;
+    --panel-2: #111b30;
+    --border: #1e2d4a;
+    --text: #e6edf7;
+    --muted: #8ea1be;
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --crimson: #f43f5e;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 18% 0%, #0d1930 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12, 19, 34, 0.92);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: var(--cyan);
+  }
+  .pill.hash {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--emerald);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  main {
+    width: 100%;
+    max-width: 1320px;
+    margin: 18px auto;
+    padding: 0 18px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stage-wrap {
+    position: relative;
+    background: #04070f;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  button:hover { border-color: var(--cyan); background: #162440; }
+  button.primary {
+    background: linear-gradient(135deg, #0891b2, #059669);
+    border-color: rgba(34, 211, 238, 0.5);
+    color: #fff;
+  }
+  button.recording {
+    background: rgba(244, 63, 94, 0.22);
+    border-color: var(--crimson);
+    color: #fecdd3;
+  }
+  input[type="range"] { flex: 1 1 220px; accent-color: var(--cyan); }
+  .timecode {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 96px;
+    text-align: right;
+  }
+  .chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chap-btn {
+    font-size: 12px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .chap-btn.active {
+    color: #fff;
+    border-color: var(--cyan);
+    background: rgba(34, 211, 238, 0.15);
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(12, 19, 34, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .meta-bar strong { color: var(--amber); }
+  details {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--cyan); }
+  pre {
+    margin: 10px 0 0;
+    padding: 12px;
+    background: #050914;
+    border-radius: 8px;
+    overflow: auto;
+    max-height: 320px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="pill">TOKN EXPLAIN-VIDEO</span>
+    <span class="pill">TRANSCRIPTOMICS</span>
+    <span class="pill">VERIFIED RECEIPT</span>
+    <h1>Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer</h1>
+  </div>
+  <span class="pill hash">SHA-256 d7388bc39eff</span>
+</header>
+
+<main>
+  <div class="stage-wrap">
+    <canvas id="stage" width="1280" height="720" aria-label="TOKN Solution Explainer Cinema"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="btnPlay" class="primary" type="button">Pause</button>
+    <button id="btnPrev" type="button">Prev</button>
+    <button id="btnNext" type="button">Next</button>
+    <button id="btnRestart" type="button">Restart</button>
+    <input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Timeline Scrubber" />
+    <span id="timecode" class="timecode">00.0s / 00.0s</span>
+    <button id="btnAudio" type="button">Sound: Off</button>
+    <button id="btnRecord" type="button">Export WebM Video</button>
+  </div>
+
+  <div id="chapters" class="chapters" role="navigation" aria-label="Scene Chapters"></div>
+
+  <div class="meta-bar">
+    <div><strong>Honesty &amp; Governance:</strong> Bulk/single-cell transcriptomics QC &amp; BH-FDR differential expression receipt visualization. CellGemma perturbation outputs are strictly research/preclinical (TierModeled confidence &lt;= 0.40) and require wet-lab validation.</div>
+    <div id="recordStatus">Air-gap standalone 60fps Canvas player (zero CDN)</div>
+  </div>
+
+  <details>
+    <summary>Ground-Truth Canonical Receipt Inspector (SHA-256 d7388bc39eff · lossless raw JSON)</summary>
+    <pre id="receiptView">{
+  &#34;batch_design&#34;: {
+    &#34;batches&#34;: [
+      &#34;Batch_A&#34;,
+      &#34;Batch_B&#34;
+    ],
+    &#34;conditions&#34;: [
+      &#34;Vehicle&#34;,
+      &#34;IFNg_24h&#34;
+    ],
+    &#34;connected&#34;: true,
+    &#34;edges&#34;: [
+      {
+        &#34;batch&#34;: &#34;Batch_A&#34;,
+        &#34;condition&#34;: &#34;Vehicle&#34;
+      },
+      {
+        &#34;batch&#34;: &#34;Batch_A&#34;,
+        &#34;condition&#34;: &#34;IFNg_24h&#34;
+      },
+      {
+        &#34;batch&#34;: &#34;Batch_B&#34;,
+        &#34;condition&#34;: &#34;Vehicle&#34;
+      },
+      {
+        &#34;batch&#34;: &#34;Batch_B&#34;,
+        &#34;condition&#34;: &#34;IFNg_24h&#34;
+      }
+    ],
+    &#34;status&#34;: &#34;pass&#34;,
+    &#34;status_label&#34;: &#34;CONNECTED BIPARTITE GRAPH: 1 COMPONENT (CONTRAST IDENTIFIABLE)&#34;
+  },
+  &#34;confidence&#34;: 0.9,
+  &#34;corridors&#34;: [
+    {
+      &#34;detail&#34;: &#34;Upstream fastq/alignment QC \u0026 count provenance verified&#34;,
+      &#34;source&#34;: &#34;compbio&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;transcriptomics&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;GRCh38 / GENCODE v45 coordinate build parity confirmed&#34;,
+      &#34;source&#34;: &#34;genomics&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;transcriptomics&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;BH-FDR padj \u0026 n_tests=18420 satisfied MTC gate&#34;,
+      &#34;source&#34;: &#34;transcriptomics&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;compbio&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;6 ANALYSIS_READY samples handed off (research-only cap 0.90)&#34;,
+      &#34;source&#34;: &#34;transcriptomics&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;oncology&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;De-identified expression signature routed for translational review&#34;,
+      &#34;source&#34;: &#34;transcriptomics&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;precmed&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;IFN-gamma response targets exported for MoA prioritization&#34;,
+      &#34;source&#34;: &#34;transcriptomics&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;drugdisc&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;Blocked: unvalidated bulk RNA-seq surrogate cannot promote trial endpoint&#34;,
+      &#34;source&#34;: &#34;transcriptomics&#34;,
+      &#34;status&#34;: &#34;HARD-BLOCK&#34;,
+      &#34;target&#34;: &#34;clintrial&#34;
+    },
+    {
+      &#34;detail&#34;: &#34;Cross-tissue neuro-immune pathway comparison cleared&#34;,
+      &#34;source&#34;: &#34;transcriptomics&#34;,
+      &#34;status&#34;: &#34;ALLOW&#34;,
+      &#34;target&#34;: &#34;neurosci&#34;
+    }
+  ],
+  &#34;differential_expression&#34;: {
+    &#34;adjusted_output_column&#34;: &#34;padj&#34;,
+    &#34;alpha&#34;: 0.05,
+    &#34;correction_method&#34;: &#34;bh&#34;,
+    &#34;lfc_threshold&#34;: 1.0,
+    &#34;method&#34;: &#34;DESeq2_median_of_ratios + Welch_t&#34;,
+    &#34;n_ref_samples&#34;: 3,
+    &#34;n_test_samples&#34;: 3,
+    &#34;n_tests&#34;: 18420,
+    &#34;points&#34;: [
+      {
+        &#34;gene&#34;: &#34;IFIT1&#34;,
+        &#34;log2_fc&#34;: 3.62,
+        &#34;neg_log10_padj&#34;: 7.1,
+        &#34;sig&#34;: &#34;up&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;ISG15&#34;,
+        &#34;log2_fc&#34;: 3.14,
+        &#34;neg_log10_padj&#34;: 6.4,
+        &#34;sig&#34;: &#34;up&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;MX1&#34;,
+        &#34;log2_fc&#34;: 2.78,
+        &#34;neg_log10_padj&#34;: 5.5,
+        &#34;sig&#34;: &#34;up&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;CXCL10&#34;,
+        &#34;log2_fc&#34;: 2.45,
+        &#34;neg_log10_padj&#34;: 4.9,
+        &#34;sig&#34;: &#34;up&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;STAT1&#34;,
+        &#34;log2_fc&#34;: 1.88,
+        &#34;neg_log10_padj&#34;: 3.8,
+        &#34;sig&#34;: &#34;up&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;BCL2&#34;,
+        &#34;log2_fc&#34;: -2.31,
+        &#34;neg_log10_padj&#34;: 5.1,
+        &#34;sig&#34;: &#34;down&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;MYC&#34;,
+        &#34;log2_fc&#34;: -1.72,
+        &#34;neg_log10_padj&#34;: 3.4,
+        &#34;sig&#34;: &#34;down&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;ACTB&#34;,
+        &#34;log2_fc&#34;: 0.09,
+        &#34;neg_log10_padj&#34;: 0.25,
+        &#34;sig&#34;: &#34;ns&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;GAPDH&#34;,
+        &#34;log2_fc&#34;: -0.18,
+        &#34;neg_log10_padj&#34;: 0.42,
+        &#34;sig&#34;: &#34;ns&#34;
+      },
+      {
+        &#34;gene&#34;: &#34;RPL13A&#34;,
+        &#34;log2_fc&#34;: 0.31,
+        &#34;neg_log10_padj&#34;: 0.78,
+        &#34;sig&#34;: &#34;ns&#34;
+      }
+    ],
+    &#34;significant_count&#34;: 7
+  },
+  &#34;modality&#34;: &#34;bulk_rnaseq&#34;,
+  &#34;protocol&#34;: &#34;polya&#34;,
+  &#34;run_id&#34;: 9007199254740993,
+  &#34;samples&#34;: [
+    {
+      &#34;phase&#34;: &#34;ANALYSIS_READY&#34;,
+      &#34;rin&#34;: 8.8,
+      &#34;rrna_rate&#34;: 3.4,
+      &#34;sample&#34;: &#34;S1_CTRL_B1&#34;,
+      &#34;unique_mapping_rate&#34;: 91.6,
+      &#34;verdict&#34;: &#34;PASS&#34;
+    },
+    {
+      &#34;phase&#34;: &#34;ANALYSIS_READY&#34;,
+      &#34;rin&#34;: 8.4,
+      &#34;rrna_rate&#34;: 4.7,
+      &#34;sample&#34;: &#34;S2_CTRL_B2&#34;,
+      &#34;unique_mapping_rate&#34;: 89.2,
+      &#34;verdict&#34;: &#34;PASS&#34;
+    },
+    {
+      &#34;phase&#34;: &#34;ANALYSIS_READY&#34;,
+      &#34;rin&#34;: 8.5,
+      &#34;rrna_rate&#34;: 4.1,
+      &#34;sample&#34;: &#34;S3_CTRL_B1&#34;,
+      &#34;unique_mapping_rate&#34;: 90.4,
+      &#34;verdict&#34;: &#34;PASS&#34;
+    },
+    {
+      &#34;phase&#34;: &#34;ANALYSIS_READY&#34;,
+      &#34;rin&#34;: 8.3,
+      &#34;rrna_rate&#34;: 5.2,
+      &#34;sample&#34;: &#34;S4_IFNG_B1&#34;,
+      &#34;unique_mapping_rate&#34;: 88.9,
+      &#34;verdict&#34;: &#34;PASS&#34;
+    },
+    {
+      &#34;phase&#34;: &#34;ANALYSIS_READY&#34;,
+      &#34;rin&#34;: 8.1,
+      &#34;rrna_rate&#34;: 6.0,
+      &#34;sample&#34;: &#34;S5_IFNG_B2&#34;,
+      &#34;unique_mapping_rate&#34;: 87.5,
+      &#34;verdict&#34;: &#34;PASS&#34;
+    },
+    {
+      &#34;phase&#34;: &#34;ANALYSIS_READY&#34;,
+      &#34;rin&#34;: 8.6,
+      &#34;rrna_rate&#34;: 3.8,
+      &#34;sample&#34;: &#34;S6_IFNG_B2&#34;,
+      &#34;unique_mapping_rate&#34;: 91.1,
+      &#34;verdict&#34;: &#34;PASS&#34;
+    },
+    {
+      &#34;phase&#34;: &#34;QUARANTINED&#34;,
+      &#34;rin&#34;: 3.8,
+      &#34;rrna_rate&#34;: 31.2,
+      &#34;sample&#34;: &#34;S7_LOW_RIN&#34;,
+      &#34;unique_mapping_rate&#34;: 41.2,
+      &#34;verdict&#34;: &#34;FAIL&#34;
+    }
+  ],
+  &#34;study&#34;: &#34;Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)&#34;
+}
+</pre>
+  </details>
+</main>
+
+<script id="tokn-storyboard" type="application/json">{"schema_version":"1.0","mode":"verified_receipt","title":"Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer","subtitle":"Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)","domain":"transcriptomics","related_domains":["clintrial","compbio","drugdisc","genomics","neurosci","oncology","precmed"],"model_hint":"gpt-6.3-astra","width":1280,"height":720,"fps":30,"total_duration_sec":33.5,"disclaimer":"Bulk/single-cell transcriptomics QC \u0026 BH-FDR differential expression receipt visualization. CellGemma perturbation outputs are strictly research/preclinical (TierModeled confidence \u003c= 0.40) and require wet-lab validation.","confidence_tier":"declared","confidence_cap":0.9,"receipt":{"receipt_sha256":"d7388bc39eff1847a8a600886dc0329076fb4c4d217e33732a2963d6670a6ccf","source_label":"fixtures/alderbrook_rnaseq_receipt.json","mode":"verified_receipt","sample_count":7,"gene_count":18420,"gate_count":8},"scenes":[{"index":0,"id":"hero-overview","title":"Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer","subtitle":"Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)","visual":"title_hero","duration_sec":4.5,"narration":"Transcriptomics explainer bound to receipt d7388bc39eff covering 7 sample(s), 18420 DE test(s), and 8 cross-domain corridor(s).","callouts":["Mode: verified_receipt · SHA-256: d7388bc39eff","Protocol: polya · Build: unspecified · Library: unspecified","Receipt scope: 7 sample(s), 18420 DE test(s), 8 corridor(s)"],"badge":"RECEIPT SEALED","badge_tone":"info","data":{"domain":"transcriptomics","mode":"verified_receipt","receipt_short":"d7388bc39eff"}},{"index":1,"id":"qc-quarantine-gate","title":"RNA-seq QC \u0026 Session SampleLedger","subtitle":"6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)","visual":"qc_gauges","duration_sec":6,"narration":"Assessed 7 sample(s): 6 PASS (ANALYSIS_READY), 0 WARN (FLAGGED), and 1 FAIL/INCOMPLETE (QUARANTINED). Sample S7_LOW_RIN failed QC and is withheld from downstream analysis.","callouts":["PASS (ANALYSIS_READY): 6 of 7 sample(s)","WARN (FLAGGED): 0 · FAIL (QUARANTINED): 1","Ledger blocks omitted or forged phase='ANALYSIS_READY'"],"badge":"1 QUARANTINED","badge_tone":"block","data":{"samples":[{"phase":"ANALYSIS_READY","rin":8.8,"rrna_rate":3.4,"sample":"S1_CTRL_B1","unique_mapping_rate":91.6,"verdict":"PASS"},{"phase":"ANALYSIS_READY","rin":8.4,"rrna_rate":4.7,"sample":"S2_CTRL_B2","unique_mapping_rate":89.2,"verdict":"PASS"},{"phase":"ANALYSIS_READY","rin":8.5,"rrna_rate":4.1,"sample":"S3_CTRL_B1","unique_mapping_rate":90.4,"verdict":"PASS"},{"phase":"ANALYSIS_READY","rin":8.3,"rrna_rate":5.2,"sample":"S4_IFNG_B1","unique_mapping_rate":88.9,"verdict":"PASS"},{"phase":"ANALYSIS_READY","rin":8.1,"rrna_rate":6.0,"sample":"S5_IFNG_B2","unique_mapping_rate":87.5,"verdict":"PASS"},{"phase":"ANALYSIS_READY","rin":8.6,"rrna_rate":3.8,"sample":"S6_IFNG_B2","unique_mapping_rate":91.1,"verdict":"PASS"},{"phase":"QUARANTINED","rin":3.8,"rrna_rate":31.2,"sample":"S7_LOW_RIN","unique_mapping_rate":41.2,"verdict":"FAIL"}]}},{"index":2,"id":"batch-confound-topology","title":"Bipartite Batch-Confound \u0026 Donor Replication Check","subtitle":"CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)","visual":"bipartite_graph","duration_sec":5.5,"narration":"Batch-condition topology check status is PASS (CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)).","callouts":["Status: PASS","CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)","Contrasts require connected batches \u0026 independent biological donors"],"badge":"DESIGN VERIFIED","badge_tone":"pass","data":{"batch_design":{"batches":["Batch_A","Batch_B"],"conditions":["Vehicle","IFNg_24h"],"connected":true,"edges":[{"batch":"Batch_A","condition":"Vehicle"},{"batch":"Batch_A","condition":"IFNg_24h"},{"batch":"Batch_B","condition":"Vehicle"},{"batch":"Batch_B","condition":"IFNg_24h"}],"status":"pass","status_label":"CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)"}}},{"index":3,"id":"volcano-bh-fdr","title":"Differential Expression (BH padj · 18420 tests)","subtitle":"7 significant gene(s) at padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)","visual":"volcano_plot","duration_sec":6.5,"narration":"Differential expression tested 18420 hypotheses with BH multiple-testing correction (padj), identifying 7 significant gene(s) (n=3 vs n=3).","callouts":["Axes: log2 fold change vs -log10(adjusted p / padj)","Thresholds: padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)","Significant genes: 7 across 18420 tests (BH)"],"badge":"BH padj","badge_tone":"pass","data":{"differential_expression":{"adjusted_output_column":"padj","alpha":0.05,"correction_method":"bh","lfc_threshold":1.0,"method":"DESeq2_median_of_ratios + Welch_t","n_ref_samples":3,"n_test_samples":3,"n_tests":18420,"points":[{"gene":"IFIT1","log2_fc":3.62,"neg_log10_padj":7.1,"sig":"up"},{"gene":"ISG15","log2_fc":3.14,"neg_log10_padj":6.4,"sig":"up"},{"gene":"MX1","log2_fc":2.78,"neg_log10_padj":5.5,"sig":"up"},{"gene":"CXCL10","log2_fc":2.45,"neg_log10_padj":4.9,"sig":"up"},{"gene":"STAT1","log2_fc":1.88,"neg_log10_padj":3.8,"sig":"up"},{"gene":"BCL2","log2_fc":-2.31,"neg_log10_padj":5.1,"sig":"down"},{"gene":"MYC","log2_fc":-1.72,"neg_log10_padj":3.4,"sig":"down"},{"gene":"ACTB","log2_fc":0.09,"neg_log10_padj":0.25,"sig":"ns"},{"gene":"GAPDH","log2_fc":-0.18,"neg_log10_padj":0.42,"sig":"ns"},{"gene":"RPL13A","log2_fc":0.31,"neg_log10_padj":0.78,"sig":"ns"}],"significant_count":7}}},{"index":4,"id":"cross-domain-corridors","title":"Bio-Clinical Cross-Domain Corridors (8 evaluated)","subtitle":"7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed","visual":"pipeline_corridor","duration_sec":6.5,"narration":"Evaluated 8 cross-domain corridor handoff(s): 7 cleared and 1 blocked by domain safety boundaries.","callouts":["Corridors evaluated: 8 (7 PASS, 1 BLOCKED)","Sibling domains: clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed","CellGemma TierModeled predictions capped \u003c= 0.40 \u0026 blocked from clinical enrollment"],"badge":"8 CORRIDORS","badge_tone":"warn","data":{"corridors":[{"detail":"Upstream fastq/alignment QC \u0026 count provenance verified","source":"compbio","status":"ALLOW","target":"transcriptomics"},{"detail":"GRCh38 / GENCODE v45 coordinate build parity confirmed","source":"genomics","status":"ALLOW","target":"transcriptomics"},{"detail":"BH-FDR padj \u0026 n_tests=18420 satisfied MTC gate","source":"transcriptomics","status":"ALLOW","target":"compbio"},{"detail":"6 ANALYSIS_READY samples handed off (research-only cap 0.90)","source":"transcriptomics","status":"ALLOW","target":"oncology"},{"detail":"De-identified expression signature routed for translational review","source":"transcriptomics","status":"ALLOW","target":"precmed"},{"detail":"IFN-gamma response targets exported for MoA prioritization","source":"transcriptomics","status":"ALLOW","target":"drugdisc"},{"detail":"Blocked: unvalidated bulk RNA-seq surrogate cannot promote trial endpoint","source":"transcriptomics","status":"HARD-BLOCK","target":"clintrial"},{"detail":"Cross-tissue neuro-immune pathway comparison cleared","source":"transcriptomics","status":"ALLOW","target":"neurosci"}]}},{"index":5,"id":"audit-signoff","title":"Tamper-Evident Receipt Summary \u0026 Human Authority","subtitle":"Bound to receipts.json SHA-256 d7388bc39eff","visual":"verdict_scorecard","duration_sec":4.5,"narration":"Summary sealed to SHA-256 d7388bc39eff with declared provenance cap 0.90. Qualified humans retain final authority.","callouts":["PHI/secret scrub: CLEAN · SHA-256: d7388bc39eff","Confidence: declared (cap 0.90)","Qualified human review required before action"],"badge":"READY FOR REVIEW","badge_tone":"pass","data":{"scores":[{"label":"Receipt Mode","tone":"info","value":"VERIFIED_RECEIPT"},{"label":"Sample QC Ledger","tone":"warn","value":"6 PASS / 0 WARN / 1 FAIL"},{"label":"Multiple-Testing DE","tone":"pass","value":"18420 tests (7 sig · BH)"},{"label":"Cross-Domain Corridors","tone":"info","value":"8 total (7 PASS / 1 BLOCKED)"},{"label":"Provenance Confidence","tone":"pass","value":"declared (cap 0.90)"}]}}],"captions":[{"scene_index":0,"start_ms":0,"duration_ms":2250,"text":"Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer","accent":"cyan"},{"scene_index":0,"start_ms":2250,"duration_ms":2250,"text":"Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)","accent":"cyan"},{"scene_index":1,"start_ms":4500,"duration_ms":3000,"text":"RNA-seq QC \u0026 Session SampleLedger","accent":"crimson"},{"scene_index":1,"start_ms":7500,"duration_ms":3000,"text":"6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)","accent":"crimson"},{"scene_index":2,"start_ms":10500,"duration_ms":2750,"text":"Bipartite Batch-Confound \u0026 Donor Replication Check","accent":"emerald"},{"scene_index":2,"start_ms":13250,"duration_ms":2750,"text":"CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)","accent":"emerald"},{"scene_index":3,"start_ms":16000,"duration_ms":3250,"text":"Differential Expression (BH padj · 18420 tests)","accent":"emerald"},{"scene_index":3,"start_ms":19250,"duration_ms":3250,"text":"7 significant gene(s) at padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)","accent":"emerald"},{"scene_index":4,"start_ms":22500,"duration_ms":3250,"text":"Bio-Clinical Cross-Domain Corridors (8 evaluated)","accent":"amber"},{"scene_index":4,"start_ms":25750,"duration_ms":3250,"text":"7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed","accent":"amber"},{"scene_index":5,"start_ms":29000,"duration_ms":2250,"text":"Tamper-Evident Receipt Summary \u0026 Human Authority","accent":"emerald"},{"scene_index":5,"start_ms":31250,"duration_ms":2250,"text":"Bound to receipts.json SHA-256 d7388bc39eff","accent":"emerald"}],"verification_checks":["visperc figure/transcriptomics: thresholds-drawn, log-axes-labelled, adjusted-p, significant-coloured, replicates-stated","tokn explain-video verify \u003cbundle-dir\u003e: receipt SHA-256 + semantic reconciliation + PHI scrub + timeline bounds","/decide-media score \u003crendered.mp4\u003e --task \"Verify visual continuity, legible axes, and zero frame artifacts\""],"generated_at":"2026-12-15T16:37:01Z"}</script>
+<script>
+(() => {
+  const spec = JSON.parse(document.getElementById("tokn-storyboard").textContent);
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  const COLORS = {
+    bg: "#050914",
+    panel: "#0d1629",
+    border: "#1e3052",
+    text: "#edf3fc",
+    muted: "#8ea1be",
+    cyan: "#22d3ee",
+    emerald: "#10b981",
+    amber: "#f59e0b",
+    crimson: "#f43f5e",
+    violet: "#a78bfa"
+  };
+
+  function toneColor(tone) {
+    if (tone === "pass" || tone === "emerald") return COLORS.emerald;
+    if (tone === "block" || tone === "crimson" || tone === "fail") return COLORS.crimson;
+    if (tone === "warn" || tone === "amber" || tone === "demo") return COLORS.amber;
+    if (tone === "violet") return COLORS.violet;
+    return COLORS.cyan;
+  }
+
+  function asArray(v) { return Array.isArray(v) ? v : []; }
+
+  function wrapLines(text, maxWidth) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const cand = cur ? cur + " " + w : w;
+      if (ctx.measureText(cand).width <= maxWidth || !cur) {
+        cur = cand;
+      } else {
+        lines.push(cur);
+        cur = w;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  // Build cumulative scene timeline.
+  const scenes = asArray(spec.scenes);
+  const timeline = [];
+  let acc = 0;
+  for (const sc of scenes) {
+    const dur = Math.max(1.0, Number(sc.duration_sec) || 4.0);
+    timeline.push({ scene: sc, start: acc, end: acc + dur, dur });
+    acc += dur;
+  }
+  const totalDur = Math.max(1.0, acc);
+
+  // Build chapter buttons.
+  const chapEl = document.getElementById("chapters");
+  const chapButtons = timeline.map((seg, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chap-btn";
+    b.textContent = (i + 1) + ". " + String(seg.scene.title || "").slice(0, 34);
+    b.addEventListener("click", () => { if (!exporting) elapsed = seg.start + 0.01; });
+    chapEl.appendChild(b);
+    return b;
+  });
+
+  const stars = Array.from({ length: 64 }, (_, i) => ({
+    x: ((i * 197.3) % W),
+    y: ((i * 313.7) % H),
+    r: 0.9 + (i % 3) * 0.6,
+    sp: 6 + (i % 5) * 4
+  }));
+
+  let playing = true;
+  let exporting = false;
+  let activeRecorder = null;
+  let elapsed = 0;
+  let lastTS = performance.now();
+  let audioCtx = null, audioOn = false, lastBeepScene = -1;
+
+  function playSceneChime(idx) {
+    if (!audioOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const freqs = [261.63, 329.63, 392.00, 440.00, 523.25, 587.33];
+      osc.type = "sine";
+      osc.frequency.value = freqs[idx % freqs.length];
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.6);
+    } catch (_) {}
+  }
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3); }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawBackground(t, accent) {
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#050914");
+    grad.addColorStop(0.55, "#091326");
+    grad.addColorStop(1, "#050811");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(34, 211, 238, 0.045)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 64) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 64) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    for (const s of stars) {
+      const px = (s.x + t * s.sp) % W;
+      ctx.fillStyle = "rgba(148, 197, 255, 0.22)";
+      ctx.beginPath(); ctx.arc(px, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    const topGlow = ctx.createLinearGradient(0, 0, W, 0);
+    topGlow.addColorStop(0, "transparent");
+    topGlow.addColorStop(0.5, accent);
+    topGlow.addColorStop(1, "transparent");
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, W, 3);
+  }
+
+  function drawChrome(seg, localT, totalT) {
+    const sc = seg.scene;
+    const accent = toneColor(sc.badge_tone);
+
+    ctx.fillStyle = "rgba(13, 22, 41, 0.85)";
+    roundRect(38, 20, 152, 26, 13);
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.fillText("SCENE " + (sc.index + 1) + " / " + timeline.length, 56, 37);
+
+    if (sc.badge) {
+      ctx.fillStyle = accent + "24";
+      roundRect(W - 248, 20, 210, 26, 13);
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(String(sc.badge).slice(0, 24), W - 143, 37);
+      ctx.textAlign = "left";
+    }
+
+    const fade = easeOutCubic(localT / 0.55);
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = COLORS.text;
+    ctx.font = "700 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(String(sc.title || ""), 40, 80);
+    ctx.fillStyle = COLORS.muted;
+    ctx.font = "400 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(String(sc.subtitle || ""), 40, 104);
+    ctx.globalAlpha = 1;
+
+    // Expanded footer (104px) so FULL wrapped disclaimer renders inside recorded Canvas!
+    const footerH = 104;
+    ctx.fillStyle = "rgba(5, 9, 20, 0.94)";
+    ctx.fillRect(0, H - footerH, W, footerH);
+    ctx.strokeStyle = COLORS.border;
+    ctx.beginPath(); ctx.moveTo(0, H - footerH); ctx.lineTo(W, H - footerH); ctx.stroke();
+
+    ctx.fillStyle = COLORS.text;
+    ctx.font = "500 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    const narLines = wrapLines(sc.narration || "", W - 76).slice(0, 2);
+    narLines.forEach((ln, idx) => ctx.fillText(ln, 38, H - footerH + 22 + idx * 17));
+
+    ctx.fillStyle = COLORS.amber;
+    ctx.font = "600 11px ui-monospace, monospace";
+    const discLines = wrapLines("HONESTY: " + (spec.disclaimer || ""), W - 270).slice(0, 3);
+    discLines.forEach((ln, idx) => ctx.fillText(ln, 38, H - 46 + idx * 14));
+
+    ctx.fillStyle = COLORS.emerald;
+    ctx.textAlign = "right";
+    ctx.fillText("SHA-256 " + String((spec.receipt && spec.receipt.receipt_sha256) || "").slice(0, 16), W - 38, H - 20);
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#162440";
+    ctx.fillRect(0, H - 5, W, 5);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, H - 5, W * Math.min(1, totalT / totalDur), 5);
+  }
+
+  function drawCallouts(callouts, x, y, w, localT, accent) {
+    const items = asArray(callouts);
+    if (!items.length) return;
+    ctx.fillStyle = "rgba(13, 22, 41, 0.88)";
+    roundRect(x, y, w, 46 + items.length * 46, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.fillText("RECEIPT CALLOUTS", x + 18, y + 26);
+
+    items.forEach((line, i) => {
+      const p = easeOutCubic((localT - 0.20 - i * 0.18) / 0.40);
+      ctx.globalAlpha = p;
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(x + 24, y + 54 + i * 46, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = COLORS.text;
+      ctx.font = "500 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      const wrapped = wrapLines(String(line), w - 54).slice(0, 2);
+      wrapped.forEach((wl, j) => ctx.fillText(wl, x + 38, y + 56 + i * 46 + j * 15));
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function drawTitleHero(sc, localT, totalT) {
+    const cx = 350, cy = 360;
+    for (let r = 70; r <= 185; r += 38) {
+      ctx.strokeStyle = "rgba(34, 211, 238, " + (0.28 - (r - 70) / 600) + ")";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      const ang = totalT * (0.55 + (190 - r) / 140) + r;
+      const px = cx + Math.cos(ang) * r;
+      const py = cy + Math.sin(ang) * r;
+      ctx.fillStyle = r === 108 ? COLORS.emerald : (r === 146 ? COLORS.violet : COLORS.cyan);
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#0e1d38";
+    ctx.beginPath(); ctx.arc(cx, cy, 54, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = COLORS.cyan;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = COLORS.text;
+    ctx.font = "800 18px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("TOKN", cx, cy - 4);
+    ctx.fillStyle = COLORS.cyan;
+    ctx.font = "700 11px ui-monospace, monospace";
+    ctx.fillText(String(spec.domain || "").toUpperCase(), cx, cy + 16);
+    ctx.textAlign = "left";
+
+    drawCallouts(sc.callouts, 620, 195, 600, localT, toneColor(sc.badge_tone));
+  }
+
+  function drawQCGauges(sc, localT) {
+    const rawSamples = asArray(sc.data && sc.data.samples);
+    // Prioritize non-PASS/QUARANTINED samples first so failures are never truncated off-screen!
+    const ordered = [...rawSamples].sort((a, b) => {
+      const rank = v => String(v && v.verdict).toUpperCase() === "PASS" ? 1 : 0;
+      return rank(a) - rank(b);
+    });
+    const maxRows = 7;
+    const shown = ordered.slice(0, maxRows);
+    const omitted = Math.max(0, ordered.length - shown.length);
+
+    const startX = 48, startY = 132, cardW = 735, rowH = 58;
+    ctx.fillStyle = "rgba(13, 22, 41, 0.88)";
+    roundRect(startX, startY, cardW, Math.min(468, 52 + shown.length * rowH + (omitted > 0 ? 22 : 0)), 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.stroke();
+
+    ctx.fillStyle = COLORS.muted;
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.fillText("SAMPLE", startX + 18, startY + 26);
+    ctx.fillText("RIN (PASS>=7, GATE>=6)", startX + 130, startY + 26);
+    ctx.fillText("MAP %", startX + 410, startY + 26);
+    ctx.fillText("rRNA %", startX + 495, startY + 26);
+    ctx.fillText("LIFECYCLE PHASE", startX + 575, startY + 26);
+
+    const anim = easeOutCubic(localT / 1.2);
+    shown.forEach((s, i) => {
+      const y = startY + 42 + i * rowH;
+      const vStr = String(s.verdict || "").toUpperCase();
+      const isBad = vStr !== "PASS";
+      const col = vStr === "WARN" ? COLORS.amber : (isBad ? COLORS.crimson : COLORS.emerald);
+      ctx.fillStyle = isBad ? "rgba(244, 63, 94, 0.10)" : "rgba(16, 185, 129, 0.05)";
+      roundRect(startX + 12, y, cardW - 24, rowH - 8, 8);
+      ctx.fill();
+
+      ctx.fillStyle = COLORS.text;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText(String(s.sample || ("S" + i)), startX + 22, y + 29);
+
+      const bx = startX + 130, bw = 235, bh = 15;
+      ctx.fillStyle = "#162440";
+      roundRect(bx, y + 17, bw, bh, 5);
+      ctx.fill();
+      const rin = Number(s.rin) || 0;
+      ctx.fillStyle = col;
+      roundRect(bx, y + 17, bw * Math.min(1, Math.max(0, rin / 10) * anim), bh, 5);
+      ctx.fill();
+      ctx.strokeStyle = COLORS.amber;
+      ctx.beginPath(); ctx.moveTo(bx + bw * 0.6, y + 12); ctx.lineTo(bx + bw * 0.6, y + 36); ctx.stroke();
+      ctx.fillStyle = COLORS.text;
+      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.fillText(rin.toFixed(1), bx + bw + 8, y + 29);
+
+      ctx.fillText((Number(s.unique_mapping_rate) || 0).toFixed(1) + "%", startX + 410, y + 29);
+      ctx.fillStyle = (Number(s.rrna_rate) || 0) > 20 ? COLORS.crimson : COLORS.text;
+      ctx.fillText((Number(s.rrna_rate) || 0).toFixed(1) + "%", startX + 495, y + 29);
+
+      ctx.fillStyle = col;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText(String(s.phase || vStr || ""), startX + 575, y + 29);
+    });
+    if (omitted > 0) {
+      ctx.fillStyle = COLORS.amber;
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillText("+ " + omitted + " additional passing sample(s) in Receipt Inspector", startX + 18, startY + 42 + shown.length * rowH + 14);
+    }
+
+    drawCallouts(sc.callouts, 808, 165, 430, localT, toneColor(sc.badge_tone));
+  }
+
+  function drawBipartiteGraph(sc, localT, totalT) {
+    const bd = (sc.data && sc.data.batch_design) || {};
+    const batches = asArray(bd.batches);
+    const conds = asArray(bd.conditions);
+    const edges = asArray(bd.edges);
+    const connected = bd.connected !== false && String(bd.status || "").toLowerCase() !== "hard_block" && String(bd.status || "").toLowerCase() !== "fail";
+    const edgeColor = connected ? COLORS.emerald : COLORS.crimson;
+
+    const panelX = 48, panelY = 136, panelW = 720, panelH = 448;
+    ctx.fillStyle = "rgba(13, 22, 41, 0.88)";
+    roundRect(panelX, panelY, panelW, panelH, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.stroke();
+
+    const stepB = Math.max(70, Math.min(180, 340 / Math.max(1, batches.length)));
+    const stepC = Math.max(70, Math.min(180, 340 / Math.max(1, conds.length)));
+    const bPos = batches.slice(0, 5).map((name, i) => ({ name: String(name), x: panelX + 170, y: panelY + 115 + i * stepB }));
+    const cPos = conds.slice(0, 5).map((name, i) => ({ name: String(name), x: panelX + 550, y: panelY + 115 + i * stepC }));
+
+    edges.forEach((e, idx) => {
+      const b = bPos.find(p => p.name === String(e.batch));
+      const c = cPos.find(p => p.name === String(e.condition));
+      if (!b || !c) return;
+      ctx.strokeStyle = edgeColor + "99";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.stroke();
+      const prog = (totalT * 0.55 + idx * 0.25) % 1;
+      const px = b.x + (c.x - b.x) * prog;
+      const py = b.y + (c.y - b.y) * prog;
+      ctx.fillStyle = connected ? COLORS.cyan : COLORS.crimson;
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+    const drawNode = (p, color, sub) => {
+      ctx.fillStyle = "#0b1528";
+      roundRect(p.x - 76, p.y - 28, 152, 56, 12);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.fillStyle = COLORS.text;
+      ctx.font = "700 14px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(p.name, p.x, p.y - 2);
+      ctx.fillStyle = color;
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillText(sub, p.x, p.y + 16);
+      ctx.textAlign = "left";
+    };
+    bPos.forEach(p => drawNode(p, COLORS.cyan, "BATCH"));
+    cPos.forEach(p => drawNode(p, edgeColor, "CONDITION"));
+
+    ctx.fillStyle = edgeColor;
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.fillText(String(bd.status_label || ("BATCH DESIGN STATUS: " + String(bd.status || "UNKNOWN").toUpperCase())), panelX + 24, panelY + 32);
+
+    drawCallouts(sc.callouts, 796, 175, 442, localT, edgeColor);
+  }
+
+  function drawVolcanoPlot(sc, localT) {
+    const de = (sc.data && sc.data.differential_expression) || {};
+    const pts = asArray(de.points);
+    const alpha = Math.max(1e-12, Math.min(0.99, Number(de.alpha) || 0.05));
+    const lfcThr = Math.max(0, Number(de.lfc_threshold) || 1.0);
+    const adjCol = String(de.adjusted_output_column || "padj");
+    const corrMethod = String(de.correction_method || "MTC").toUpperCase();
+    const nTest = Number(de.n_test_samples) || 0;
+    const nRef = Number(de.n_ref_samples) || 0;
+
+    const px = 64, py = 136, pw = 700, ph = 448;
+    ctx.fillStyle = "rgba(13, 22, 41, 0.90)";
+    roundRect(px, py, pw, ph, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.stroke();
+
+    let maxAbsX = Math.max(4, lfcThr + 1);
+    let maxY = Math.max(8, -Math.log10(alpha) + 1);
+    for (const pt of pts) {
+      maxAbsX = Math.max(maxAbsX, Math.abs(Number(pt.log2_fc) || 0) + 0.5);
+      maxY = Math.max(maxY, (Number(pt.neg_log10_padj) || 0) + 0.5);
+    }
+
+    const gx = px + 76, gy = py + 44, gw = pw - 110, gh = ph - 108;
+    const mapX = lfc => gx + ((lfc + maxAbsX) / (2 * maxAbsX)) * gw;
+    const mapY = y => gy + gh - (Math.min(maxY, Math.max(0, y)) / maxY) * gh;
+
+    ctx.strokeStyle = "#3a4f73";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh);
+    ctx.stroke();
+
+    const sweep = easeOutCubic(localT / 1.0);
+    ctx.save();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = COLORS.amber;
+    ctx.lineWidth = 1.6;
+    const thrY = mapY(-Math.log10(alpha));
+    ctx.beginPath(); ctx.moveTo(gx, thrY); ctx.lineTo(gx + gw * sweep, thrY); ctx.stroke();
+    ctx.strokeStyle = "rgba(34, 211, 238, 0.65)";
+    for (const v of [-lfcThr, lfcThr]) {
+      const lx = mapX(v);
+      ctx.beginPath(); ctx.moveTo(lx, gy + gh); ctx.lineTo(lx, gy + gh - gh * sweep); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Scale stagger cleanly across any point count so ALL points appear within 1.8s!
+    const totalPts = Math.max(1, pts.length);
+    pts.forEach((pt, i) => {
+      const delay = 0.25 + (i / totalPts) * 1.3;
+      const pop = easeOutCubic((localT - delay) / 0.35);
+      if (pop <= 0) return;
+      const cx = mapX(Number(pt.log2_fc) || 0);
+      const cy = mapY(Number(pt.neg_log10_padj) || 0);
+      const col = pt.sig === "up" ? COLORS.crimson : (pt.sig === "down" ? COLORS.cyan : "#64748b");
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(cx, cy, (pt.sig === "ns" ? 4.2 : 6.5) * pop, 0, Math.PI * 2); ctx.fill();
+      if (pt.sig !== "ns" && pop > 0.7 && i < 20) {
+        ctx.fillStyle = COLORS.text;
+        ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillText(String(pt.gene || ""), cx + 8, cy + 4);
+      }
+    });
+
+    const repTxt = (nTest > 0 && nRef > 0) ? ("n=" + nTest + " vs n=" + nRef) : "replicates from receipt";
+    ctx.fillStyle = COLORS.text;
+    ctx.font = "600 13px -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("log2 fold change (" + repTxt + ")", gx + gw / 2, gy + gh + 38);
+    ctx.save();
+    ctx.translate(px + 26, gy + gh / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("-log10(adjusted p-value / " + corrMethod + " " + adjCol + ")", 0, 0);
+    ctx.restore();
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = COLORS.crimson; ctx.beginPath(); ctx.arc(gx + 10, py + 24, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = COLORS.text; ctx.font = "600 11px ui-monospace, monospace";
+    ctx.fillText("Up (" + adjCol + "<=" + alpha + ", |LFC|>=" + lfcThr + ")", gx + 20, py + 28);
+    ctx.fillStyle = COLORS.cyan; ctx.beginPath(); ctx.arc(gx + 250, py + 24, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = COLORS.text; ctx.fillText("Down", gx + 260, py + 28);
+    ctx.fillStyle = COLORS.amber; ctx.fillText(corrMethod + " alpha=" + alpha, gx + 325, py + 28);
+
+    drawCallouts(sc.callouts, 792, 165, 448, localT, COLORS.emerald);
+  }
+
+  function drawPipelineCorridor(sc, localT, totalT) {
+    const corridors = asArray(sc.data && sc.data.corridors);
+    const panelX = 48, panelY = 136, panelW = 760, panelH = 448;
+    ctx.fillStyle = "rgba(13, 22, 41, 0.90)";
+    roundRect(panelX, panelY, panelW, panelH, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.stroke();
+
+    const pos = {
+      compbio:         { x: panelX + 115, y: panelY + 135, color: COLORS.cyan },
+      genomics:        { x: panelX + 115, y: panelY + 305, color: COLORS.violet },
+      transcriptomics: { x: panelX + 370, y: panelY + 220, color: COLORS.emerald },
+      oncology:        { x: panelX + 640, y: panelY + 62,  color: COLORS.emerald },
+      precmed:         { x: panelX + 640, y: panelY + 136, color: COLORS.emerald },
+      drugdisc:        { x: panelX + 640, y: panelY + 214, color: COLORS.amber },
+      clintrial:       { x: panelX + 640, y: panelY + 292, color: COLORS.crimson },
+      neurosci:        { x: panelX + 640, y: panelY + 370, color: COLORS.cyan }
+    };
+
+    corridors.forEach((c, idx) => {
+      const a = pos[c.source], b = pos[c.target];
+      if (!a || !b) return;
+      const isBlock = String(c.status || "").toUpperCase().includes("BLOCK");
+      const col = isBlock ? COLORS.crimson : COLORS.emerald;
+      ctx.strokeStyle = col + "88";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+      let p = (totalT * 0.45 + idx * 0.15) % 1;
+      if (isBlock && p > 0.55) p = 0.55 - (p - 0.55);
+      const px = a.x + (b.x - a.x) * p;
+      const py = a.y + (b.y - a.y) * p;
+      ctx.fillStyle = isBlock ? COLORS.crimson : COLORS.cyan;
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+      if (isBlock) {
+        const sx = (a.x + b.x) / 2, sy = (a.y + b.y) / 2;
+        ctx.strokeStyle = COLORS.crimson;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(sx, sy, 10, 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+
+    for (const [name, p] of Object.entries(pos)) {
+      const isHub = name === "transcriptomics";
+      const rw = isHub ? 176 : 138, rh = isHub ? 54 : 40;
+      ctx.fillStyle = isHub ? "#0c2238" : "#0b1528";
+      roundRect(p.x - rw / 2, p.y - rh / 2, rw, rh, 10);
+      ctx.fill();
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = isHub ? 2.8 : 1.8;
+      ctx.stroke();
+      ctx.fillStyle = COLORS.text;
+      ctx.font = (isHub ? "700 14px " : "600 12px ") + "ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(name, p.x, p.y + 4);
+      ctx.textAlign = "left";
+    }
+
+    drawCallouts(sc.callouts, 830, 165, 412, localT, COLORS.cyan);
+  }
+
+  function drawVerdictScorecard(sc, localT) {
+    const scores = asArray(sc.data && sc.data.scores);
+    const sx = 48, sy = 140, sw = 720, rowH = 72;
+    scores.slice(0, 5).forEach((row, i) => {
+      const p = easeOutCubic((localT - i * 0.14) / 0.45);
+      const col = toneColor(row.tone);
+      ctx.globalAlpha = p;
+      ctx.fillStyle = "rgba(13, 22, 41, 0.90)";
+      roundRect(sx, sy + i * (rowH + 10), sw, rowH, 12);
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.fillStyle = COLORS.muted;
+      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.fillText(String(row.label || "").toUpperCase(), sx + 22, sy + i * (rowH + 10) + 26);
+      ctx.fillStyle = col;
+      ctx.font = "700 18px -apple-system, sans-serif";
+      ctx.fillText(String(row.value || ""), sx + 22, sy + i * (rowH + 10) + 54);
+      ctx.globalAlpha = 1;
+    });
+    drawCallouts(sc.callouts, 796, 170, 444, localT, toneColor(sc.badge_tone));
+  }
+
+  function drawGenericTelemetry(sc, localT) {
+    const rawMetrics = asArray(sc.data && sc.data.metrics);
+    const rawGates = asArray(sc.data && sc.data.gates);
+    // Prioritize FAIL/BLOCKED/WARN gates first so failures are NEVER silently hidden!
+    const orderedGates = [...rawGates].sort((a, b) => {
+      const rank = g => String(g && g.status).toUpperCase() === "PASS" ? 1 : 0;
+      return rank(a) - rank(b);
+    });
+    const shownMetrics = rawMetrics.slice(0, 4);
+    const shownGates = orderedGates.slice(0, 4);
+    const omittedM = Math.max(0, rawMetrics.length - shownMetrics.length);
+    const omittedG = Math.max(0, orderedGates.length - shownGates.length);
+
+    const anim = easeOutCubic(localT / 1.1);
+    const sx = 48, sy = 140, sw = 720;
+    ctx.fillStyle = "rgba(13, 22, 41, 0.90)";
+    roundRect(sx, sy, sw, 440, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.stroke();
+
+    shownMetrics.forEach((m, i) => {
+      const y = sy + 28 + i * 56;
+      const pct = Math.min(1, Math.max(0, ((Number(m.value) || 0) / Math.max(1, Number(m.max) || 100)) * anim));
+      ctx.fillStyle = COLORS.text;
+      ctx.font = "600 13px -apple-system, sans-serif";
+      ctx.fillText(String(m.label || "Metric"), sx + 24, y);
+      ctx.fillStyle = "#162440";
+      roundRect(sx + 24, y + 8, sw - 140, 15, 6);
+      ctx.fill();
+      ctx.fillStyle = toneColor(String(m.status || "info").toLowerCase());
+      roundRect(sx + 24, y + 8, (sw - 140) * pct, 15, 6);
+      ctx.fill();
+      ctx.fillStyle = COLORS.text;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText(String(m.value) + (m.unit || ""), sx + sw - 102, y + 20);
+    });
+    if (omittedM > 0) {
+      ctx.fillStyle = COLORS.amber;
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillText("+ " + omittedM + " more metric(s) in Receipt Inspector", sx + 24, sy + 260);
+    }
+
+    shownGates.forEach((g, i) => {
+      const y = sy + 284 + i * 32;
+      const st = String(g.status || "INFO").toUpperCase();
+      const col = st === "PASS" ? COLORS.emerald : (st === "DEMO" ? COLORS.amber : COLORS.crimson);
+      ctx.fillStyle = col;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("[" + st + "] " + String(g.gate || "") + " — " + String(g.detail || "").slice(0, 56), sx + 24, y);
+    });
+    if (omittedG > 0) {
+      ctx.fillStyle = COLORS.amber;
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillText("+ " + omittedG + " more gate(s) in Receipt Inspector", sx + 24, sy + 422);
+    }
+
+    drawCallouts(sc.callouts, 796, 170, 444, localT, toneColor(sc.badge_tone));
+  }
+
+  function currentSegment(t) {
+    for (const seg of timeline) {
+      if (t >= seg.start && t < seg.end) return seg;
+    }
+    return timeline[timeline.length - 1];
+  }
+
+  const scrubber = document.getElementById("scrubber");
+  const timecode = document.getElementById("timecode");
+
+  function renderFrameAt(t) {
+    const seg = currentSegment(t);
+    const localT = Math.max(0, t - seg.start);
+    if (seg.scene.index !== lastBeepScene) {
+      lastBeepScene = seg.scene.index;
+      playSceneChime(seg.scene.index);
+      chapButtons.forEach((b, i) => b.classList.toggle("active", i === seg.scene.index));
+    }
+    drawBackground(t, toneColor(seg.scene.badge_tone));
+    switch (seg.scene.visual) {
+      case "title_hero":        drawTitleHero(seg.scene, localT, t); break;
+      case "qc_gauges":         drawQCGauges(seg.scene, localT); break;
+      case "bipartite_graph":   drawBipartiteGraph(seg.scene, localT, t); break;
+      case "volcano_plot":      drawVolcanoPlot(seg.scene, localT); break;
+      case "pipeline_corridor": drawPipelineCorridor(seg.scene, localT, t); break;
+      case "verdict_scorecard": drawVerdictScorecard(seg.scene, localT); break;
+      default:                  drawGenericTelemetry(seg.scene, localT); break;
+    }
+    drawChrome(seg, localT, t);
+    scrubber.value = String(Math.round((Math.min(t, totalDur) / totalDur) * 1000));
+    timecode.textContent = Math.min(t, totalDur).toFixed(1).padStart(4, "0") + "s / " + totalDur.toFixed(1) + "s";
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.1, (now - lastTS) / 1000);
+    lastTS = now;
+    if (exporting) {
+      elapsed += dt;
+      if (elapsed >= totalDur) {
+        renderFrameAt(totalDur - 0.001);
+        exporting = false;
+        if (activeRecorder && activeRecorder.state === "recording") {
+          activeRecorder.stop();
+        }
+        requestAnimationFrame(frame);
+        return;
+      }
+      renderFrameAt(elapsed);
+      requestAnimationFrame(frame);
+      return;
+    }
+    if (playing) {
+      elapsed += dt;
+      if (elapsed >= totalDur) elapsed = 0;
+    }
+    renderFrameAt(elapsed);
+    requestAnimationFrame(frame);
+  }
+
+  document.getElementById("btnPlay").addEventListener("click", (e) => {
+    if (exporting) return;
+    playing = !playing;
+    e.target.textContent = playing ? "Pause" : "Play";
+  });
+  document.getElementById("btnRestart").addEventListener("click", () => {
+    if (exporting) return;
+    elapsed = 0; playing = true; document.getElementById("btnPlay").textContent = "Pause";
+  });
+  document.getElementById("btnPrev").addEventListener("click", () => {
+    if (exporting) return;
+    const idx = Math.max(0, currentSegment(elapsed).scene.index - 1);
+    elapsed = timeline[idx].start + 0.01;
+  });
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (exporting) return;
+    const idx = Math.min(timeline.length - 1, currentSegment(elapsed).scene.index + 1);
+    elapsed = timeline[idx].start + 0.01;
+  });
+  scrubber.addEventListener("input", () => {
+    if (exporting) return;
+    elapsed = (Number(scrubber.value) / 1000) * totalDur;
+  });
+  document.getElementById("btnAudio").addEventListener("click", (e) => {
+    audioOn = !audioOn;
+    e.target.textContent = audioOn ? "Sound: On" : "Sound: Off";
+    if (audioOn) playSceneChime(currentSegment(elapsed).scene.index);
+  });
+
+  // Dedicated non-looping WebM video export (stops deterministically on final frame!).
+  const recBtn = document.getElementById("btnRecord");
+  const recStatus = document.getElementById("recordStatus");
+  recBtn.addEventListener("click", () => {
+    if (exporting) return;
+    if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+      recStatus.textContent = "Browser MediaRecorder unavailable — use python/render_explainer.py or cpp/build.sh for MP4";
+      return;
+    }
+    const stream = canvas.captureStream(30);
+    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+    const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+    const chunks = [];
+    mr.ondataavailable = ev => { if (ev.data.size > 0) chunks.push(ev.data); };
+    mr.onstop = () => {
+      activeRecorder = null;
+      const blob = new Blob(chunks, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tokn-" + (spec.domain || "explainer") + "-explainer.webm";
+      a.click();
+      URL.revokeObjectURL(url);
+      recBtn.classList.remove("recording");
+      recBtn.disabled = false;
+      recBtn.textContent = "Export WebM Video";
+      recStatus.textContent = "Exported non-looping WebM (" + (blob.size / 1024).toFixed(1) + " KiB) · SHA-256 " + String((spec.receipt && spec.receipt.receipt_sha256) || "").slice(0, 12);
+    };
+    activeRecorder = mr;
+    elapsed = 0;
+    lastTS = performance.now();
+    exporting = true;
+    recBtn.disabled = true;
+    recBtn.classList.add("recording");
+    recBtn.textContent = "Recording 0.." + totalDur.toFixed(1) + "s...";
+    recStatus.textContent = "Capturing non-looping " + totalDur.toFixed(1) + "s @ 30fps (controls locked until final frame)...";
+    mr.start();
+  });
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

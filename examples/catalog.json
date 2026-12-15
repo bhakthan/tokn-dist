@@ -1180,7 +1180,7 @@
       "writes": "disposable temporary directory inside verifiers; scratch work/ during manual walkthrough",
       "minimum_version": "0.3.159",
       "last_verified": "2026-12-14",
-      "evidence_kind": "46-check Python verifier + 9-check Go companion covering cinema.html, Python/FFmpeg MP4, C++20/FFmpeg MP4, ESM captions.cjs, Astra prompts, native DE adapter, PHI fail-closed refusal, SHA-256 + semantic tamper detection, and cross-domain powergrid generality",
+      "evidence_kind": "live pre-rendered MP4 showcase (gpt-6.3-astra 1,046-line zero-dep C++20 procedural engine + TOKN Tier-1 Python MP4 + Tier-0 cinema.html + 6 WebP frame previews) verified by 46-check Python verifier + 9-check Go companion covering PHI fail-closed refusal, SHA-256 + semantic tamper detection, native DE adapter, and cross-domain powergrid generality",
       "next": [
         "scientific-local-compute-uplift",
         "regulated-domain-gate-precision",

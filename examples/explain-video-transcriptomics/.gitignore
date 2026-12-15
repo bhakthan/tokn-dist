@@ -3,10 +3,13 @@
 .tokn/
 work/
 out/
+rendered/out/
 __pycache__/
 *.pyc
 *.log
 *.mp4
+!rendered/alderbrook_astra_cpp20.mp4
+!rendered/alderbrook_tier1_python.mp4
 *.wav
 *.ppm
 *.exe

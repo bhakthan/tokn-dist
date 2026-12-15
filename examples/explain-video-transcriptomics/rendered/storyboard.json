@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "mode": "verified_receipt",
+  "title": "Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer",
+  "subtitle": "Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)",
+  "domain": "transcriptomics",
+  "related_domains": [
+    "clintrial",
+    "compbio",
+    "drugdisc",
+    "genomics",
+    "neurosci",
+    "oncology",
+    "precmed"
+  ],
+  "model_hint": "gpt-6.3-astra",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "total_duration_sec": 33.5,
+  "disclaimer": "Bulk/single-cell transcriptomics QC \u0026 BH-FDR differential expression receipt visualization. CellGemma perturbation outputs are strictly research/preclinical (TierModeled confidence \u003c= 0.40) and require wet-lab validation.",
+  "confidence_tier": "declared",
+  "confidence_cap": 0.9,
+  "receipt": {
+    "receipt_sha256": "d7388bc39eff1847a8a600886dc0329076fb4c4d217e33732a2963d6670a6ccf",
+    "source_label": "fixtures/alderbrook_rnaseq_receipt.json",
+    "mode": "verified_receipt",
+    "sample_count": 7,
+    "gene_count": 18420,
+    "gate_count": 8
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "id": "hero-overview",
+      "title": "Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer",
+      "subtitle": "Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)",
+      "visual": "title_hero",
+      "duration_sec": 4.5,
+      "narration": "Transcriptomics explainer bound to receipt d7388bc39eff covering 7 sample(s), 18420 DE test(s), and 8 cross-domain corridor(s).",
+      "callouts": [
+        "Mode: verified_receipt · SHA-256: d7388bc39eff",
+        "Protocol: polya · Build: unspecified · Library: unspecified",
+        "Receipt scope: 7 sample(s), 18420 DE test(s), 8 corridor(s)"
+      ],
+      "badge": "RECEIPT SEALED",
+      "badge_tone": "info",
+      "data": {
+        "domain": "transcriptomics",
+        "mode": "verified_receipt",
+        "receipt_short": "d7388bc39eff"
+      }
+    },
+    {
+      "index": 1,
+      "id": "qc-quarantine-gate",
+      "title": "RNA-seq QC \u0026 Session SampleLedger",
+      "subtitle": "6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)",
+      "visual": "qc_gauges",
+      "duration_sec": 6,
+      "narration": "Assessed 7 sample(s): 6 PASS (ANALYSIS_READY), 0 WARN (FLAGGED), and 1 FAIL/INCOMPLETE (QUARANTINED). Sample S7_LOW_RIN failed QC and is withheld from downstream analysis.",
+      "callouts": [
+        "PASS (ANALYSIS_READY): 6 of 7 sample(s)",
+        "WARN (FLAGGED): 0 · FAIL (QUARANTINED): 1",
+        "Ledger blocks omitted or forged phase='ANALYSIS_READY'"
+      ],
+      "badge": "1 QUARANTINED",
+      "badge_tone": "block",
+      "data": {
+        "samples": [
+          {
+            "phase": "ANALYSIS_READY",
+            "rin": 8.8,
+            "rrna_rate": 3.4,
+            "sample": "S1_CTRL_B1",
+            "unique_mapping_rate": 91.6,
+            "verdict": "PASS"
+          },
+          {
+            "phase": "ANALYSIS_READY",
+            "rin": 8.4,
+            "rrna_rate": 4.7,
+            "sample": "S2_CTRL_B2",
+            "unique_mapping_rate": 89.2,
+            "verdict": "PASS"
+          },
+          {
+            "phase": "ANALYSIS_READY",
+            "rin": 8.5,
+            "rrna_rate": 4.1,
+            "sample": "S3_CTRL_B1",
+            "unique_mapping_rate": 90.4,
+            "verdict": "PASS"
+          },
+          {
+            "phase": "ANALYSIS_READY",
+            "rin": 8.3,
+            "rrna_rate": 5.2,
+            "sample": "S4_IFNG_B1",
+            "unique_mapping_rate": 88.9,
+            "verdict": "PASS"
+          },
+          {
+            "phase": "ANALYSIS_READY",
+            "rin": 8.1,
+            "rrna_rate": 6.0,
+            "sample": "S5_IFNG_B2",
+            "unique_mapping_rate": 87.5,
+            "verdict": "PASS"
+          },
+          {
+            "phase": "ANALYSIS_READY",
+            "rin": 8.6,
+            "rrna_rate": 3.8,
+            "sample": "S6_IFNG_B2",
+            "unique_mapping_rate": 91.1,
+            "verdict": "PASS"
+          },
+          {
+            "phase": "QUARANTINED",
+            "rin": 3.8,
+            "rrna_rate": 31.2,
+            "sample": "S7_LOW_RIN",
+            "unique_mapping_rate": 41.2,
+            "verdict": "FAIL"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "id": "batch-confound-topology",
+      "title": "Bipartite Batch-Confound \u0026 Donor Replication Check",
+      "subtitle": "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)",
+      "visual": "bipartite_graph",
+      "duration_sec": 5.5,
+      "narration": "Batch-condition topology check status is PASS (CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)).",
+      "callouts": [
+        "Status: PASS",
+        "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)",
+        "Contrasts require connected batches \u0026 independent biological donors"
+      ],
+      "badge": "DESIGN VERIFIED",
+      "badge_tone": "pass",
+      "data": {
+        "batch_design": {
+          "batches": [
+            "Batch_A",
+            "Batch_B"
+          ],
+          "conditions": [
+            "Vehicle",
+            "IFNg_24h"
+          ],
+          "connected": true,
+          "edges": [
+            {
+              "batch": "Batch_A",
+              "condition": "Vehicle"
+            },
+            {
+              "batch": "Batch_A",
+              "condition": "IFNg_24h"
+            },
+            {
+              "batch": "Batch_B",
+              "condition": "Vehicle"
+            },
+            {
+              "batch": "Batch_B",
+              "condition": "IFNg_24h"
+            }
+          ],
+          "status": "pass",
+          "status_label": "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "volcano-bh-fdr",
+      "title": "Differential Expression (BH padj · 18420 tests)",
+      "subtitle": "7 significant gene(s) at padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)",
+      "visual": "volcano_plot",
+      "duration_sec": 6.5,
+      "narration": "Differential expression tested 18420 hypotheses with BH multiple-testing correction (padj), identifying 7 significant gene(s) (n=3 vs n=3).",
+      "callouts": [
+        "Axes: log2 fold change vs -log10(adjusted p / padj)",
+        "Thresholds: padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)",
+        "Significant genes: 7 across 18420 tests (BH)"
+      ],
+      "badge": "BH padj",
+      "badge_tone": "pass",
+      "data": {
+        "differential_expression": {
+          "adjusted_output_column": "padj",
+          "alpha": 0.05,
+          "correction_method": "bh",
+          "lfc_threshold": 1.0,
+          "method": "DESeq2_median_of_ratios + Welch_t",
+          "n_ref_samples": 3,
+          "n_test_samples": 3,
+          "n_tests": 18420,
+          "points": [
+            {
+              "gene": "IFIT1",
+              "log2_fc": 3.62,
+              "neg_log10_padj": 7.1,
+              "sig": "up"
+            },
+            {
+              "gene": "ISG15",
+              "log2_fc": 3.14,
+              "neg_log10_padj": 6.4,
+              "sig": "up"
+            },
+            {
+              "gene": "MX1",
+              "log2_fc": 2.78,
+              "neg_log10_padj": 5.5,
+              "sig": "up"
+            },
+            {
+              "gene": "CXCL10",
+              "log2_fc": 2.45,
+              "neg_log10_padj": 4.9,
+              "sig": "up"
+            },
+            {
+              "gene": "STAT1",
+              "log2_fc": 1.88,
+              "neg_log10_padj": 3.8,
+              "sig": "up"
+            },
+            {
+              "gene": "BCL2",
+              "log2_fc": -2.31,
+              "neg_log10_padj": 5.1,
+              "sig": "down"
+            },
+            {
+              "gene": "MYC",
+              "log2_fc": -1.72,
+              "neg_log10_padj": 3.4,
+              "sig": "down"
+            },
+            {
+              "gene": "ACTB",
+              "log2_fc": 0.09,
+              "neg_log10_padj": 0.25,
+              "sig": "ns"
+            },
+            {
+              "gene": "GAPDH",
+              "log2_fc": -0.18,
+              "neg_log10_padj": 0.42,
+              "sig": "ns"
+            },
+            {
+              "gene": "RPL13A",
+              "log2_fc": 0.31,
+              "neg_log10_padj": 0.78,
+              "sig": "ns"
+            }
+          ],
+          "significant_count": 7
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "cross-domain-corridors",
+      "title": "Bio-Clinical Cross-Domain Corridors (8 evaluated)",
+      "subtitle": "7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed",
+      "visual": "pipeline_corridor",
+      "duration_sec": 6.5,
+      "narration": "Evaluated 8 cross-domain corridor handoff(s): 7 cleared and 1 blocked by domain safety boundaries.",
+      "callouts": [
+        "Corridors evaluated: 8 (7 PASS, 1 BLOCKED)",
+        "Sibling domains: clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed",
+        "CellGemma TierModeled predictions capped \u003c= 0.40 \u0026 blocked from clinical enrollment"
+      ],
+      "badge": "8 CORRIDORS",
+      "badge_tone": "warn",
+      "data": {
+        "corridors": [
+          {
+            "detail": "Upstream fastq/alignment QC \u0026 count provenance verified",
+            "source": "compbio",
+            "status": "ALLOW",
+            "target": "transcriptomics"
+          },
+          {
+            "detail": "GRCh38 / GENCODE v45 coordinate build parity confirmed",
+            "source": "genomics",
+            "status": "ALLOW",
+            "target": "transcriptomics"
+          },
+          {
+            "detail": "BH-FDR padj \u0026 n_tests=18420 satisfied MTC gate",
+            "source": "transcriptomics",
+            "status": "ALLOW",
+            "target": "compbio"
+          },
+          {
+            "detail": "6 ANALYSIS_READY samples handed off (research-only cap 0.90)",
+            "source": "transcriptomics",
+            "status": "ALLOW",
+            "target": "oncology"
+          },
+          {
+            "detail": "De-identified expression signature routed for translational review",
+            "source": "transcriptomics",
+            "status": "ALLOW",
+            "target": "precmed"
+          },
+          {
+            "detail": "IFN-gamma response targets exported for MoA prioritization",
+            "source": "transcriptomics",
+            "status": "ALLOW",
+            "target": "drugdisc"
+          },
+          {
+            "detail": "Blocked: unvalidated bulk RNA-seq surrogate cannot promote trial endpoint",
+            "source": "transcriptomics",
+            "status": "HARD-BLOCK",
+            "target": "clintrial"
+          },
+          {
+            "detail": "Cross-tissue neuro-immune pathway comparison cleared",
+            "source": "transcriptomics",
+            "status": "ALLOW",
+            "target": "neurosci"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "id": "audit-signoff",
+      "title": "Tamper-Evident Receipt Summary \u0026 Human Authority",
+      "subtitle": "Bound to receipts.json SHA-256 d7388bc39eff",
+      "visual": "verdict_scorecard",
+      "duration_sec": 4.5,
+      "narration": "Summary sealed to SHA-256 d7388bc39eff with declared provenance cap 0.90. Qualified humans retain final authority.",
+      "callouts": [
+        "PHI/secret scrub: CLEAN · SHA-256: d7388bc39eff",
+        "Confidence: declared (cap 0.90)",
+        "Qualified human review required before action"
+      ],
+      "badge": "READY FOR REVIEW",
+      "badge_tone": "pass",
+      "data": {
+        "scores": [
+          {
+            "label": "Receipt Mode",
+            "tone": "info",
+            "value": "VERIFIED_RECEIPT"
+          },
+          {
+            "label": "Sample QC Ledger",
+            "tone": "warn",
+            "value": "6 PASS / 0 WARN / 1 FAIL"
+          },
+          {
+            "label": "Multiple-Testing DE",
+            "tone": "pass",
+            "value": "18420 tests (7 sig · BH)"
+          },
+          {
+            "label": "Cross-Domain Corridors",
+            "tone": "info",
+            "value": "8 total (7 PASS / 1 BLOCKED)"
+          },
+          {
+            "label": "Provenance Confidence",
+            "tone": "pass",
+            "value": "declared (cap 0.90)"
+          }
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "scene_index": 0,
+      "start_ms": 0,
+      "duration_ms": 2250,
+      "text": "Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer",
+      "accent": "cyan"
+    },
+    {
+      "scene_index": 0,
+      "start_ms": 2250,
+      "duration_ms": 2250,
+      "text": "Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)",
+      "accent": "cyan"
+    },
+    {
+      "scene_index": 1,
+      "start_ms": 4500,
+      "duration_ms": 3000,
+      "text": "RNA-seq QC \u0026 Session SampleLedger",
+      "accent": "crimson"
+    },
+    {
+      "scene_index": 1,
+      "start_ms": 7500,
+      "duration_ms": 3000,
+      "text": "6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)",
+      "accent": "crimson"
+    },
+    {
+      "scene_index": 2,
+      "start_ms": 10500,
+      "duration_ms": 2750,
+      "text": "Bipartite Batch-Confound \u0026 Donor Replication Check",
+      "accent": "emerald"
+    },
+    {
+      "scene_index": 2,
+      "start_ms": 13250,
+      "duration_ms": 2750,
+      "text": "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)",
+      "accent": "emerald"
+    },
+    {
+      "scene_index": 3,
+      "start_ms": 16000,
+      "duration_ms": 3250,
+      "text": "Differential Expression (BH padj · 18420 tests)",
+      "accent": "emerald"
+    },
+    {
+      "scene_index": 3,
+      "start_ms": 19250,
+      "duration_ms": 3250,
+      "text": "7 significant gene(s) at padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)",
+      "accent": "emerald"
+    },
+    {
+      "scene_index": 4,
+      "start_ms": 22500,
+      "duration_ms": 3250,
+      "text": "Bio-Clinical Cross-Domain Corridors (8 evaluated)",
+      "accent": "amber"
+    },
+    {
+      "scene_index": 4,
+      "start_ms": 25750,
+      "duration_ms": 3250,
+      "text": "7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed",
+      "accent": "amber"
+    },
+    {
+      "scene_index": 5,
+      "start_ms": 29000,
+      "duration_ms": 2250,
+      "text": "Tamper-Evident Receipt Summary \u0026 Human Authority",
+      "accent": "emerald"
+    },
+    {
+      "scene_index": 5,
+      "start_ms": 31250,
+      "duration_ms": 2250,
+      "text": "Bound to receipts.json SHA-256 d7388bc39eff",
+      "accent": "emerald"
+    }
+  ],
+  "verification_checks": [
+    "visperc figure/transcriptomics: thresholds-drawn, log-axes-labelled, adjusted-p, significant-coloured, replicates-stated",
+    "tokn explain-video verify \u003cbundle-dir\u003e: receipt SHA-256 + semantic reconciliation + PHI scrub + timeline bounds",
+    "/decide-media score \u003crendered.mp4\u003e --task \"Verify visual continuity, legible axes, and zero frame artifacts\""
+  ],
+  "generated_at": "2026-12-15T16:37:01Z"
+}

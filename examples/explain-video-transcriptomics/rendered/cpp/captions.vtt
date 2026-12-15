@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.250
+Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer
+
+00:00:02.250 --> 00:00:04.500
+Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq &amp; 8-Corridor Bio-Clinical Mesh (Synthetic)
+
+00:00:04.500 --> 00:00:07.500
+RNA-seq QC &amp; Session SampleLedger
+
+00:00:07.500 --> 00:00:10.500
+6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)
+
+00:00:10.500 --> 00:00:13.250
+Bipartite Batch-Confound &amp; Donor Replication Check
+
+00:00:13.250 --> 00:00:16.000
+CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)
+
+00:00:16.000 --> 00:00:19.250
+Differential Expression (BH padj · 18420 tests)
+
+00:00:19.250 --> 00:00:22.500
+7 significant gene(s) at padj&lt;=0.05, |log2FC|&gt;=1 (n=3 vs n=3)
+
+00:00:22.500 --> 00:00:25.750
+Bio-Clinical Cross-Domain Corridors (8 evaluated)
+
+00:00:25.750 --> 00:00:29.000
+7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed
+
+00:00:29.000 --> 00:00:31.250
+Tamper-Evident Receipt Summary &amp; Human Authority
+
+00:00:31.250 --> 00:00:33.500
+Bound to receipts.json SHA-256 d7388bc39eff
