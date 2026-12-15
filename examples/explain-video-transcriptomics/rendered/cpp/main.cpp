@@ -43,7 +43,7 @@ int frames(const SceneSpec& sc,int fps) {
     return std::max(fps,int(std::lround(sc.duration_sec*fps)));
 }
 
-// The audio synth and both encoders consume the same compiled frame clock.
+// Both encoders use the same compiled frame clock.
 void timeline(const StoryboardData& sb) {
     std::cout<<"{\"width\":"<<sb.width<<",\"height\":"<<sb.height
              <<",\"fps\":"<<sb.fps<<",\"scenes\":[";
@@ -78,6 +78,67 @@ void pill(FrameBuffer& f,Vec2 p,float w,float h,string_view text,Color c,float s
     size=fitText(text,size,w-18);
     f.center(p.x,p.y-size*.5f,text,c,size,.131f);
 }
+
+struct Focus {
+    string_view label;
+    float alpha, pulse, progress;
+    explicit operator bool() const { return alpha>0; }
+};
+
+// Resolve the cue where the target is laid out, using scene-local seconds.
+Focus focus(const SceneSpec& sc,float t,string_view target,string_view style) {
+    for (const auto& cue : sc.focus_cues) {
+        if (cue.target_id!=target || cue.style!=style) continue;
+        float start=cue.start_frac*sc.duration_sec, end=cue.end_frac*sc.duration_sec;
+        if (t<start || t>end || end<=start) continue;
+        float fade=std::min(.24f,(end-start)*.25f);
+        return {cue.label,ease(std::min(t-start,end-t)/fade),
+                .5f-.5f*std::cos((t-start)*tau*.8f),(t-start)/(end-start)};
+    }
+    return {};
+}
+
+void focusPill(FrameBuffer& f,Focus cue,Vec2 p,Vec2 pin,Color c) {
+    float half=std::min(155.f,measureText(cue.label,12.3f)*.5f+19);
+    float side=pin.x>p.x ? 1.f : -1.f;
+    Vec2 edge=std::abs(pin.x-p.x)>half
+        ? Vec2{p.x+side*half,p.y}
+        : Vec2{pin.x,p.y+(pin.y>p.y ? 16.f : -16.f)};
+    // Keep longer leaders distinct from the moving data paths.
+    if ((pin-edge).length()>35) f.dashed(edge,pin,c.fade(cue.alpha),1.6f,4,4);
+    else f.line(edge,pin,c.fade(.9f*cue.alpha),1.5f);
+    f.addGlow(pin,13,c.fade(.45f*cue.alpha));
+    f.circle(pin,2.8f,c.fade(cue.alpha));
+    f.fillRoundRect(p.x-half,p.y-16,2*half,32,16,navy.fade(cue.alpha));
+    f.fillRoundRect(p.x-half,p.y-16,2*half,32,16,c.fade(.16f*cue.alpha));
+    f.strokeRoundRect(p.x-half,p.y-16,2*half,32,16,c.fade(cue.alpha),1.45f);
+    float size=fitText(cue.label,12.3f,2*half-26);
+    f.center(p.x,p.y-size*.55f,cue.label,white.fade(cue.alpha),size,.13f);
+}
+
+void focusRing(FrameBuffer& f,Focus cue,Vec2 p,float radius,Vec2 label) {
+    if (!cue) return;
+    float r=radius+3.5f*cue.pulse;
+    f.ring(p,r,amber.fade(.12f*cue.alpha),11);
+    f.ring(p,r,amber.fade(.26f*cue.alpha),6);
+    f.ring(p,r,amber.fade(cue.alpha),2);
+    for (int i=0; i<4; ++i)
+        f.arc(p,r,pi*(.25f+i*.5f)-.14f,.28f,white.fade(cue.alpha),3);
+    Vec2 direction=label-p;
+    focusPill(f,cue,label,p+direction*(r/direction.length()),amber);
+}
+
+void focusShield(FrameBuffer& f,Focus cue,Vec2 p,float idle,float radius,Vec2 label) {
+    float r=idle+(radius+2*cue.pulse-idle)*cue.alpha;
+    if (cue) {
+        f.addGlow(p,2.1f*r,red.fade((.47f+.25f*cue.pulse)*cue.alpha));
+        f.circle(p,r+1,Color{92,13,41}.fade(cue.alpha));
+        Vec2 direction=label-p;
+        focusPill(f,cue,label,p+direction*(r/direction.length()),red);
+    }
+    shield(f,p,r,mix(red,white,cue.alpha*.46f));
+}
+
 void telemetry(FrameBuffer& f,Vec2 p,float r,float t,Color c) {
     f.ring(p,r,c.fade(.18f));
     for (int k=0; k<96; ++k) {
@@ -93,12 +154,12 @@ void telemetry(FrameBuffer& f,Vec2 p,float r,float t,Color c) {
     }
 }
 void paragraph(FrameBuffer& f,float x,float y,float width,float height,
-               string_view text,Color c,float size) {
+               string_view text,Color c,float size,size_t maxLines=0) {
     // Reserve space below every baseline, including the final descender.
     for (; size>=9; size-=.25f) {
         float step=size*1.58f;
         auto lines=wrapText(text,size,width);
-        if (lines.size()*step<=height) {
+        if ((!maxLines || lines.size()<=maxLines) && lines.size()*step<=height) {
             if (lines.size()>1 && measureText(lines.back(),size)<width*.5f) {
                 for (float target : {.76f,.84f,.92f}) {
                     if (wrapText(text,size,width*target).size()==lines.size()) {
@@ -161,11 +222,11 @@ void callouts(FrameBuffer& f,const SceneSpec& sc,float offset) {
 void footer(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,int frame,int total) {
     f.glass(32.5f,558.5f,1215,125,cyan);
     f.line({1062.5f,574},{1062.5f,668},soft.fade(.24f));
-    f.line({53,620.5f},{1040,620.5f},soft.fade(.17f));
+    f.line({53,623.5f},{1040,623.5f},soft.fade(.17f));
     f.fillRoundRect(51,577,3,26,1.5f,cyan);
     f.fillRoundRect(51,639,3,26,1.5f,amber);
-    paragraph(f,67,565,971,51,sc.narration,white,14.7f);
-    paragraph(f,67,625,971,53,sb.disclaimer,{255,220,165},12.5f);
+    paragraph(f,67,564,971,56,sc.narration,white,14.7f,3);
+    paragraph(f,67,627,971,51,sb.disclaimer,{255,220,165},12.5f);
     int tenths=frame*10/sb.fps;
     string clock=padded(tenths/600)+":"+padded(tenths/10%60)+"."+to_string(tenths%10);
     f.center(1155,578,clock,white,18,.123f);
@@ -186,7 +247,7 @@ void footer(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,int fram
     f.circle({x,702},4,white);
 }
 
-void hero(FrameBuffer& f,const StoryboardData& sb,float t,float intro) {
+void hero(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,float t,float intro) {
     Vec2 center{437,347};
     f.addGlow(center,322,{29,136,211,85});
     telemetry(f,center,161,t,cyan);
@@ -235,30 +296,32 @@ void hero(FrameBuffer& f,const StoryboardData& sb,float t,float intro) {
     f.arc(center,92,t*.73f+pi,2.25f,lilac,3);
     f.center(center.x,center.y-22,"TOKN",white,27,.173f,1.45f);
     f.center(center.x,center.y+21,sb.domain,cyan,10.2f);
+    focusRing(f,focus(sc,t,"hub_seal","ring"),center,102,{center.x,206});
 }
 
 void qc(FrameBuffer& f,const SceneSpec& sc,float t) {
     f.glass(32.5f,151.5f,810,390);
     auto samples=sc.qc_samples;
     std::stable_partition(samples.begin(),samples.end(),[](const auto& s){ return s.verdict!="PASS"; });
-    f.drawText(56,174,"SAMPLE",soft,10.8f,.12f,.7f);
-    f.center(465,174,"RIN",soft,10.8f);
-    f.center(541,174,"MAP",soft,10.8f);
-    f.center(633,174,"rRNA",soft,10.8f);
-    f.center(748,174,"STATUS",soft,10.8f);
-    f.line({49,199.5f},{826,199.5f},soft.fade(.2f));
+    f.drawText(56,165,"SAMPLE",soft,10.8f,.12f,.7f);
+    f.center(465,165,"RIN",soft,10.8f);
+    f.center(541,165,"MAP",soft,10.8f);
+    f.center(633,165,"rRNA",soft,10.8f);
+    f.center(748,165,"STATUS",soft,10.8f);
+    f.line({49,183.5f},{826,183.5f},soft.fade(.2f));
     constexpr float track=199, span=221, scale=10;
     float pulse=.5f+.5f*std::sin(t*4);
     for (size_t i=0; i<samples.size(); ++i) {
         const auto& s=samples[i];
-        float y=230+46*i;
+        float y=253+42.5f*i;
         bool pass=s.verdict=="PASS", quarantine=s.phase=="QUARANTINED";
+        auto cue=focus(sc,t,"sample:"+s.sample,"shield");
         Color c=pass ? mint : (s.verdict=="WARN" ? amber : red);
         if (!pass) {
             f.fillRoundRect(44,y-21,787,42,9,c.fade(.1f));
-            f.strokeRoundRect(44,y-21,787,42,9,c.fade(.65f+.35f*pulse),1.5f);
+            f.strokeRoundRect(44,y-21,787,42,9,c.fade(.65f+.35f*pulse+cue.alpha),1.5f+cue.alpha);
             f.addGlow({73,y},49,c.fade(.08f+.1f*pulse));
-        } else if (i>1) f.line({56,y-23.5f},{817,y-23.5f},soft.fade(.1f));
+        } else if (i>1) f.line({56,y-21.25f},{817,y-21.25f},soft.fade(.1f));
         f.drawText(56,y-6.3f,s.sample,white,fitText(s.sample,13,128));
         float u=std::max(0.f,t-.074f*i);
         float spring=1-std::exp(-7.7f*u)*(std::cos(9*u)+.85556f*std::sin(9*u));
@@ -273,7 +336,7 @@ void qc(FrameBuffer& f,const SceneSpec& sc,float t) {
         f.center(465,y-6.5f,number(s.rin),c,13,.142f);
         f.center(541,y-6.5f,number(s.map_rate)+"%",white,13);
         f.center(633,y-6.5f,number(s.rrna_rate)+"%",white,13);
-        if (quarantine) shield(f,{687,y},9,c);
+        if (quarantine || cue) focusShield(f,cue,{682,y},9,15,{677,206});
         pill(f,{quarantine ? 762.f : 748.f,y},quarantine ? 121:87,25,
              quarantine ? s.phase : s.verdict,c,10.8f);
     }
@@ -283,13 +346,13 @@ void qc(FrameBuffer& f,const SceneSpec& sc,float t) {
         float guide=std::stof(reference);
         if (!(guide>=0 && guide<=scale)) throw std::runtime_error("RIN guide outside axis");
         float x=track+span*guide/scale;
-        f.center(310,174,"RIN = "+number(guide)+"  (visual guide)",amber,10.5f);
-        f.line({x,197},{x,523},amber.fade(.09f),10);
-        f.line({x,197},{x,523},amber.fade(.18f),5);
-        f.line({x,197},{x,523},amber,1.65f);
-        f.addGlow({x,197+326*cycle(t*.42f)},20,amber.fade(.38f));
+        f.center(310,165,"RIN = "+number(guide)+" (visual guide)",amber,10.5f);
+        f.line({x,184},{x,523},amber.fade(.09f),10);
+        f.line({x,184},{x,523},amber.fade(.18f),5);
+        f.line({x,184},{x,523},amber,1.65f);
+        f.addGlow({x,184+339*cycle(t*.42f)},20,amber.fade(.38f));
     } else {
-        f.center(310,174,"RIN  /  "+number(0,0)+" - "+number(scale,0),soft,10.8f);
+        f.center(310,165,"RIN / "+number(0,0)+" - "+number(scale,0),soft,10.8f);
     }
 }
 
@@ -335,16 +398,22 @@ void topology(FrameBuffer& f,const SceneSpec& sc,float t) {
     std::map<string,float> batches,conditions;
     for (size_t i=0;i<sc.batches.size();++i) batches[sc.batches[i]]=265+146*i;
     for (size_t i=0;i<sc.conditions.size();++i) conditions[sc.conditions[i]]=265+146*i;
+    Vec2 pin{436,338};
     for (size_t i=0; i<sc.batch_edges.size(); ++i) {
         const auto& e=sc.batch_edges[i];
         float a=batches.at(e.batch), b=conditions.at(e.condition);
         float bow=a==b ? (a<338 ? -49 : 49) : 0;
         Bezier path{{239,a},{396,a+bow},{477,b+bow},{634,b}};
+        if (path.at(.5f).y<pin.y) pin=path.at(.5f);
         ribbon(f,path,t*.345f+i*.163f,a<338?cyan:lilac,c,4);
     }
     for (auto& [label,y] : batches) node(f,{154,y},170,57,label,cyan,17);
     for (auto& [label,y] : conditions) node(f,{719,y},170,57,label,c,17);
     pill(f,{437,495},633,41,sc.batch_status_label,c,12.5f);
+    if (auto cue=focus(sc,t,"bipartite_graph","callout")) {
+        focusPill(f,cue,{pin.x,187+4*cue.pulse},pin,cyan);
+        f.ring(pin,6+3*cue.pulse,cyan.fade(cue.alpha),1.5f);
+    }
 }
 
 void volcano(FrameBuffer& f,const SceneSpec& sc,float t) {
@@ -368,7 +437,7 @@ void volcano(FrameBuffer& f,const SceneSpec& sc,float t) {
     legend(120,"Down",cyan);
     legend(206,"Not significant",ns);
     f.dashed({378,181},{406,181},amber,1.6f);
-    f.drawText(415,175.5f,upper(sc.de_method)+"-FDR  "+sc.de_adj_col+" <= "+number(sc.de_alpha,2),amber,10.6f);
+    f.drawText(415,175.5f,upper(sc.de_method)+"-FDR "+sc.de_adj_col+" <= "+number(sc.de_alpha,2),amber,10.6f);
     f.dashed({638,181},{666,181},cyan,1.6f);
     f.drawText(675,175.5f,"|log2FC| >= "+number(sc.de_lfc),cyan,10.6f);
     float cutoff=Y(yCut);
@@ -397,17 +466,32 @@ void volcano(FrameBuffer& f,const SceneSpec& sc,float t) {
         float x=X(sign*sc.de_lfc);
         f.dashed({x,bottom},{x,bottom-(bottom-top)*sweep},cyan.fade(.84f),1.6f);
     }
-    // Place labels in outboard lanes, sorted by screen height, not gene name.
+    if (auto cue=focus(sc,t,"fdr_threshold","laser")) {
+        Vec2 a{left,cutoff}, b{right,cutoff};
+        f.line(a,b,amber.fade(.15f*cue.alpha),12);
+        f.line(a,b,amber.fade(.3f*cue.alpha),5);
+        f.line(a,b,amber.fade(cue.alpha),2);
+        float x=left+5+(right-left-10)*cue.progress;
+        f.addGlow({x,cutoff},30,amber.fade(.85f*cue.alpha));
+        f.circle({x,cutoff},4,white.fade(cue.alpha));
+        focusPill(f,cue,{240,cutoff-36},{240,cutoff},amber);
+    }
+    // Keep each label column beyond the outermost marker's pulsing halo.
     for (int lane : {-1,1}) {
         std::vector<const VolcanoPoint*> labels;
-        for (auto& p : sc.volcano_points) if (p.sig==lane) labels.push_back(&p);
+        float extent=0;
+        for (const auto& p : sc.volcano_points) {
+            if (p.sig!=lane) continue;
+            labels.push_back(&p);
+            extent=std::max(extent,std::abs(p.log2_fc));
+        }
+        float lead=X(lane*extent)+lane*24;
         std::sort(labels.begin(),labels.end(),[](auto a,auto b){return a->neg_log10_padj>b->neg_log10_padj;});
         float last=top-12;
         Color c=lane>0 ? red : cyan;
         for (auto p : labels) {
             float x=X(p->log2_fc),y=Y(p->neg_log10_padj);
             float labelY=std::max(last+21,y);
-            float lead=x+lane*23;
             float tx=lane>0 ? lead+6 : lead-6-measureText(p->gene,12);
             float reveal=ease((t-.6f)/.55f);
             f.line({x+lane*8,y},{lead,labelY},c.fade(.86f*reveal),1.25f);
@@ -425,10 +509,11 @@ void volcano(FrameBuffer& f,const SceneSpec& sc,float t) {
         }
         f.circle(p,pt.sig ? 6.2f : 4.3f,navy);
         f.circle(p,pt.sig ? 5.6f : 3.7f,c.fade(k));
+        focusRing(f,focus(sc,t,"gene:"+pt.gene,"ring"),p,14,{p.x-158,p.y});
     }
 }
 
-void blocked(FrameBuffer& f,const Bezier& path,float t) {
+void blocked(FrameBuffer& f,const Bezier& path,float t,Focus cue) {
     float phase=cycle(t*.68f), hit=std::exp(-std::abs(phase-.68f)*17);
     f.curve(path,red.fade(.11f),red.fade(.19f),10);
     f.curve(path,red.fade(.55f),red,2);
@@ -443,7 +528,7 @@ void blocked(FrameBuffer& f,const Bezier& path,float t) {
     for (int i=0; i<3; ++i)
         f.arc(p+Vec2{18,0},28+i*5+hit*2,pi-.69f,1.38f,red.fade(.84f-.28f*i),1.8f);
     f.circle(p,12,{56,18,41});
-    shield(f,p,10.8f,red);
+    focusShield(f,cue,p,10.8f,17,{365,502});
 }
 
 void mesh(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,float t) {
@@ -463,7 +548,7 @@ void mesh(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,float t) {
         Vec2 target=inbound ? Vec2{300,dock} : Vec2{e.blocked ? 585.f : 609.f,y};
         float dx=(target.x-source.x)*.47f;
         Bezier path{source,source+Vec2{dx,0},target-Vec2{dx,0},target};
-        if (e.blocked) blocked(f,path,t);
+        if (e.blocked) blocked(f,path,t,focus(sc,t,"corridor:"+e.source+":"+e.target,"shield"));
         else ribbon(f,path,t*.66f+y*.013f,inbound ? cyan : lilac,inbound ? lilac : mint,2);
         if (inbound) {
             node(f,{137,y},146,42,e.source,cyan,13.5f);
@@ -499,7 +584,7 @@ void scorecard(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,float
     }
     if (cap.empty()) throw std::runtime_error("No declared confidence cap in scorecard");
     f.glass(532.5f,151.5f,310,390,mint);
-    Vec2 p{687.5f,284};
+    Vec2 p{687.5f,280};
     float sweep=tau*std::stof(cap)*ease((t-.15f)/1.4f);
     f.addGlow(p,145,mint.fade(.13f));
     telemetry(f,p,105,t,cyan);
@@ -508,15 +593,15 @@ void scorecard(FrameBuffer& f,const StoryboardData& sb,const SceneSpec& sc,float
     Vec2 tip=p+polar(82,-pi*.5f+sweep);
     f.addGlow(tip,28,mint.fade(.62f));
     f.circle(tip,4,white);
-    f.center(p.x,254,cap,white,27,.145f);
-    f.center(p.x,304,"DECLARED CAP",mint,10.4f,.13f,.55f);
-    f.line({553,410.5f},{821,410.5f},soft.fade(.2f));
-    f.ring({590,441},12,mint,1.5f);
-    check(f,{590,441},6.5f,mint);
-    f.drawText(615,435,"SHA-256 VERIFIED",mint,11.4f,.131f,.5f);
+    f.center(p.x,p.y-30,cap,white,27,.145f);
+    f.center(p.x,p.y+20,"DECLARED CAP",mint,10.4f,.13f,.55f);
+    focusRing(f,focus(sc,t,"confidence_gauge","ring"),p,116,{p.x,422});
+    f.ring({590,459},12,mint,1.5f);
+    check(f,{590,459},6.5f,mint);
+    f.drawText(615,453,"SHA-256 VERIFIED",mint,11.4f,.131f,.5f);
     for (int i=0; i<2; ++i) {
         string part=sb.receipt_sha256.substr(i*32,32);
-        f.center(p.x,469+23*i,part,soft,fitText(part,10.2f,268));
+        f.center(p.x,484+23*i,part,soft,fitText(part,10.2f,268));
     }
 }
 
@@ -530,7 +615,7 @@ void render(FrameBuffer& f,const FrameBuffer& plate,const StoryboardData& sb,
     FrameBuffer backdrop=(enter*leave<1 ? f : FrameBuffer(0,0));
     header(f,sb,sc,7*(leave-enter));
     callouts(f,sc,11*(1-enter*leave));
-    if (sc.visual=="title_hero") hero(f,sb,t,ease(t/.85f));
+    if (sc.visual=="title_hero") hero(f,sb,sc,t,ease(t/.85f));
     else if (sc.visual=="qc_gauges") qc(f,sc,t);
     else if (sc.visual=="bipartite_graph") topology(f,sc,t);
     else if (sc.visual=="volcano_plot") volcano(f,sc,t);
@@ -575,7 +660,12 @@ int main(int argc,char** argv) try {
                     throw std::runtime_error("Failed to write frame "+to_string(start+i));
             }
         } else {
-            render(f,plate,sb,sc,n/2,start+n/2,total);
+            int key=n/2;
+            if (!sc.focus_cues.empty()) {
+                const auto& cue=sc.focus_cues.front();
+                key=std::clamp(int(n*(cue.start_frac+cue.end_frac)*.5f),0,n-1);
+            }
+            render(f,plate,sb,sc,key,start+key,total);
             auto path=dir/("cpp_scene_"+padded(sc.index+1)+".ppm");
             if (!f.writePPM(path)) throw std::runtime_error("Failed to write "+path.string());
         }

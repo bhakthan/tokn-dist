@@ -26,9 +26,13 @@ winget install Gyan.FFmpeg
     $sb = $timeline | ConvertFrom-Json
     & .\out\tokn_explainer.exe --keyframes out\keyframes
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    $timeline | & $py cpp\narration.py - out\narration.wav
+    & $py cpp\narration.py storyboard.json out\narration.wav
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    & node cpp\captions.cjs storyboard.json cpp
+    $mix = Get-Content -Raw out\audio_manifest.json | ConvertFrom-Json
+    if (-not (Test-Path out\narration.wav) -or -not $mix.speech_rendered -or $mix.channels -ne 2) {
+        throw 'Stereo narration missing. Enable a Windows SAPI English voice or install eSpeak NG and retry cpp\build.ps1.'
+    }
+    & node cpp\captions.cjs storyboard.json out
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     # Windows PowerShell converts native pipelines to text. Pump the binary
@@ -44,7 +48,7 @@ winget install Gyan.FFmpeg
     $producer.StartInfo.Arguments = '--raw-rgba'
     $producer.StartInfo.RedirectStandardOutput = $true
     $encoder.StartInfo.FileName = (Get-Command ffmpeg).Source
-    $encoder.StartInfo.Arguments = "-hide_banner -loglevel error -y -f rawvideo -pix_fmt rgba -s $size -r $($sb.fps) -i - -i out\narration.wav -c:v libx264 -crf 20 -preset medium -movflags +faststart -pix_fmt yuv420p -c:a aac -b:a 192k out\explainer_cpp.mp4"
+    $encoder.StartInfo.Arguments = "-hide_banner -loglevel error -y -f rawvideo -pix_fmt rgba -s $size -r $($sb.fps) -i - -i out\narration.wav -c:v libx264 -crf 21 -preset medium -movflags +faststart -pix_fmt yuv420p -c:a aac -ac 2 -b:a 128k out\explainer_cpp.mp4"
     $encoder.StartInfo.RedirectStandardInput = $true
     try {
         [void]$encoder.Start()

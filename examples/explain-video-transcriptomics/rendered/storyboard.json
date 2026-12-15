@@ -14,10 +14,12 @@
     "precmed"
   ],
   "model_hint": "gpt-6.3-astra",
+  "intent_class": "produce",
+  "audio_engine": "sapi",
   "width": 1280,
   "height": 720,
   "fps": 30,
-  "total_duration_sec": 33.5,
+  "total_duration_sec": 52,
   "disclaimer": "Bulk/single-cell transcriptomics QC \u0026 BH-FDR differential expression receipt visualization. CellGemma perturbation outputs are strictly research/preclinical (TierModeled confidence \u003c= 0.40) and require wet-lab validation.",
   "confidence_tier": "declared",
   "confidence_cap": 0.9,
@@ -36,8 +38,18 @@
       "title": "Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer",
       "subtitle": "Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)",
       "visual": "title_hero",
-      "duration_sec": 4.5,
-      "narration": "Transcriptomics explainer bound to receipt d7388bc39eff covering 7 sample(s), 18420 DE test(s), and 8 cross-domain corridor(s).",
+      "duration_sec": 9,
+      "narration": "Start with the seal. It links each chart to the original evidence for this study.",
+      "pacing_words_budget": 20,
+      "focus_cues": [
+        {
+          "target_id": "hub_seal",
+          "label": "Receipt seal",
+          "start_frac": 0.15,
+          "end_frac": 0.85,
+          "style": "ring"
+        }
+      ],
       "callouts": [
         "Mode: verified_receipt · SHA-256: d7388bc39eff",
         "Protocol: polya · Build: unspecified · Library: unspecified",
@@ -57,8 +69,18 @@
       "title": "RNA-seq QC \u0026 Session SampleLedger",
       "subtitle": "6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)",
       "visual": "qc_gauges",
-      "duration_sec": 6,
-      "narration": "Assessed 7 sample(s): 6 PASS (ANALYSIS_READY), 0 WARN (FLAGGED), and 1 FAIL/INCOMPLETE (QUARANTINED). Sample S7_LOW_RIN failed QC and is withheld from downstream analysis.",
+      "duration_sec": 8.5,
+      "narration": "We checked sample quality. The receipt shows 6 passed, and the rest need review.",
+      "pacing_words_budget": 19,
+      "focus_cues": [
+        {
+          "target_id": "sample:S7_LOW_RIN",
+          "label": "Review sample: S7_LOW_RIN",
+          "start_frac": 0.15,
+          "end_frac": 0.85,
+          "style": "shield"
+        }
+      ],
       "callouts": [
         "PASS (ANALYSIS_READY): 6 of 7 sample(s)",
         "WARN (FLAGGED): 0 · FAIL (QUARANTINED): 1",
@@ -133,8 +155,18 @@
       "title": "Bipartite Batch-Confound \u0026 Donor Replication Check",
       "subtitle": "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)",
       "visual": "bipartite_graph",
-      "duration_sec": 5.5,
-      "narration": "Batch-condition topology check status is PASS (CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)).",
+      "duration_sec": 8,
+      "narration": "We checked how batches link to conditions. The receipt shows a connected design.",
+      "pacing_words_budget": 18,
+      "focus_cues": [
+        {
+          "target_id": "bipartite_graph",
+          "label": "Batch and condition links",
+          "start_frac": 0.15,
+          "end_frac": 0.85,
+          "style": "callout"
+        }
+      ],
       "callouts": [
         "Status: PASS",
         "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)",
@@ -182,8 +214,25 @@
       "title": "Differential Expression (BH padj · 18420 tests)",
       "subtitle": "7 significant gene(s) at padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)",
       "visual": "volcano_plot",
-      "duration_sec": 6.5,
-      "narration": "Differential expression tested 18420 hypotheses with BH multiple-testing correction (padj), identifying 7 significant gene(s) (n=3 vs n=3).",
+      "duration_sec": 8.5,
+      "narration": "Look at the adjusted threshold. The receipt flags 7 significant results for closer review.",
+      "pacing_words_budget": 19,
+      "focus_cues": [
+        {
+          "target_id": "fdr_threshold",
+          "label": "Adjusted threshold",
+          "start_frac": 0.15,
+          "end_frac": 0.48,
+          "style": "laser"
+        },
+        {
+          "target_id": "gene:IFIT1",
+          "label": "Significant: IFIT1",
+          "start_frac": 0.5,
+          "end_frac": 0.9,
+          "style": "ring"
+        }
+      ],
       "callouts": [
         "Axes: log2 fold change vs -log10(adjusted p / padj)",
         "Thresholds: padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)",
@@ -273,8 +322,18 @@
       "title": "Bio-Clinical Cross-Domain Corridors (8 evaluated)",
       "subtitle": "7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed",
       "visual": "pipeline_corridor",
-      "duration_sec": 6.5,
-      "narration": "Evaluated 8 cross-domain corridor handoff(s): 7 cleared and 1 blocked by domain safety boundaries.",
+      "duration_sec": 9,
+      "narration": "We checked each handoff. The receipt shows 7 cleared and 1 blocked at domain boundaries.",
+      "pacing_words_budget": 20,
+      "focus_cues": [
+        {
+          "target_id": "corridor:transcriptomics:clintrial",
+          "label": "Blocked handoff: clintrial",
+          "start_frac": 0.15,
+          "end_frac": 0.85,
+          "style": "shield"
+        }
+      ],
       "callouts": [
         "Corridors evaluated: 8 (7 PASS, 1 BLOCKED)",
         "Sibling domains: clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed",
@@ -341,8 +400,18 @@
       "title": "Tamper-Evident Receipt Summary \u0026 Human Authority",
       "subtitle": "Bound to receipts.json SHA-256 d7388bc39eff",
       "visual": "verdict_scorecard",
-      "duration_sec": 4.5,
-      "narration": "Summary sealed to SHA-256 d7388bc39eff with declared provenance cap 0.90. Qualified humans retain final authority.",
+      "duration_sec": 9,
+      "narration": "The scorecard shows the limits of this evidence. A qualified reviewer makes the final decision.",
+      "pacing_words_budget": 20,
+      "focus_cues": [
+        {
+          "target_id": "confidence_gauge",
+          "label": "Human review required",
+          "start_frac": 0.15,
+          "end_frac": 0.85,
+          "style": "ring"
+        }
+      ],
       "callouts": [
         "PHI/secret scrub: CLEAN · SHA-256: d7388bc39eff",
         "Confidence: declared (cap 0.90)",
@@ -385,85 +454,92 @@
     {
       "scene_index": 0,
       "start_ms": 0,
-      "duration_ms": 2250,
-      "text": "Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer",
+      "duration_ms": 2400,
+      "text": "Start with the seal.",
       "accent": "cyan"
     },
     {
       "scene_index": 0,
-      "start_ms": 2250,
-      "duration_ms": 2250,
-      "text": "Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq \u0026 8-Corridor Bio-Clinical Mesh (Synthetic)",
+      "start_ms": 2400,
+      "duration_ms": 6600,
+      "text": "It links each chart to the original evidence for this study.",
       "accent": "cyan"
     },
     {
       "scene_index": 1,
-      "start_ms": 4500,
-      "duration_ms": 3000,
-      "text": "RNA-seq QC \u0026 Session SampleLedger",
+      "start_ms": 9000,
+      "duration_ms": 2429,
+      "text": "We checked sample quality.",
       "accent": "crimson"
     },
     {
       "scene_index": 1,
-      "start_ms": 7500,
-      "duration_ms": 3000,
-      "text": "6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)",
+      "start_ms": 11429,
+      "duration_ms": 3035,
+      "text": "The receipt shows 6 passed,",
+      "accent": "crimson"
+    },
+    {
+      "scene_index": 1,
+      "start_ms": 14464,
+      "duration_ms": 3036,
+      "text": "and the rest need review.",
       "accent": "crimson"
     },
     {
       "scene_index": 2,
-      "start_ms": 10500,
-      "duration_ms": 2750,
-      "text": "Bipartite Batch-Confound \u0026 Donor Replication Check",
+      "start_ms": 17500,
+      "duration_ms": 4308,
+      "text": "We checked how batches link to conditions.",
       "accent": "emerald"
     },
     {
       "scene_index": 2,
-      "start_ms": 13250,
-      "duration_ms": 2750,
-      "text": "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)",
+      "start_ms": 21808,
+      "duration_ms": 3692,
+      "text": "The receipt shows a connected design.",
       "accent": "emerald"
     },
     {
       "scene_index": 3,
-      "start_ms": 16000,
-      "duration_ms": 3250,
-      "text": "Differential Expression (BH padj · 18420 tests)",
+      "start_ms": 25500,
+      "duration_ms": 3036,
+      "text": "Look at the adjusted threshold.",
       "accent": "emerald"
     },
     {
       "scene_index": 3,
-      "start_ms": 19250,
-      "duration_ms": 3250,
-      "text": "7 significant gene(s) at padj\u003c=0.05, |log2FC|\u003e=1 (n=3 vs n=3)",
+      "start_ms": 28536,
+      "duration_ms": 5464,
+      "text": "The receipt flags 7 significant results for closer review.",
       "accent": "emerald"
     },
     {
       "scene_index": 4,
-      "start_ms": 22500,
-      "duration_ms": 3250,
-      "text": "Bio-Clinical Cross-Domain Corridors (8 evaluated)",
+      "start_ms": 34000,
+      "duration_ms": 2400,
+      "text": "We checked each handoff.",
       "accent": "amber"
     },
     {
       "scene_index": 4,
-      "start_ms": 25750,
-      "duration_ms": 3250,
-      "text": "7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed",
+      "start_ms": 36400,
+      "duration_ms": 6600,
+      "text": "The receipt shows 7 cleared and 1 blocked at domain boundaries.",
       "accent": "amber"
     },
     {
       "scene_index": 5,
-      "start_ms": 29000,
-      "duration_ms": 2250,
-      "text": "Tamper-Evident Receipt Summary \u0026 Human Authority",
+      "start_ms": 43000,
+      "duration_ms": 4800,
+      "text": "The scorecard shows the limits of this evidence.",
       "accent": "emerald"
     },
     {
       "scene_index": 5,
-      "start_ms": 31250,
-      "duration_ms": 2250,
-      "text": "Bound to receipts.json SHA-256 d7388bc39eff",
+      "start_ms": 47800,
+      "duration_ms": 4200,
+      "text": "A qualified reviewer makes the final decision.",
       "accent": "emerald"
     }
   ],
@@ -472,5 +548,5 @@
     "tokn explain-video verify \u003cbundle-dir\u003e: receipt SHA-256 + semantic reconciliation + PHI scrub + timeline bounds",
     "/decide-media score \u003crendered.mp4\u003e --task \"Verify visual continuity, legible axes, and zero frame artifacts\""
   ],
-  "generated_at": "2026-12-15T16:37:01Z"
+  "generated_at": "2026-12-15T19:16:43Z"
 }

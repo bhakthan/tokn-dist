@@ -1,0 +1,64 @@
+{
+  "engine": "sapi",
+  "voice": "Microsoft David Desktop",
+  "sample_rate": 22050,
+  "channels": 2,
+  "speech_rendered": true,
+  "fallback": false,
+  "wav_path": "out/narration.wav",
+  "wav_sha256": "80b74ddca8952f634309e4e562ddd1ceae1e47c84384194e0e71b9df50b75048",
+  "total_duration_sec": 52.0,
+  "scenes": [
+    {
+      "scene_index": 0,
+      "slot_duration_sec": 9.0,
+      "speech_duration_sec": 5.7385034013605445,
+      "peak_dbfs": -2.966,
+      "rms_dbfs": -26.066,
+      "clipped": false
+    },
+    {
+      "scene_index": 1,
+      "slot_duration_sec": 8.5,
+      "speech_duration_sec": 6.4235374149659865,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -25.361,
+      "clipped": false
+    },
+    {
+      "scene_index": 2,
+      "slot_duration_sec": 8.0,
+      "speech_duration_sec": 5.848526077097506,
+      "peak_dbfs": -2.959,
+      "rms_dbfs": -25.669,
+      "clipped": false
+    },
+    {
+      "scene_index": 3,
+      "slot_duration_sec": 8.5,
+      "speech_duration_sec": 6.723310657596372,
+      "peak_dbfs": -2.982,
+      "rms_dbfs": -24.884,
+      "clipped": false
+    },
+    {
+      "scene_index": 4,
+      "slot_duration_sec": 9.0,
+      "speech_duration_sec": 6.563401360544217,
+      "peak_dbfs": -3.024,
+      "rms_dbfs": -24.459,
+      "clipped": false
+    },
+    {
+      "scene_index": 5,
+      "slot_duration_sec": 9.0,
+      "speech_duration_sec": 6.7332426303854875,
+      "peak_dbfs": -3.001,
+      "rms_dbfs": -24.275,
+      "clipped": false
+    }
+  ],
+  "notes": [
+    "Piper requires piper and a local TOKN_PIPER_MODEL .onnx file."
+  ]
+}

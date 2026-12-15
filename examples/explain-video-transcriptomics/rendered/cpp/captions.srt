@@ -1,47 +1,51 @@
 1
-00:00:00,000 --> 00:00:02,250
-Alderbrook BioLabs — A549 IFN-gamma RNA-Seq Explainer
+00:00:00,000 --> 00:00:02,400
+Start with the seal.
 
 2
-00:00:02,250 --> 00:00:04,500
-Alderbrook BioLabs — A549 IFN-gamma Bulk RNA-Seq & 8-Corridor Bio-Clinical Mesh (Synthetic)
+00:00:02,400 --> 00:00:09,000
+It links each chart to the original evidence for this study.
 
 3
-00:00:04,500 --> 00:00:07,500
-RNA-seq QC & Session SampleLedger
+00:00:09,000 --> 00:00:11,429
+We checked sample quality.
 
 4
-00:00:07,500 --> 00:00:10,500
-6 PASS · 0 WARN · 1 FAIL/QUARANTINED (protocol=polya)
+00:00:11,429 --> 00:00:14,464
+The receipt shows 6 passed,
 
 5
-00:00:10,500 --> 00:00:13,250
-Bipartite Batch-Confound & Donor Replication Check
+00:00:14,464 --> 00:00:17,500
+and the rest need review.
 
 6
-00:00:13,250 --> 00:00:16,000
-CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)
+00:00:17,500 --> 00:00:21,808
+We checked how batches link to conditions.
 
 7
-00:00:16,000 --> 00:00:19,250
-Differential Expression (BH padj · 18420 tests)
+00:00:21,808 --> 00:00:25,500
+The receipt shows a connected design.
 
 8
-00:00:19,250 --> 00:00:22,500
-7 significant gene(s) at padj<=0.05, |log2FC|>=1 (n=3 vs n=3)
+00:00:25,500 --> 00:00:28,536
+Look at the adjusted threshold.
 
 9
-00:00:22,500 --> 00:00:25,750
-Bio-Clinical Cross-Domain Corridors (8 evaluated)
+00:00:28,536 --> 00:00:34,000
+The receipt flags 7 significant results for closer review.
 
 10
-00:00:25,750 --> 00:00:29,000
-7 PASS · 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed
+00:00:34,000 --> 00:00:36,400
+We checked each handoff.
 
 11
-00:00:29,000 --> 00:00:31,250
-Tamper-Evident Receipt Summary & Human Authority
+00:00:36,400 --> 00:00:43,000
+The receipt shows 7 cleared and 1 blocked at domain boundaries.
 
 12
-00:00:31,250 --> 00:00:33,500
-Bound to receipts.json SHA-256 d7388bc39eff
+00:00:43,000 --> 00:00:47,800
+The scorecard shows the limits of this evidence.
+
+13
+00:00:47,800 --> 00:00:52,000
+A qualified reviewer makes the final decision.

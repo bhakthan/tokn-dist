@@ -12,15 +12,207 @@ is available on PATH (propagating any non-zero ffmpeg exit code).
 from __future__ import annotations
 
 import argparse
+from typing import Any, Dict, List, Tuple
+
+
+from array import array
+import hashlib
 import json
 import math
+import os
 import shutil
-import struct
 import subprocess
 import sys
+import tempfile
 import wave
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+
+SR = 22050
+LEAD = round(.18 * SR)
+TAIL = round(.04 * SR)
+
+# Narration is passed as JSON on stdin, never interpolated into shell source.
+SAPI_BATCH = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Speech
+$items = [Console]::In.ReadToEnd() | ConvertFrom-Json
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+try {
+    $english = $s.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.Name -like 'en-*' } | Select-Object -First 1
+    if ($env:TOKN_TTS_VOICE) { $s.SelectVoice($env:TOKN_TTS_VOICE) }
+    elseif ($english) { $s.SelectVoice($english.VoiceInfo.Name) }
+    $format = [System.Speech.AudioFormat.SpeechAudioFormatInfo]::new(22050, 'Sixteen', 'Mono')
+    $i = 0
+    foreach ($item in $items) {
+        $path = Join-Path $PWD.Path ($i.ToString() + '.wav')
+        foreach ($rate in 0, 1, 2) {
+            $s.Rate = $rate
+            $s.SetOutputToWaveFile($path, $format)
+            $s.Speak([string]$item.text)
+            $s.SetOutputToNull()
+            if ((Get-Item -LiteralPath $path).Length / 44100.0 -le $item.limit) { break }
+        }
+        $i++
+    }
+    [Console]::OutputEncoding = [Text.Encoding]::UTF8
+    [Console]::Write($s.Voice.Name)
+} finally { $s.Dispose() }
+"""
+
+
+def tts_candidates(notes):
+    model = Path(os.getenv("TOKN_PIPER_MODEL", ""))
+    piper = shutil.which("piper")
+    if piper and model.suffix.lower() == ".onnx" and model.is_file():
+        yield "piper", piper, str(model.resolve())
+    else:
+        notes.append("Piper requires piper and a local TOKN_PIPER_MODEL .onnx file.")
+    if sys.platform == "win32":
+        for shell in ("powershell", "pwsh"):
+            binary = shutil.which(shell)
+            if binary:
+                yield "sapi", binary, ""
+            else:
+                notes.append(shell + " not installed for Windows SAPI.")
+    names = (["say"] if sys.platform == "darwin" else []) + ["espeak-ng", "espeak", "flite"]
+    for name in names:
+        binary = shutil.which(name)
+        if binary:
+            yield name, binary, ""
+        else:
+            notes.append(name + " not installed.")
+
+
+def synthesize(engine, binary, model, scenes, directory):
+    lines = [{"text": sc["narration"], "limit": sc["duration_sec"] - .22} for sc in scenes]
+    if engine == "sapi":
+        proc = subprocess.run([binary, "-NoProfile", "-NonInteractive", "-Command", SAPI_BATCH],
+                              cwd=directory, input=json.dumps(lines).encode("ascii"),
+                              check=True, capture_output=True, timeout=45)
+        return proc.stdout.decode("utf-8-sig").strip()
+    for i, item in enumerate(lines):
+        target = str(directory / f"{i}.wav")
+        text = item["text"]
+        stdin = None
+        if engine == "piper":
+            args = ["--model", model, "--output_file", target]
+            stdin = (text + "\n").encode("utf-8")
+        elif engine == "say":
+            args = ["-o", target, "--file-format=WAVE", "--data-format=LEI16@22050", text]
+        elif engine == "flite":
+            args = ["-t", text, "-o", target]
+        else:
+            args = ["-w", target, "-s", "155", text]
+        subprocess.run([binary, *args], input=stdin, check=True, capture_output=True, timeout=25)
+    return Path(model).stem if model else "default"
+
+
+def read_voice(path, slot):
+    with wave.open(str(path), "rb") as wav:
+        rate, channels = wav.getframerate(), wav.getnchannels()
+        if wav.getsampwidth() != 2 or channels not in (1, 2) or not rate:
+            raise ValueError("unsupported voice PCM")
+        samples = array("h", wav.readframes(wav.getnframes()))
+    if sys.byteorder == "big":
+        samples.byteswap()
+    if channels == 2:
+        samples = array("h", ((a + b) // 2 for a, b in zip(samples[::2], samples[1::2])))
+    n = round(len(samples) * SR / rate)
+    if not n or not any(samples) or n > slot - LEAD - TAIL:
+        raise ValueError("missing, silent or overlong speech")
+    if rate == SR:
+        return samples
+    # Interpolate the whole utterance. Never trim speech to the slot.
+    samples.append(samples[-1])
+    resampled = array("h")
+    for i in range(n):
+        pos, rem = divmod(i * rate, SR)
+        resampled.append(round(samples[pos] + (samples[pos+1] - samples[pos]) * rem / SR))
+    return resampled
+
+
+def voice_tracks(scenes, out_dir, notes):
+    for engine, binary, model in tts_candidates(notes):
+        try:
+            with tempfile.TemporaryDirectory(prefix=".voice-", dir=out_dir) as work:
+                folder = Path(work).resolve()
+                voice = synthesize(engine, binary, model, scenes, folder)
+                tracks = [read_voice(folder / f"{i}.wav", round(sc["duration_sec"] * SR))
+                          for i, sc in enumerate(scenes)]
+                return engine, voice, tracks
+        except (OSError, ValueError, EOFError, wave.Error, subprocess.SubprocessError) as err:
+            notes.append(f"{engine} unavailable or incomplete ({type(err).__name__}); trying next offline engine.")
+    notes.append("Offline TTS unavailable. Ambient synth only; no spoken narration.")
+    return "ambient_synth_only", "", [()] * len(scenes)
+
+
+def mix_scene(sc, speech, pad):
+    n = round(sc["duration_sec"] * SR)
+    end = LEAD + len(speech)
+    gain = (32767 * 10**(-3/20)) / max(map(abs, speech)) if speech else 0
+    duck = 10**(-18/20)
+    freq = (330, 392, 440, 494, 523, 587)[sc["index"] % 6]
+    pulse = sc.get("badge_tone") in ("block", "fail")
+    pcm = array("h", [0]) * (2 * n)
+    peak = energy = 0
+    for i in range(n):
+        vocal = 0
+        if LEAD <= i < end:
+            vocal = speech[i-LEAD] * gain * min(1, (end-i) / TAIL, (i-LEAD) / 110)
+        # Smooth attack before speech and release over the gap after it.
+        bed = min(1, i / 2205, (n-i) / 4410)
+        if speech and i < end + 11025:
+            bed *= duck + (1-duck) * min(1, max(0, (LEAD-i)/2205, (i-end)/11025))
+        if i < SR:
+            t = i / SR
+            phase = math.tau * t
+            chime = 900 * (math.sin(phase*freq) + .45*math.sin(phase*freq*1.5))
+            if pulse:
+                chime += 850 * math.sin(phase*65)
+            vocal += chime * math.exp(-6*t) * min(1, t*50)
+        a, b = pad[i % SR]
+        left, right = int(vocal + bed*a), int(vocal + bed*b)
+        peak = max(peak, abs(left), abs(right))
+        energy += left*left + right*right
+        pcm[2*i], pcm[2*i+1] = left, right
+    if sys.byteorder == "big":
+        pcm.byteswap()
+    def db(value):
+        return round(20 * math.log10(max(1, value) / 32768), 3)
+    info = dict(scene_index=sc["index"], slot_duration_sec=n/SR, speech_duration_sec=len(speech)/SR,
+                peak_dbfs=db(peak), rms_dbfs=db(math.sqrt(energy / (2*n))), clipped=peak >= 32767)
+    return pcm, info
+
+
+def mix_audio(story, path, scenes, manifest_dir=None):
+    if not scenes:
+        raise ValueError("storyboard contains zero scenes")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    notes = []
+    if not shutil.which("ffmpeg"):
+        notes.append("FFmpeg unavailable for video muxing.")
+    engine, voice, tracks = voice_tracks(scenes, path.parent, notes)
+    spoken = engine != "ambient_synth_only"
+    # Integer frequencies loop seamlessly in a one-second stereo wavetable.
+    pad = [(720*math.sin(110*p) + 460*math.sin(165*p), 720*math.sin(110*p) + 460*math.sin(220*p))
+           for p in (math.tau * i / SR for i in range(SR))]
+    measurements = []
+    with wave.open(str(path), "wb") as wav:
+        wav.setparams((2, 2, SR, 0, "NONE", "not compressed"))
+        for sc, track in zip(scenes, tracks):
+            pcm, info = mix_scene(sc, track, pad)
+            wav.writeframesraw(pcm.tobytes())
+            measurements.append(info)
+        duration = wav.getnframes() / SR
+    manifest = dict(engine=engine, voice=voice, sample_rate=SR, channels=2, speech_rendered=spoken,
+                    fallback=not spoken, wav_path=Path(os.path.relpath(path.resolve(), story.resolve().parent)).as_posix(),
+                    wav_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), total_duration_sec=duration,
+                    scenes=measurements, notes=notes)
+    manifest_dir = manifest_dir or path.parent
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    (manifest_dir / "audio_manifest.json").write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
+    print(f"AUDIO: {engine} ({len(scenes)} scenes, {duration:.2f}s, speech={spoken})")
+    return duration
 
 GLYPHS_5X7: Dict[str, Tuple[int, ...]] = {
     "A": (0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11),
@@ -205,7 +397,24 @@ def draw_callouts(buf: bytearray, w: int, h: int, callouts: List[str], x: int, y
         draw_wrapped(buf, w, h, x + 34, cy, cw - 48, line, TEXT, 1, 3)
 
 
-def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scenes: int, width: int, height: int, progress: float) -> bytearray:
+def draw_focus(buf, w, h, cue, anchor):
+    x, y, r = anchor
+    style = cue["style"]
+    color = CRIMSON if style == "shield" else AMBER if style == "laser" else CYAN
+    if style == "shield":
+        outline = [(0,-1), (.9,-.6), (.75,.4), (0,1), (-.75,.4), (-.9,-.6)]
+    else:
+        outline = [(math.cos(i*math.tau/48), math.sin(i*math.tau/48)) for i in range(48)]
+    for i, (a, b) in enumerate(outline):
+        c, d = outline[i-1]
+        draw_line(buf, w, h, x+r*a, y+r*b, x+r*c, y+r*d, color, 2)
+    if style == "laser":
+        draw_line(buf, w, h, x-60, y, x+60, y, color, 2)
+    stroke_rect(buf, w, h, 830, 440, 386, 48, color, 2)
+    draw_wrapped(buf, w, h, 846, 454, 350, cue["label"], color, 1, 2)
+
+
+def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scenes: int, width: int, height: int, progress: float, fraction: float = .75) -> bytearray:
     buf = bytearray(width * height * 3)
     fill_rect(buf, width, height, 0, 0, width, height, BG)
     accent = tone_rgb(scene.get("badge_tone", "info"))
@@ -233,9 +442,13 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
     visual = str(scene.get("visual") or "generic_telemetry")
     data = scene.get("data") or {}
     callouts = scene.get("callouts") or []
+    active = {cue["target_id"]: cue for cue in scene.get("focus_cues", [])
+              if cue["start_frac"] <= fraction <= cue["end_frac"]}
+    anchors = {}
 
     if visual == "title_hero":
         cx, cy = 310, 355
+        anchors["hub_seal"] = (cx, cy, 65)
         for k in range(4):
             rad = 68 + k * 38
             ang = 0.8 + k * 1.15
@@ -250,11 +463,12 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
         fill_rect(buf, width, height, px, py, pw, ph, PANEL)
         stroke_rect(buf, width, height, px, py, pw, ph, BORDER, 2)
         draw_text(buf, width, height, px + 16, py + 14, "SAMPLE      RIN (GATE>=6)         MAP%  RRNA%  STATUS", MUTED, 1, 80)
-        samples = list(data.get("samples") or [])
+        samples = [s for s in data.get("samples") or [] if isinstance(s, dict)]
         samples.sort(key=lambda s: 1 if str((s or {}).get("verdict", "")).upper() == "PASS" else 0)
         shown = samples[:7]
         for i, s in enumerate(shown):
             ry = py + 40 + i * 56
+            anchors.setdefault("sample:" + str(s.get("sample") or "S").strip(), (720, ry+16, 19))
             v = str((s or {}).get("verdict", "")).upper()
             col = AMBER if v == "WARN" else (CRIMSON if v != "PASS" else EMERALD)
             rin = float((s or {}).get("rin") or 0)
@@ -284,6 +498,7 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
         for e in (bd.get("edges") or []):
             b, c = str((e or {}).get("batch", "")), str((e or {}).get("condition", ""))
             if b in by and c in cy:
+                anchors.setdefault("bipartite_graph", (400, (by[b]+cy[c])/2, 35))
                 draw_line(buf, width, height, px + 190, by[b], px + 530, cy[c], ec, 2.0)
         for name, y in by.items():
             fill_rect(buf, width, height, px + 70, y - 22, 160, 44, (11, 21, 40))
@@ -314,9 +529,13 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
         draw_line(buf, width, height, gx, gy, gx, gy + gh, (90, 115, 155), 1.5)
         draw_line(buf, width, height, gx, gy + gh, gx + gw, gy + gh, (90, 115, 155), 1.5)
         draw_line(buf, width, height, gx, my(alpha_y), gx + gw, my(alpha_y), AMBER, 1.5)
+        anchors["fdr_threshold"] = (mx(0), my(alpha_y), 14)
         for i, p in enumerate(pts):
             sig = str((p or {}).get("sig") or "ns")
             sx, sy = mx(float((p or {}).get("log2_fc") or 0)), my(float((p or {}).get("neg_log10_padj") or 0))
+            key = "gene:" + str(p.get("gene") or "").strip()
+            if key in active:
+                anchors[key] = (sx, sy, 18)
             col = CRIMSON if sig == "up" else (CYAN if sig == "down" else (110, 130, 160))
             fill_circle(buf, width, height, sx, sy, 6.5 if sig != "ns" else 4.0, col)
             if sig != "ns" and i < 16:
@@ -336,10 +555,13 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
             "drugdisc": (px + 625, py + 225), "clintrial": (px + 625, py + 305),
             "neurosci": (px + 625, py + 385),
         }
+        anchors["corridor_hub"] = (*pos["transcriptomics"], 96)
         for c in (data.get("corridors") or []):
             src, dst = str((c or {}).get("source", "")), str((c or {}).get("target", ""))
             if src in pos and dst in pos:
                 blocked = "BLOCK" in str((c or {}).get("status", "")).upper()
+                if blocked:
+                    anchors[f"corridor:{src}:{dst}"] = ((pos[src][0]+pos[dst][0])/2, (pos[src][1]+pos[dst][1])/2, 20)
                 draw_line(buf, width, height, pos[src][0], pos[src][1], pos[dst][0], pos[dst][1], CRIMSON if blocked else EMERALD, 2.0)
         for name, (nx, ny) in pos.items():
             hub = name == "transcriptomics"
@@ -357,6 +579,15 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
             stroke_rect(buf, width, height, 40, y, 720, 74, col, 2)
             draw_text(buf, width, height, 58, y + 14, str((row or {}).get("label", "")), MUTED, 1, 64)
             draw_text(buf, width, height, 58, y + 36, str((row or {}).get("value", "")), col, 2, 54)
+            if row.get("label") == "Provenance Confidence":
+                anchors["confidence_gauge"] = (694, y+37, 30)
+                if spec.get("confidence_tier") in (None, "unclassified"):
+                    draw_text(buf, width, height, 690, y+30, "?", MUTED)
+                else:
+                    for j in range(100):
+                        angle = j * math.tau / 100
+                        ink = col if j < 100 * spec.get("confidence_cap", 0) else BORDER
+                        fill_circle(buf, width, height, 694+20*math.sin(angle), y+37-20*math.cos(angle), 2, ink)
         draw_callouts(buf, width, height, callouts, 780, 148, width - 820, accent)
 
     else:
@@ -366,6 +597,7 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
         metrics = list(data.get("metrics") or [])
         for i, m in enumerate(metrics[:4]):
             y = py + 24 + i * 58
+            anchors[f"metric:{i}"] = (px+60, y+30, 15)
             val = float((m or {}).get("value") or 0)
             mxv = max(1.0, float((m or {}).get("max") or 100))
             draw_text(buf, width, height, px + 18, y, f"{(m or {}).get('label', 'Metric')} ({val}{(m or {}).get('unit', '')})", TEXT, 2, 48)
@@ -375,46 +607,26 @@ def render_keyframe_ppm(spec: Dict[str, Any], scene: Dict[str, Any], total_scene
         gates.sort(key=lambda g: 1 if str((g or {}).get("status", "")).upper() == "PASS" else 0)
         for i, g in enumerate(gates[:4]):
             y = py + 276 + i * 38
+            anchors[f"gate:{i}"] = (696, y+4, 15)
             st = str((g or {}).get("status", "INFO")).upper()
             gc = EMERALD if st == "PASS" else (AMBER if st == "DEMO" else CRIMSON)
             draw_text(buf, width, height, px + 18, y, f"[{st}] {(g or {}).get('gate', '')} - {(g or {}).get('detail', '')}", gc, 1, 96)
         draw_callouts(buf, width, height, callouts, 780, 148, width - 820, accent)
 
+    for key, cue in active.items():
+        draw_focus(buf, width, height, cue, anchors.get(key, (800, 464, 16)))
+
     # Footer with wrapped narration, wrapped honesty disclaimer, SHA-256 stamp, and progress bar.
     footer_h = 104
     fill_rect(buf, width, height, 0, height - footer_h, width, footer_h, (5, 9, 20))
     fill_rect(buf, width, height, 0, height - footer_h, width, 1, BORDER)
-    draw_wrapped(buf, width, height, 36, height - footer_h + 10, width - 72, str(scene.get("narration") or ""), TEXT, 1, 2)
+    draw_wrapped(buf, width, height, 36, height - footer_h + 10, width - 72, str(scene.get("narration") or ""), TEXT, 1, 3)
     draw_wrapped(buf, width, height, 36, height - 54, width - 260, "HONESTY: " + str(spec.get("disclaimer") or ""), AMBER, 1, 3)
     sha = str((spec.get("receipt") or {}).get("receipt_sha256") or "")[:14]
     draw_text(buf, width, height, width - 210, height - 26, f"SHA256 {sha}", EMERALD, 1, 24)
     fill_rect(buf, width, height, 0, height - 5, width, 5, (22, 36, 64))
     fill_rect(buf, width, height, 0, height - 5, int(width * max(0.05, min(1.0, progress))), 5, accent)
     return buf
-
-
-def synth_ambient_wav(path: Path, scenes: List[Dict[str, Any]]) -> float:
-    sr = 22050
-    path.parent.mkdir(parents=True, exist_ok=True)
-    freqs = [220.0, 261.63, 329.63, 392.0, 440.0, 523.25]
-    total_sec = 0.0
-    samples = bytearray()
-    for idx, sc in enumerate(scenes):
-        dur = max(1.0, float(sc.get("duration_sec", 4.0)))
-        total_sec += dur
-        n_frames = max(1, int(round(dur * sr)))
-        f = freqs[idx % len(freqs)]
-        for n in range(n_frames):
-            t = n / sr
-            env = math.exp(-2.2 * t) * 0.18 + 0.03
-            val = math.sin(2.0 * math.pi * f * t) * env
-            samples.extend(struct.pack("<h", int(max(-1.0, min(1.0, val)) * 32767)))
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        wf.writeframes(bytes(samples))
-    return total_sec
 
 
 def ffmpeg_escape_path(p: Path) -> str:
@@ -439,36 +651,44 @@ def main() -> int:
         print("ERROR: storyboard contains zero scenes", file=sys.stderr)
         return 1
 
-    keyframe_paths: List[Path] = []
+    # Split the still-frame timeline at cue edges and reuse identical states.
+    timeline = []
     for i, sc in enumerate(scenes):
-        buf = render_keyframe_ppm(spec, sc, len(scenes), width, height, (i + 1) / len(scenes))
-        kf = kf_dir / f"scene_{i + 1:02d}.ppm"
-        write_ppm(kf, width, height, buf)
-        keyframe_paths.append(kf)
+        cues = sc.get("focus_cues", [])
+        cuts = sorted({0, 1} | {cue[k] for cue in cues for k in ("start_frac", "end_frac")})
+        frames = {}
+        for start, end in zip(cuts, cuts[1:]):
+            fraction = (start + end) / 2
+            state = tuple(j for j, cue in enumerate(cues) if cue["start_frac"] <= fraction <= cue["end_frac"])
+            if state not in frames:
+                suffix = "" if start <= .75 < end else f"_focus_{len(frames)}"
+                kf = kf_dir / f"scene_{i + 1:02d}{suffix}.ppm"
+                buf = render_keyframe_ppm(spec, sc, len(scenes), width, height, (i + 1) / len(scenes), fraction)
+                write_ppm(kf, width, height, buf)
+                frames[state] = kf
+            timeline.append((frames[state], (end-start)*sc["duration_sec"]))
 
-    wav_path = out_dir / "narration_pulse.wav"
-    total_dur = synth_ambient_wav(wav_path, scenes)
+    wav_path = out_dir / "audio_mix.wav"
+    total_dur = mix_audio(Path(args.storyboard), wav_path, scenes)
 
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
-        print(f"RENDERED_KEYFRAMES: {len(keyframe_paths)} scenes in {kf_dir} (ffmpeg not found; install ffmpeg to mux explainer.mp4)")
+        print(f"RENDERED_KEYFRAMES: {len(scenes)} scenes in {kf_dir} (ffmpeg not found; install ffmpeg to mux explainer.mp4)")
         return 0
 
     concat_file = out_dir / "concat.txt"
     lines: List[str] = []
-    for kf, sc in zip(keyframe_paths, scenes):
-        dur = max(1.0, float(sc.get("duration_sec", 4.0)))
+    for kf, dur in timeline:
         lines.append(f"file '{ffmpeg_escape_path(kf)}'")
-        lines.append(f"duration {dur:.2f}")
-    if keyframe_paths:
-        lines.append(f"file '{ffmpeg_escape_path(keyframe_paths[-1])}'")
-    concat_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        lines.append(f"duration {dur:.6f}")
+    lines.append(f"file '{ffmpeg_escape_path(timeline[-1][0])}'")
+    concat_file.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
     mp4_path = out_dir / "explainer.mp4"
     cmd = [
         ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
         "-i", str(wav_path),
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(int(spec.get("fps", 30))),
+        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(int(spec.get("fps", 30))),
         "-c:a", "aac", "-shortest", str(mp4_path),
     ]
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -476,7 +696,8 @@ def main() -> int:
         err_tail = (proc.stderr or "").strip()[-400:]
         print(f"ERROR: ffmpeg failed with exit {proc.returncode}: {err_tail}", file=sys.stderr)
         return proc.returncode
-    print(f"RENDERED_MP4: {mp4_path} ({len(keyframe_paths)} scenes, {total_dur:.1f}s)")
+    concat_file.unlink()
+    print(f"RENDERED_MP4: {mp4_path} ({len(scenes)} scenes, {total_dur:.1f}s)")
     return 0
 
 

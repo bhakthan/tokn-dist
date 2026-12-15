@@ -54,6 +54,14 @@ struct GateItem {
     std::string detail;
 };
 
+struct FocusCue {
+    std::string target_id;
+    std::string label;
+    float start_frac;
+    float end_frac;
+    std::string style;
+};
+
 struct SceneSpec {
     int index;
     std::string id;
@@ -65,6 +73,7 @@ struct SceneSpec {
     std::string narration;
     float duration_sec;
     std::vector<std::string> callouts;
+    std::vector<FocusCue> focus_cues;
     std::vector<QCSample> qc_samples;
     std::vector<std::string> batches;
     std::vector<std::string> conditions;
@@ -91,6 +100,8 @@ struct StoryboardData {
     std::string mode_label;
     std::string receipt_sha256;
     std::string disclaimer;
+    float confidence_cap;
+    bool has_confidence;
     std::vector<SceneSpec> scenes;
 };
 
@@ -100,9 +111,11 @@ inline StoryboardData loadStoryboardData() {
     sb.height = 720;
     sb.fps = 30;
     sb.domain = "transcriptomics";
-    sb.title = "Alderbrook BioLabs     A549 IFN-gamma RNA-Seq Explainer";
+    sb.title = "Alderbrook BioLabs - A549 IFN-gamma RNA-Seq Explainer";
     sb.mode_label = "VERIFIED RECEIPT";
     sb.receipt_sha256 = "d7388bc39eff1847a8a600886dc0329076fb4c4d217e33732a2963d6670a6ccf";
+    sb.confidence_cap = 0.9f;
+    sb.has_confidence = true;
     sb.disclaimer = "Bulk/single-cell transcriptomics QC & BH-FDR differential expression receipt visualization. CellGemma perturbation outputs are strictly research/preclinical (TierModeled confidence <= 0.40) and require wet-lab validation.";
 
     {
@@ -110,15 +123,16 @@ inline StoryboardData loadStoryboardData() {
         sc.index = 0;
         sc.id = "hero-overview";
         sc.visual = "title_hero";
-        sc.title = "Alderbrook BioLabs     A549 IFN-gamma RNA-Seq Explainer";
-        sc.subtitle = "Alderbrook BioLabs     A549 IFN-gamma Bulk RNA-Seq & 8-Corridor Bio-Clinical Mesh (Synthetic)";
+        sc.title = "Alderbrook BioLabs - A549 IFN-gamma RNA-Seq Explainer";
+        sc.subtitle = "Alderbrook BioLabs - A549 IFN-gamma Bulk RNA-Seq & 8-Corridor Bio-Clinical Mesh (Synthetic)";
         sc.badge = "RECEIPT SEALED";
         sc.badge_tone = "info";
-        sc.narration = "Transcriptomics explainer bound to receipt d7388bc39eff covering 7 sample(s), 18420 DE test(s), and 8 cross-domain corridor(s).";
-        sc.duration_sec = 4.5f;
-        sc.callouts.push_back("Mode: verified_receipt    SHA-256: d7388bc39eff");
-        sc.callouts.push_back("Protocol: polya    Build: unspecified    Library: unspecified");
+        sc.narration = "Start with the seal. It links each chart to the original evidence for this study.";
+        sc.duration_sec = 9.0f;
+        sc.callouts.push_back("Mode: verified_receipt | SHA-256: d7388bc39eff");
+        sc.callouts.push_back("Protocol: polya | Build: unspecified | Library: unspecified");
         sc.callouts.push_back("Receipt scope: 7 sample(s), 18420 DE test(s), 8 corridor(s)");
+        sc.focus_cues.push_back({"hub_seal", "Receipt seal", 0.15f, 0.85f, "ring"});
         sb.scenes.push_back(std::move(sc));
     }
     {
@@ -127,14 +141,15 @@ inline StoryboardData loadStoryboardData() {
         sc.id = "qc-quarantine-gate";
         sc.visual = "qc_gauges";
         sc.title = "RNA-seq QC & Session SampleLedger";
-        sc.subtitle = "6 PASS    0 WARN    1 FAIL/QUARANTINED (protocol=polya)";
+        sc.subtitle = "6 PASS | 0 WARN | 1 FAIL/QUARANTINED (protocol=polya)";
         sc.badge = "1 QUARANTINED";
         sc.badge_tone = "block";
-        sc.narration = "Assessed 7 sample(s): 6 PASS (ANALYSIS_READY), 0 WARN (FLAGGED), and 1 FAIL/INCOMPLETE (QUARANTINED). Sample S7_LOW_RIN failed QC and is withheld from downstream analysis.";
-        sc.duration_sec = 6.0f;
+        sc.narration = "We checked sample quality. The receipt shows 6 passed, and the rest need review.";
+        sc.duration_sec = 8.5f;
         sc.callouts.push_back("PASS (ANALYSIS_READY): 6 of 7 sample(s)");
-        sc.callouts.push_back("WARN (FLAGGED): 0    FAIL (QUARANTINED): 1");
+        sc.callouts.push_back("WARN (FLAGGED): 0 | FAIL (QUARANTINED): 1");
         sc.callouts.push_back("Ledger blocks omitted or forged phase='ANALYSIS_READY'");
+        sc.focus_cues.push_back({"sample:S7_LOW_RIN", "Review sample: S7_LOW_RIN", 0.15f, 0.85f, "shield"});
         sc.qc_samples.push_back({"S1_CTRL_B1", 8.8f, 91.6f, 3.4f, "PASS", "ANALYSIS_READY"});
         sc.qc_samples.push_back({"S2_CTRL_B2", 8.4f, 89.2f, 4.7f, "PASS", "ANALYSIS_READY"});
         sc.qc_samples.push_back({"S3_CTRL_B1", 8.5f, 90.4f, 4.1f, "PASS", "ANALYSIS_READY"});
@@ -153,11 +168,12 @@ inline StoryboardData loadStoryboardData() {
         sc.subtitle = "CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)";
         sc.badge = "DESIGN VERIFIED";
         sc.badge_tone = "pass";
-        sc.narration = "Batch-condition topology check status is PASS (CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)).";
-        sc.duration_sec = 5.5f;
+        sc.narration = "We checked how batches link to conditions. The receipt shows a connected design.";
+        sc.duration_sec = 8.0f;
         sc.callouts.push_back("Status: PASS");
         sc.callouts.push_back("CONNECTED BIPARTITE DESIGN (CONTRAST IDENTIFIABLE)");
         sc.callouts.push_back("Contrasts require connected batches & independent biological donors");
+        sc.focus_cues.push_back({"bipartite_graph", "Batch and condition links", 0.15f, 0.85f, "callout"});
         sc.batches.push_back("Batch_A");
         sc.batches.push_back("Batch_B");
         sc.conditions.push_back("Vehicle");
@@ -175,15 +191,17 @@ inline StoryboardData loadStoryboardData() {
         sc.index = 3;
         sc.id = "volcano-bh-fdr";
         sc.visual = "volcano_plot";
-        sc.title = "Differential Expression (BH padj    18420 tests)";
+        sc.title = "Differential Expression (BH padj | 18420 tests)";
         sc.subtitle = "7 significant gene(s) at padj<=0.05, |log2FC|>=1 (n=3 vs n=3)";
         sc.badge = "BH padj";
         sc.badge_tone = "pass";
-        sc.narration = "Differential expression tested 18420 hypotheses with BH multiple-testing correction (padj), identifying 7 significant gene(s) (n=3 vs n=3).";
-        sc.duration_sec = 6.5f;
+        sc.narration = "Look at the adjusted threshold. The receipt flags 7 significant results for closer review.";
+        sc.duration_sec = 8.5f;
         sc.callouts.push_back("Axes: log2 fold change vs -log10(adjusted p / padj)");
         sc.callouts.push_back("Thresholds: padj<=0.05, |log2FC|>=1 (n=3 vs n=3)");
         sc.callouts.push_back("Significant genes: 7 across 18420 tests (BH)");
+        sc.focus_cues.push_back({"fdr_threshold", "Adjusted threshold", 0.15f, 0.48f, "laser"});
+        sc.focus_cues.push_back({"gene:IFIT1", "Significant: IFIT1", 0.5f, 0.9f, "ring"});
         sc.de_alpha = 0.05f;
         sc.de_lfc = 1.0f;
         sc.de_method = "bh";
@@ -206,14 +224,15 @@ inline StoryboardData loadStoryboardData() {
         sc.id = "cross-domain-corridors";
         sc.visual = "pipeline_corridor";
         sc.title = "Bio-Clinical Cross-Domain Corridors (8 evaluated)";
-        sc.subtitle = "7 PASS    1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed";
+        sc.subtitle = "7 PASS | 1 BLOCKED across clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed";
         sc.badge = "8 CORRIDORS";
         sc.badge_tone = "warn";
-        sc.narration = "Evaluated 8 cross-domain corridor handoff(s): 7 cleared and 1 blocked by domain safety boundaries.";
-        sc.duration_sec = 6.5f;
+        sc.narration = "We checked each handoff. The receipt shows 7 cleared and 1 blocked at domain boundaries.";
+        sc.duration_sec = 9.0f;
         sc.callouts.push_back("Corridors evaluated: 8 (7 PASS, 1 BLOCKED)");
         sc.callouts.push_back("Sibling domains: clintrial, compbio, drugdisc, genomics, neurosci, oncology, precmed");
         sc.callouts.push_back("CellGemma TierModeled predictions capped <= 0.40 & blocked from clinical enrollment");
+        sc.focus_cues.push_back({"corridor:transcriptomics:clintrial", "Blocked handoff: clintrial", 0.15f, 0.85f, "shield"});
         sc.corridors.push_back({"compbio", "transcriptomics", false});
         sc.corridors.push_back({"genomics", "transcriptomics", false});
         sc.corridors.push_back({"transcriptomics", "compbio", false});
@@ -233,14 +252,15 @@ inline StoryboardData loadStoryboardData() {
         sc.subtitle = "Bound to receipts.json SHA-256 d7388bc39eff";
         sc.badge = "READY FOR REVIEW";
         sc.badge_tone = "pass";
-        sc.narration = "Summary sealed to SHA-256 d7388bc39eff with declared provenance cap 0.90. Qualified humans retain final authority.";
-        sc.duration_sec = 4.5f;
-        sc.callouts.push_back("PHI/secret scrub: CLEAN    SHA-256: d7388bc39eff");
+        sc.narration = "The scorecard shows the limits of this evidence. A qualified reviewer makes the final decision.";
+        sc.duration_sec = 9.0f;
+        sc.callouts.push_back("PHI/secret scrub: CLEAN | SHA-256: d7388bc39eff");
         sc.callouts.push_back("Confidence: declared (cap 0.90)");
         sc.callouts.push_back("Qualified human review required before action");
+        sc.focus_cues.push_back({"confidence_gauge", "Human review required", 0.15f, 0.85f, "ring"});
         sc.scores.push_back({"Receipt Mode", "VERIFIED_RECEIPT", "info"});
         sc.scores.push_back({"Sample QC Ledger", "6 PASS / 0 WARN / 1 FAIL", "warn"});
-        sc.scores.push_back({"Multiple-Testing DE", "18420 tests (7 sig    BH)", "pass"});
+        sc.scores.push_back({"Multiple-Testing DE", "18420 tests (7 sig | BH)", "pass"});
         sc.scores.push_back({"Cross-Domain Corridors", "8 total (7 PASS / 1 BLOCKED)", "info"});
         sc.scores.push_back({"Provenance Confidence", "declared (cap 0.90)", "pass"});
         sb.scenes.push_back(std::move(sc));

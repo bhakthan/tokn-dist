@@ -4,7 +4,7 @@ Synthetic, non-sensitive input files referenced by
 [GETTING_STARTED.md](../GETTING_STARTED.md), plus step-by-step walkthroughs
 that each run one real task end to end. None of them contain real data.
 
-Reviewed against **v0.3.159**; see the
+Reviewed against **v0.3.160**; see the
 [releases page](https://github.com/bhakthan/tokn-dist/releases/latest) for the
 latest binary. Minimum versions are per walkthrough; an older minimum is not
 release news. Only the ten most recent releases are retained. Use
@@ -54,7 +54,7 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 
 | Walkthrough | What it shows | Extra requirements |
 |---|---|---|
-| [explain-video-transcriptomics](explain-video-transcriptomics/README.md) | Code-First Solution Explainer Videos (`tokn explain-video` / `/explain-video`) grounded in an Alderbrook BioLabs RNA-seq & 8-corridor bio-clinical receipt — includes **live pre-rendered MP4 videos** (`alderbrook_astra_cpp20.mp4` from a 1,046-line zero-dep C++20 procedural 2D/3D engine authored by `gpt-6.3-astra`, plus `alderbrook_tier1_python.mp4` and interactive 60fps `cinema.html`), 6 scene previews, native DE adapter, PHI fail-closed refusal, SHA-256 + semantic tamper detection, and cross-domain `powergrid` generality | TOKN v0.3.159+, Python 3.9+ (optional FFmpeg, `g++`/`clang++`, Node, Go 1.21+); 100% offline, Community tier, no model |
+| [explain-video-transcriptomics](explain-video-transcriptomics/README.md) | Code-First Solution Explainer Videos (`tokn explain-video` / `/explain-video`) grounded in an Alderbrook BioLabs RNA-seq & 8-corridor bio-clinical receipt — includes **live pre-rendered narrated MP4 videos** (`alderbrook_astra_cpp20.mp4` from a zero-dep C++20 procedural 2D/3D engine authored by `gpt-6.3-astra` with offline spoken voiceover + ducked stereo audio + timed Focus Cues, plus `alderbrook_tier1_python.mp4`, `audio_manifest.json`, and interactive 60fps `cinema.html`), 6 scene previews, offline video scrubber (`tokn explain-video scrub`), native DE adapter, PHI fail-closed refusal, SHA-256 + semantic + audio tamper detection, and cross-domain `powergrid` generality | TOKN v0.3.160+, Python 3.9+ (optional FFmpeg, `g++`/`clang++`, Node, Go 1.21+); 100% offline, Community tier, no model |
 | [sovereignty-residency](sovereignty-residency/README.md) | Multi-jurisdiction data-residency enforcement across DE, CH, EU, FR, IN, JP, SG, and air-gapped `LOCAL` (`precmed`, `oncology`, `finrisk`, `legalai`, `batterypass`, `nucsci`): exact cloud-region parsing, `verified_resource_regions` bindings, and monotonic `locked: true` operator policies | TOKN v0.3.158+, Python 3.9+ (optional Go 1.18+); 100% offline, no model |
 | [harness-integrity-audit](harness-integrity-audit/README.md) | Model-blind, tamper-evident behavioral auditing (`tokn integrity audit`) across `nucsci`, `finrisk`, `precmed`, and FreeHand `batterypass` transcripts: 7 offline anomaly detectors, SHA-256 hash-chain verification, `introspect` discovery isolation, and invalid-schema fail-closed refusal | TOKN v0.3.158+, Python 3.9+ (optional Go 1.18+); 100% offline, no model |
 | [harness-routing-three-pillars](harness-routing-three-pillars/README.md) | Unified 3-Pillar Harness-First Routing (Token, Context, Intelligence) across `powergrid`, `finrisk`, `synbio`, and `nucsci`: Avengers-Pro Pareto profiles, KV-cache TTL & dollar caps, ordered context shaping, cross-family safety councils, and bit-identical CLI ↔ MCP `plan_hash` parity | TOKN v0.3.158+, Python 3.9+ (optional Go 1.18+); 100% offline, no model |

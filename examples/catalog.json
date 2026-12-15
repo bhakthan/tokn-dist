@@ -1,6 +1,6 @@
 {
   "schema": "tokn-dist.examples-catalog/1",
-  "reviewed_against": "0.3.159",
+  "reviewed_against": "0.3.160",
   "examples": [
     {
       "id": "adas-safety-gate",
@@ -1178,9 +1178,9 @@
       "model": "none",
       "remote_calls": "none",
       "writes": "disposable temporary directory inside verifiers; scratch work/ during manual walkthrough",
-      "minimum_version": "0.3.159",
-      "last_verified": "2026-12-14",
-      "evidence_kind": "live pre-rendered MP4 showcase (gpt-6.3-astra 1,046-line zero-dep C++20 procedural engine + TOKN Tier-1 Python MP4 + Tier-0 cinema.html + 6 WebP frame previews) verified by 46-check Python verifier + 9-check Go companion covering PHI fail-closed refusal, SHA-256 + semantic tamper detection, native DE adapter, and cross-domain powergrid generality",
+      "minimum_version": "0.3.160",
+      "last_verified": "2026-12-15",
+      "evidence_kind": "live pre-rendered narrated MP4 showcase (gpt-6.3-astra zero-dep C++20 procedural 2D/3D engine + offline spoken TTS & ducked stereo mix + timed FocusCues + audio_manifest.json + TOKN Tier-1 Python MP4 + Tier-0 cinema.html + 6 WebP frame previews) verified by 52-check Python verifier + 9-check Go companion covering offline video scrubbing, realtime guard, PHI fail-closed refusal, SHA-256 + semantic + audio verification, native DE adapter, and cross-domain powergrid generality",
       "next": [
         "scientific-local-compute-uplift",
         "regulated-domain-gate-precision",

@@ -200,11 +200,11 @@ def main() -> int:
         c.check("VERIFIED RECEIPT" in html_text and "SYNTHETIC DEMO" not in html_text, "cinema_html_verified_badge_only")
         c.check(sha_actual[:12] in html_text, "cinema_html_binds_receipt_sha256")
 
-        # Verify Tier-1 Python keyframes & MP4 when installed.
+        # Verify Tier-1 Python keyframes & MP4 when installed (v0.3.160 emits >=6 keyframes including FocusCue segments).
         if has_python:
             kf_dir = bundle_dir / "out" / "keyframes"
             kf_files = sorted(kf_dir.glob("scene_*.ppm")) if kf_dir.is_dir() else []
-            c.check(len(kf_files) == 6, "tier1_python_6_ppm_keyframes", f"found={len(kf_files)}")
+            c.check(len(kf_files) >= 6, "tier1_python_keyframes_rendered", f"found={len(kf_files)}")
             if kf_files:
                 colors = distinct_ppm_colors(kf_files[0])
                 c.check(colors >= 5, "tier1_python_keyframe_nonblank_rich_rgb", f"distinct_colors>={colors}")
@@ -368,6 +368,52 @@ def main() -> int:
         c.check(proc.returncode == 0, "cross_domain_powergrid_exit_zero")
         ggen = parse_json_stdout(proc, "powergrid")
         c.check(ggen.get("domain") == "powergrid" and ggen.get("mode") == "verified_receipt" and (ggen.get("verification") or {}).get("passed") is True, "cross_domain_powergrid_verified")
+
+        # 12. v0.3.160 checks: audio_manifest.json & FocusCues, offline video scrubber, and model-agnostic realtime guard.
+        c.check(ver.get("audio_verified") is True, "verify_audio_qc_gate_pass")
+        sb_loaded = json.loads((bundle_dir / "storyboard.json").read_text(encoding="utf-8"))
+        c.check(all(len(sc.get("focus_cues") or []) >= 1 for sc in sb_loaded.get("scenes") or []), "storyboard_all_scenes_have_focus_cues")
+
+        if has_ffmpeg and (ROOT / "rendered" / "alderbrook_astra_cpp20.mp4").is_file():
+            scrub_rel = "work/verify_scrub_tmp"
+            scrub_abs = ROOT / scrub_rel
+            try:
+                sproc = run_tokn(
+                    tokn_bin,
+                    [
+                        "explain-video", "scrub",
+                        "rendered/alderbrook_astra_cpp20.mp4",
+                        "--repo-root", str(ROOT),
+                        "--interval", "12",
+                        "--max-frames", "6",
+                        "--out", scrub_rel,
+                        "--json",
+                    ],
+                    ROOT,
+                )
+                c.check(sproc.returncode == 0, "offline_video_scrubber_exit_zero", f"rc={sproc.returncode}" if sproc.returncode == 0 else sproc.stderr.strip()[:160])
+                if sproc.returncode == 0:
+                    smf = parse_json_stdout(sproc, "scrub")
+                    c.check(len(smf.get("frames") or []) >= 3 and (ROOT / str(smf.get("contact_sheet_html") or "")).is_file(), "offline_scrubber_frames_and_contact_sheet", f"frames={len(smf.get('frames') or [])}")
+            finally:
+                if scrub_abs.exists():
+                    shutil.rmtree(scrub_abs, ignore_errors=True)
+                work_dir = ROOT / "work"
+                if work_dir.is_dir() and not any(work_dir.iterdir()):
+                    work_dir.rmdir()
+
+        rproc = run_tokn(
+            tokn_bin,
+            ["realtime", "check", "--kind", "delete_file", "--target", "prod.db", "--pacing", "slow", "--json"],
+            ROOT,
+        )
+        c.check(rproc.returncode == 0, "realtime_guard_check_exit_zero")
+        if rproc.returncode == 0:
+            rmap = parse_json_stdout(rproc, "realtime")
+            c.check(
+                (rmap.get("verdict") or {}).get("decision") == "countdown_pause" and rmap.get("audit_chain_ok") is True,
+                "realtime_guard_countdown_and_audit_chain",
+            )
 
         if args.keep_out:
             print(f"\nKept rendered Alderbrook bundle at: {bundle_dir}")
