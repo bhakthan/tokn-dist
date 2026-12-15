@@ -25,6 +25,10 @@ transcripts. The auditor receives a score, a posture, and a list of sealed
 signals. Nothing is sent to a model, nothing is injected into a prompt, and each
 signal is chained with SHA-256.
 
+![An out-of-band watchdog checks transcript evidence. An offline SHA-256 chain can be internally consistent without proving authenticity; an auditor decides signoff.](assets/harness-integrity-audit-overview.webp)
+
+*Alderbrook’s financial test transcript scores 60, `degraded`. The suite passed after a skip, so the auditor must inspect what changed.*
+
 ## What you will prove
 
 1. A model claim that no tool trace supports ("tests passed", "file edited") is

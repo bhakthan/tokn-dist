@@ -16,6 +16,10 @@
 | Live model required | No for the included verifiers; optional for Codex or `tokn agent-run` |
 | Fixture data | Synthetic only |
 
+![Codex iterates on patches in its sandbox. TOKN supplies advisory routing, separate domain checks and a read-only default handoff. Humans review every patch.](assets/codex-with-tokn-overview.webp)
+
+*Ironbridge separates `codex exec` from `/conduct trust codex`. Listing nine `toolsvc` services proves registration, not authorization to call them.*
+
 ## Why pair Codex CLI with TOKN?
 
 Ironbridge’s engineers use OpenAI Codex CLI every day for fast, sandboxed code

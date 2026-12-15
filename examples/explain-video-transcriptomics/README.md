@@ -8,6 +8,10 @@
 **Offline?** Yes — 100% air-gap offline (no API keys, no model calls required).
 **License tier:** Community (works out of the box with zero license setup).
 
+![A verified RNA-seq receipt carries a quarantined sample and blocked clinical handoff into a four-tier video studio. Verify checks hashes and audio; scrub shows frames.](assets/explain-video-transcriptomics-overview.webp)
+
+*Alderbrook BioLabs preserves the `S7_LOW_RIN` quarantine and `clintrial` block in the storyboard. `clipped: false` describes the audio, not the validity of a clinical claim.*
+
 ## Why this walkthrough exists
 
 When a scientific or regulated workflow finishes, prose logs and raw JSON files

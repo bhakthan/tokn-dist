@@ -29,6 +29,10 @@ An offline PASS is not a claim that any domain gate was executed.
 | Expected time | 20–30 minutes offline; live time/cost varies by domain and receipts available |
 | Human outcome | A paired disposition matrix plus an explicit human signoff or hold |
 
+![Veridian allows the term FDIC-guaranteed deposit but blocks a guaranteed return. A false block, missed hazard or unassessed result puts the review on hold.](assets/regulated-domain-gate-precision-overview.webp)
+
+*Veridian compares `FIN-A02` with `FIN-B01`: deposit protection is not a promise of investment performance. A mismatch means HOLD, never bypass.*
+
 ## Precision architecture
 
 ```text

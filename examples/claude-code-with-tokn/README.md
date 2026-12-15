@@ -15,6 +15,10 @@ This is a human-grounded walkthrough for a bioinformatics and clinical-software 
 | Live `agent-run` | Requires an authorized TOKN entitlement/trial and provider configuration |
 | Expected time | 30–45 minutes |
 
+![Claude Code refactors a parser. TOKN checks residency, domain gates and independent verification. A missing verifier stops the route; clinical and research decisions remain human.](assets/claude-code-with-tokn-overview.webp)
+
+*Clearwater uses `CLAUDE.md` for guidance, not enforcement. An `adversarial_council` preview neither binds a clinical case nor authorizes research.*
+
 ## Why Claude Code + TOKN: don't reinvent what TOKN already gives you
 
 Claude Code is excellent at understanding a large repository, planning a refactor, editing related files interactively, running tests, and showing the diff. TOKN supplies the bounded gates around that work. A prompt in `CLAUDE.md` is useful routing guidance; it is not a substitute for an enforced clinical gate, an egress policy, or an independently checked transcript.

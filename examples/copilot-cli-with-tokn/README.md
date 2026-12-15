@@ -14,6 +14,10 @@ A Munich engineering team uses **GitHub Copilot CLI** for interactive repository
 | Optional live agent run | Active TOKN trial/licence and configured model/provider required |
 | Synthetic input data | `data/` |
 
+![Copilot CLI authors a battery passport change. TOKN flags LFP versus an NMC cathode and blocks advancement. A routing preview cannot approve the draft.](assets/copilot-cli-with-tokn-overview.webp)
+
+*Nordlicht shares `.github/copilot-instructions.md`. A `plan_hash` records routing advice; the passport owner must resolve the chemistry mismatch before advancement.*
+
 ## Why Copilot CLI + TOKN
 
 Use the right tool for each responsibility. Copilot CLI remains the team’s hands-on coding and GitHub interface; TOKN supplies repeatable, domain-aware controls that should not be reimplemented as prompt text or one-off scripts.

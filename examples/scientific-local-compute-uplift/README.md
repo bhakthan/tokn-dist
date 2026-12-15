@@ -24,6 +24,10 @@ trusting a language model's arithmetic.
 | Primary audience | Computational chemists, robotics and control engineers, medicinal chemists, air-quality modelers, EU battery-regulation platform engineers |
 | Expected duration | 45–60 minutes (offline); add 20 minutes for optional live runs |
 
+![Five offline Go computations produce evidence for independent checks. The ozone calculation gives 35.0 ppb, a screening result rather than regulatory authorization.](assets/scientific-local-compute-uplift-overview.webp)
+
+*Solstice’s ozone fixture starts at 70.0 ppb. An RRF of 0.5 gives 35.0 ppb; even a matching Rust check leaves `regulatory_authorized=false`.*
+
 ## Who this is for, and what it proves
 
 | Audience | Question they bring | Computation they rely on |

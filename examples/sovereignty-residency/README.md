@@ -20,6 +20,10 @@
 | Primary audience | Data Protection Officer (DPO), Clinical / Regulated AI Platform SRE, Domain Security Leads for DE, CH, EU, FR, IN, JP, SG, and LOCAL |
 | Expected duration | 45-60 minutes |
 
+![A locked operator policy permits narrower repository rules. A spoofed AWS host fails; a regionless Azure host needs an exact, permitted region binding.](assets/sovereignty-residency-overview.webp)
+
+*Rhein-Alpen checks hosts offline. A region claim alone fails; `policy_digest` identifies the effective policy seen by `tokn route harness`.*
+
 ## What you will prove
 
 1. One operator policy gives each endpoint a jurisdiction-specific answer across

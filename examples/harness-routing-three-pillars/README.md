@@ -11,6 +11,10 @@
 | Surfaces | CLI `tokn route`, REPL `/route-*`, MCP `tokn_route_*` |
 | Domains | `powergrid`, `finrisk`, `synbio`, `nucsci` |
 
+![Three interfaces share one deterministic planner. Matched CLI and MCP previews yield identical plan hashes, but only a bound REPL session can have execution authority.](assets/harness-routing-three-pillars-overview.webp)
+
+*At Kestrel, compare the same snapshot and flags, including `--external-host mcp`. A matching `plan_hash` proves parity, not permission.*
+
 ## Who this is for
 
 | Reader | Start with | Leave with |
