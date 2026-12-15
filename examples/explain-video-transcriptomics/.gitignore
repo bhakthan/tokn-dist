@@ -1,0 +1,12 @@
+.env
+.nospace/
+.tokn/
+work/
+out/
+__pycache__/
+*.pyc
+*.log
+*.mp4
+*.wav
+*.ppm
+*.exe

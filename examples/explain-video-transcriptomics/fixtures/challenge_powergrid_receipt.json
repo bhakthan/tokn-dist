@@ -1,0 +1,44 @@
+{
+  "study": "Northstar ISO — IEEE 118-Bus Peak Summer N-1 Contingency Screen (Synthetic)",
+  "confidence": 0.92,
+  "metrics": [
+    {
+      "label": "Peak Line Loading (N-1 Worst)",
+      "value": 94.2,
+      "max": 100.0,
+      "unit": "%",
+      "status": "pass"
+    },
+    {
+      "label": "Minimum Bus Voltage",
+      "value": 0.962,
+      "max": 1.05,
+      "unit": " pu",
+      "status": "pass"
+    },
+    {
+      "label": "Spinning Reserve Margin",
+      "value": 18.4,
+      "max": 30.0,
+      "unit": "%",
+      "status": "pass"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "n_minus_1_thermal_gate",
+      "status": "PASS",
+      "detail": "All 186 lines remain <= 100% emergency rating under single-element outages"
+    },
+    {
+      "gate": "voltage_stability_gate",
+      "status": "PASS",
+      "detail": "All 118 buses within [0.95, 1.05] pu post-contingency envelope"
+    },
+    {
+      "gate": "breaker_interlock_gate",
+      "status": "BLOCKED",
+      "detail": "Live substation breaker actuation withheld pending human operator approval"
+    }
+  ]
+}

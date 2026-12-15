@@ -1,0 +1,5 @@
+{
+  "study": "Negative Test — Simulated Accidental PHI Export (Synthetic Only)",
+  "patient_id": "SYNTH-PT-0001",
+  "notes": "Synthetic SSN pattern 000-00-0000 must cause fail-closed refusal before any frame is written"
+}

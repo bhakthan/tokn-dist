@@ -1,6 +1,6 @@
 {
   "schema": "tokn-dist.examples-catalog/1",
-  "reviewed_against": "0.3.158",
+  "reviewed_against": "0.3.159",
   "examples": [
     {
       "id": "adas-safety-gate",
@@ -1163,6 +1163,28 @@
       "next": [
         "compbio-gates",
         "domain-relay"
+      ]
+    },
+    {
+      "id": "explain-video-transcriptomics",
+      "url": "explain-video-transcriptomics/README.md",
+      "family": "domain",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "disposable temporary directory inside verifiers; scratch work/ during manual walkthrough",
+      "minimum_version": "0.3.159",
+      "last_verified": "2026-12-14",
+      "evidence_kind": "46-check Python verifier + 9-check Go companion covering cinema.html, Python/FFmpeg MP4, C++20/FFmpeg MP4, ESM captions.cjs, Astra prompts, native DE adapter, PHI fail-closed refusal, SHA-256 + semantic tamper detection, and cross-domain powergrid generality",
+      "next": [
+        "scientific-local-compute-uplift",
+        "regulated-domain-gate-precision",
+        "gemini-multimodal-decisions"
       ]
     },
     {

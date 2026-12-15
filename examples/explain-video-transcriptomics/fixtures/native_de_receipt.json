@@ -1,0 +1,36 @@
+{
+  "study": "Alderbrook BioLabs — Native run_differential_expression Bonferroni Output (Synthetic)",
+  "method": "DESeq2_median_of_ratios + Welch_t",
+  "contrast": [
+    "IFNg_24h",
+    "Vehicle"
+  ],
+  "genes_tested": 12000,
+  "n_test_samples": 4,
+  "n_ref_samples": 4,
+  "correction_method": "bonferroni",
+  "adjusted_output_column": "fwer_p",
+  "alpha": 0.01,
+  "lfc_threshold": 1.5,
+  "confidence": 0.85,
+  "results": [
+    {
+      "gene": "IFIT1",
+      "log2_fc": 3.41,
+      "fwer_p": 0.0002,
+      "significant": true
+    },
+    {
+      "gene": "CXCL10",
+      "log2_fc": 2.65,
+      "fwer_p": 0.0031,
+      "significant": true
+    },
+    {
+      "gene": "GAPDH",
+      "log2_fc": -0.11,
+      "fwer_p": 0.99,
+      "significant": false
+    }
+  ]
+}
