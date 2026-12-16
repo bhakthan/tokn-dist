@@ -4,7 +4,7 @@
 task, use tools, collaborate and check its work. Bring a cloud model or prepare
 a local setup; choose the workflows and controls your task needs.
 
-Updated for **v0.3.139**. Get current binaries from the
+Updated for **v0.3.162**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 This is a selected product overview; use the commands below for your installed build.
 Availability depends on your platform, licence, model and installed tools.
@@ -68,6 +68,17 @@ Disable install registration and update checks with `TOKN_NO_REGISTER=1` and
 `TOKN_NO_UPDATE_CHECK=1`. Cloud calls send inputs to your configured provider.
 For enforced isolation, use host-level network controls; TOKN settings are not
 an operating-system sandbox.
+
+**User-global model egress allowlist & route disclosure.** Restrict allowed
+providers, remote hosts, or loopback-only operation in
+`~/.tokn/config/egress-allowlist.yaml` or `TOKN_ALLOWED_PROVIDERS`. Repository
+`.nospace/config.yaml` files can never widen your user egress allowlist. Inspect
+the active route classification (`local-loopback`, `remote-self-hosted`, or
+`remote-cloud`) and repository containment at any time:
+
+```sh
+tokn config egress
+```
 
 Walkthrough: [local llama.cpp](examples/local-llamacpp/README.md).
 
@@ -276,7 +287,12 @@ browser, and prepare reusable knowledge artifacts.
 
 Model access, browsers, packages and external data sources are separate
 dependencies, not included simply because TOKN is one binary. Check each
-walkthrough's prerequisites. Experimental biomolecular integrations have
+walkthrough's prerequisites. Browser perception controls include change-gated
+screenshot capture (skipping unchanged idle frames), fail-closed masking of
+password and credential fields before screenshots reach a vision model,
+accessibility `#N` element ref re-verification before acting, and portable
+parameterized routines that gate every step and hand remaining steps back to
+the planner on UI drift. Experimental biomolecular integrations have
 additional preflight and review requirements; see their
 [current scope](examples/biomolecular-modeling/README.md).
 
@@ -358,12 +374,23 @@ execute tools.
 
 ```sh
 tokn config doctor
+tokn config egress
+tokn config gate-check --tool read_file --input '{"path":"README.md"}'
+tokn config instant-check --prompt "git status"
 tokn doctor prompts
 ```
 
-The first shows active configuration with secrets redacted; the second audits
-prompt configuration without editing it. In a session, `/teach` captures
-reusable guidance and `/recall` searches saved knowledge.
+`config doctor` shows active configuration with secrets redacted; `config egress`
+checks your user-global provider/host allowlist and repository containment;
+`config gate-check` simulates a tool call offline through TOKN's layered safety
+gate (hard-deny argument checks, destructive confirmation floor, and offline
+heuristic fallback); `config instant-check` previews zero-LLM instant workspace
+matching; and `doctor prompts` audits prompt configuration without editing it.
+Cross-session memories are fenced as untrusted data before prompt injection,
+concurrent workspace runs can coordinate through an OS-kernel acting lock, and
+`/replay timing <id>` shows six-phase per-step latency breakdowns inside a
+session. In a session, `/teach` captures reusable guidance and `/recall`
+searches saved knowledge.
 
 Review data before sharing it with a model or saving it. Scope tool permissions
 to the job, and use an appropriate sandbox where isolation is required.

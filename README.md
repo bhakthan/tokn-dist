@@ -99,10 +99,29 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.139**. Get current binaries from the
+Updated for **v0.3.162**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
+- **One-line verified installer for macOS & Linux — no Apple Developer ID or `sudo` needed.**
+  Run `curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/install.sh | sh`
+  to download the latest binary over HTTPS TLS 1.2+, verify both the Ed25519
+  release signature and SHA-256 checksum, install into `$HOME/.local/bin/tokn`,
+  and clear macOS Gatekeeper quarantine on that binary only.
+  → [macOS & Linux install guide](#1-download)
+- **Layered safety gate, model egress allowlist & workspace protection.**
+  Simulate tool calls offline before running with `tokn config gate-check`
+  (hard-deny shell/exfil rules, destructive confirmation floor, and offline
+  fallback), enforce user-global provider/host boundaries with
+  `tokn config egress` (repository `.nospace/config.yaml` can never widen user
+  egress), guard concurrent workspace edits with an OS-kernel acting lock, and
+  isolate cross-session memories inside untrusted-data fences.
+- **Browser perception safety, six-clock replay profiling & zero-LLM instant checks.**
+  Browser automation adds change-gated screenshots, fail-closed sensitive-field
+  masking, pre-act `#N` element ref re-verification, and portable parameterized
+  routines with planner fallback. Inspect 6-phase step bottlenecks via
+  `/replay timing <id>` and test zero-token workspace intents with
+  `tokn config instant-check`.
 - **Faster built-in compute, safety gates, and tool checks across all 38 domain
   modes.** Native local compute, PHI/regulatory/security gates, and shared
   tool-call sanitization now run **60× to 1,000×+ faster** across clinical,
@@ -414,6 +433,38 @@ the signal we act on.
 
 ## 1. Download
 
+### Fast path: macOS & Linux one-line verified installer (recommended, no `sudo`)
+
+On **macOS**, install OpenSSL 3 once so the installer can verify TOKN's Ed25519
+release signature (macOS ships LibreSSL at `/usr/bin/openssl`, which does not
+support `-rawin`):
+
+```bash
+brew install openssl@3
+```
+
+Then run the verified installer (macOS Apple Silicon/Intel & Linux x86_64/arm64):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/install.sh | sh
+```
+
+What this script does before installing anything:
+- Downloads the matching binary, `SHA256SUMS`, and `SHA256SUMS.sig` over HTTPS
+  TLS 1.2+ (`--proto '=https' --proto-redir '=https'`).
+- Verifies **Layer 2 (Ed25519 authenticity)** against TOKN's hardcoded public
+  key and **Layer 1 (SHA-256 integrity)** — failing closed on any mismatch.
+- Installs atomically to `$HOME/.local/bin/tokn` with **no `sudo`**, clears
+  `com.apple.quarantine` on that single binary (so macOS Gatekeeper does not
+  block first launch even without an Apple Developer ID), verifies the Apple
+  Silicon ad-hoc signature, and runs `tokn version`.
+
+*(If you cannot install OpenSSL 3 on a restricted machine and knowingly want
+SHA-256 integrity verification only, run the script with `--checksum-only`; it
+prints a warning and never skips signature checks silently.)*
+
+### Manual download (all platforms)
+
 Grab the latest build for your platform from the
 **[releases page](https://github.com/bhakthan/tokn-dist/releases/latest)**:
 
@@ -533,7 +584,14 @@ printf -- '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA%s\n-----END PUBLIC KEY--
   > tokn-release.pem
 base64 -d < SHA256SUMS.sig > SHA256SUMS.sig.raw   # macOS: base64 -D
 
+# Linux (system OpenSSL 3.x / 1.1.1+):
 openssl pkeyutl -verify -pubin -inkey tokn-release.pem \
+  -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig.raw
+
+# macOS (use Homebrew OpenSSL 3; macOS /usr/bin/openssl is LibreSSL and lacks -rawin):
+#   Apple Silicon: /opt/homebrew/opt/openssl@3/bin/openssl
+#   Intel Mac:     /usr/local/opt/openssl@3/bin/openssl
+/opt/homebrew/opt/openssl@3/bin/openssl pkeyutl -verify -pubin -inkey tokn-release.pem \
   -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig.raw
 ```
 
@@ -584,16 +642,30 @@ Move-Item .\tokn_windows_amd64.exe C:\Tools\tokn.exe
 [Environment]::SetEnvironmentVariable("Path", "$env:Path;C:\Tools", "User")
 ```
 
-**macOS**
+**macOS (no Apple Developer ID or `sudo` required)**
 ```bash
-chmod +x tokn_darwin_arm64
-sudo mv tokn_darwin_arm64 /usr/local/bin/tokn
+mkdir -p "$HOME/.local/bin"
+mv ./tokn_darwin_arm64 "$HOME/.local/bin/tokn"   # Intel Mac: tokn_darwin_amd64
+chmod 0755 "$HOME/.local/bin/tokn"
+# If downloaded via a web browser, clear quarantine on this binary only:
+xattr -d com.apple.quarantine "$HOME/.local/bin/tokn" 2>/dev/null || true
+codesign -v "$HOME/.local/bin/tokn" || codesign --force --sign - "$HOME/.local/bin/tokn"
 ```
+
+> **macOS Gatekeeper note (without an Apple Developer ID):** Browsers attach
+> `com.apple.quarantine` to downloaded binaries, and macOS Sequoia (15+) removed
+> Finder's right-click → Open bypass. Either use the one-line `install.sh` above
+> (which downloads via `curl` and clears quarantine on `$HOME/.local/bin/tokn`
+> after verifying the Ed25519 signature), run `xattr -d com.apple.quarantine` on
+> that single file after verifying it, or approve it once under **System Settings
+> → Privacy & Security → Open Anyway**. Ensure `$HOME/.local/bin` is on your
+> `PATH` (`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`).
 
 **Linux**
 ```bash
-chmod +x tokn_linux_amd64
-sudo mv tokn_linux_amd64 /usr/local/bin/tokn
+mkdir -p "$HOME/.local/bin"
+mv ./tokn_linux_amd64 "$HOME/.local/bin/tokn"    # arm64: tokn_linux_arm64
+chmod 0755 "$HOME/.local/bin/tokn"
 ```
 
 Verify:

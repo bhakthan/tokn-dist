@@ -126,9 +126,23 @@ installed binary or optional plugins under your TOKN home.
 
 ## 1. Install and confirm
 
-Download and **verify** the binary — the full download, checksum and signature
-procedure is in the [README](README.md#1-download). Do not skip the signature
-step; it is the layer that actually establishes authenticity.
+On **macOS or Linux**, the fastest verified path (no `sudo` and no Apple
+Developer ID block) is the one-line installer. On macOS, install Homebrew
+OpenSSL 3 once (macOS ships LibreSSL, which lacks `-rawin` for Ed25519):
+
+```bash
+brew install openssl@3   # macOS only
+curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/install.sh | sh
+```
+
+It verifies both the **Ed25519 release signature** and **SHA-256 checksum**,
+installs to `$HOME/.local/bin/tokn`, and clears macOS `com.apple.quarantine` on
+that binary only.
+
+For **Windows** or manual downloads, follow the full download, checksum,
+signature, and macOS Gatekeeper recovery procedure in the
+[README](README.md#1-download). Do not skip the signature step; it is the layer
+that actually establishes authenticity.
 
 Then confirm the binary runs:
 
