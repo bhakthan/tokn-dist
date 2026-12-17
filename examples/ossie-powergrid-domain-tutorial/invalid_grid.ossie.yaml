@@ -1,0 +1,23 @@
+# Deliberately broken for the negative check. Expect exit code 3 and two errors:
+# the primary key names a field that does not exist, and the join lists two
+# source columns but only one target column.
+version: 0.3.0.dev0
+name: invalid_grid
+datasets:
+  - name: substations
+    source: {kind: table, identifier: [grid, planning, substations]}
+    fields:
+      - {name: substation_id, expression: {sql: substation_id}, datatype: Integer}
+  - name: buses
+    source: {kind: table, identifier: [grid, planning, buses]}
+    primary_key: [missing_bus_id]
+    fields:
+      - {name: bus_id, expression: {sql: bus_id}, datatype: Integer}
+      - {name: substation_id, expression: {sql: substation_id}, datatype: Integer}
+relationships:
+  - name: broken_bus_substation
+    from: buses
+    from_columns: [substation_id, bus_id]
+    to: substations
+    to_columns: [substation_id]
+    cardinality: ManyToOne

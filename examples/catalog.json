@@ -2126,6 +2126,48 @@
       ]
     },
     {
+      "id": "ossie-semantic-interchange",
+      "url": "ossie-semantic-interchange/README.md",
+      "family": "knowledge",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3-optional"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "work/ ontology artifacts, interchange bundles and a local RDF dataset",
+      "minimum_version": "0.3.164",
+      "last_verified": "2026-12-17",
+      "evidence_kind": "validation diagnostics, join path, byte-identical re-emission and RDF triple count",
+      "next": [
+        "ossie-powergrid-domain-tutorial",
+        "ontology-sparql"
+      ]
+    },
+    {
+      "id": "ossie-powergrid-domain-tutorial",
+      "url": "ossie-powergrid-domain-tutorial/README.md",
+      "family": "knowledge",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3-optional"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "work/ ontology artifacts, interchange bundles, a local RDF dataset and guided scratch copies",
+      "minimum_version": "0.3.164",
+      "last_verified": "2026-12-17",
+      "evidence_kind": "validation exit codes and JSON pointers, join path, graph topology, byte-identical dual-shape emission, RDF triple count, guided and challenge checker modes, chain plan and FlightDeck contract",
+      "next": [
+        "ossie-semantic-interchange",
+        "ontology-sparql"
+      ]
+    },
+    {
       "id": "peer-collab",
       "url": "peer-collab/README.md",
       "family": "coordinate",

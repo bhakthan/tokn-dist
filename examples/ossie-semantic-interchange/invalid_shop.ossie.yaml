@@ -1,0 +1,20 @@
+version: 0.3.0.dev0
+name: invalid_shop
+datasets:
+  - name: customers
+    source: {kind: table, identifier: [retail, customers]}
+    primary_key: [missing_customer_id]
+    fields:
+      - {name: customer_id, expression: {sql: customer_id}, datatype: Integer}
+  - name: orders
+    source: {kind: table, identifier: [retail, orders]}
+    fields:
+      - {name: customer_id, expression: {sql: customer_id}, datatype: Integer}
+      - {name: order_id, expression: {sql: order_id}, datatype: Integer}
+relationships:
+  - name: broken_order_customer
+    from: orders
+    from_columns: [customer_id, order_id]
+    to: customers
+    to_columns: [customer_id]
+    cardinality: ManyToOne

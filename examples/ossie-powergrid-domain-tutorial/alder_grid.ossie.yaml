@@ -1,0 +1,174 @@
+version: 0.3.0.dev0
+name: alder_grid
+description: >-
+  Synthetic 230 kV and 115 kV transmission model for Alder Valley Transmission
+  Co. prepared for an N-1 contingency review. Every name and value is invented.
+ai_context:
+  instructions: >-
+    Report bus voltages in per unit (pu). After a single-element outage, a bus
+    outside the 0.90 to 1.10 pu band is a violation to explain, not a rounding
+    detail.
+  synonyms: [transmission grid, bulk power model]
+  examples:
+    - Which buses fall below 0.90 pu after the worst single outage?
+datasets:
+  - name: substations
+    source:
+      kind: table
+      identifier: [grid, planning, substations]
+    description: Substations on the Alder Valley 230 kV and 115 kV networks.
+    primary_key: [substation_id]
+    unique_keys:
+      - [substation_code]
+    fields:
+      - name: substation_id
+        expression: {sql: substation_id}
+        datatype: Integer
+      - name: substation_code
+        expression: {sql: substation_code}
+        datatype: String
+        ai_context:
+          instructions: Use the code on operator one-line diagrams.
+          synonyms: [station code, site code]
+      - name: region
+        expression: {sql: region}
+        datatype: String
+      - name: commissioned_on
+        expression: {sql: commissioned_on}
+        datatype: Date
+        dimension:
+          is_time: true
+  - name: buses
+    source:
+      kind: table
+      identifier: [grid, planning, buses]
+    description: Electrical buses inside each substation, with the latest solved voltage.
+    primary_key: [bus_id]
+    unique_keys:
+      - [bus_code]
+    fields:
+      - name: bus_id
+        expression: {sql: bus_id}
+        datatype: Integer
+      - name: bus_code
+        expression: {sql: bus_code}
+        datatype: String
+      - name: substation_id
+        expression: {sql: substation_id}
+        datatype: Integer
+      - name: nominal_kv
+        expression: {sql: nominal_kv}
+        datatype: Decimal
+        display_name: Nominal kV
+      - name: voltage_pu
+        expression: {sql: voltage_pu}
+        datatype: Float
+        description: Solved voltage for the case, in per unit.
+        ai_context:
+          instructions: Compare against the 0.90 to 1.10 pu band for N-1.
+          synonyms: [bus voltage, pu voltage]
+        extended_metadata:
+          default_aggregation: min
+      - name: recorded_at
+        expression: {sql: recorded_at}
+        datatype: DateTime
+        dimension:
+          is_time: true
+        extended_metadata:
+          default_time_granularity: day
+    metrics:
+      - name: lowest_voltage_pu
+        expression: {sql: "MIN(voltage_pu)"}
+        datatype: Float
+        description: Lowest solved bus voltage in the case, in per unit.
+        extended_metadata:
+          desired_direction: higher_is_better
+      - name: bus_count
+        expression: {sql: "COUNT(bus_id)"}
+        datatype: Integer
+  - name: transmission_lines
+    source:
+      kind: table
+      identifier: [grid, planning, transmission_lines]
+    description: Overhead lines and cables, each joining two buses.
+    primary_key: [line_id]
+    unique_keys:
+      - [line_code]
+    fields:
+      - name: line_id
+        expression: {sql: line_id}
+        datatype: Integer
+      - name: line_code
+        expression: {sql: line_code}
+        datatype: String
+      - name: from_bus_id
+        expression: {sql: from_bus_id}
+        datatype: Integer
+      - name: to_bus_id
+        expression: {sql: to_bus_id}
+        datatype: Integer
+      - name: rating_mva
+        expression: {sql: rating_mva}
+        datatype: Decimal
+        display_name: Rating (MVA)
+      - name: in_service
+        expression: {sql: in_service}
+        datatype: Boolean
+  - name: contingencies
+    source:
+      kind: table
+      identifier: [grid, planning, contingencies]
+    description: Single-element outage cases studied for the N-1 review.
+    primary_key: [contingency_id]
+    fields:
+      - name: contingency_id
+        expression: {sql: contingency_id}
+        datatype: Integer
+      - name: line_id
+        expression: {sql: line_id}
+        datatype: Integer
+      - name: outage_kind
+        expression: {sql: outage_kind}
+        datatype: String
+      - name: study_case
+        expression: {sql: study_case}
+        datatype: String
+relationships:
+  - name: bus_in_substation
+    from: buses
+    from_columns: [substation_id]
+    to: substations
+    to_columns: [substation_id]
+    cardinality: ManyToOne
+  - name: line_from_bus
+    from: transmission_lines
+    from_columns: [from_bus_id]
+    to: buses
+    to_columns: [bus_id]
+    cardinality: ManyToOne
+  - name: line_to_bus
+    from: transmission_lines
+    from_columns: [to_bus_id]
+    to: buses
+    to_columns: [bus_id]
+    cardinality: ManyToOne
+  - name: contingency_line
+    from: contingencies
+    from_columns: [line_id]
+    to: transmission_lines
+    to_columns: [line_id]
+    cardinality: ManyToOne
+metrics:
+  - name: lowest_bus_voltage_pu
+    description: Lowest solved bus voltage across every bus in the case, in per unit.
+    expression: {sql: "MIN(buses.voltage_pu)"}
+    datatype: Float
+  - name: contingency_count
+    description: Single-element outage cases in the review.
+    expression: {sql: "COUNT(contingencies.contingency_id)"}
+    datatype: Integer
+nonportable_extensions:
+  - vendor_name: ValleyBI
+    data:
+      display_unit: pu
+      report_band_pu: "0.90-1.10"

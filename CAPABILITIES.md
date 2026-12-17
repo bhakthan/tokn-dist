@@ -4,7 +4,7 @@
 task, use tools, collaborate and check its work. Bring a cloud model or prepare
 a local setup; choose the workflows and controls your task needs.
 
-Updated for **v0.3.163**. Get current binaries from the
+Updated for **v0.3.164**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 This is a selected product overview; use the commands below for your installed build.
 Availability depends on your platform, licence, model and installed tools.
@@ -107,7 +107,10 @@ and [local tabular prediction](TABULAR.md).
 **System One** asks typed questions rather than requesting an essay: a choice,
 a probability or a score. Use it for triage, routing and bulk labelling.
 Backends include Jev, OpenAI/Azure Decisions API, Microsoft-Decision-1,
-Nimble and self-hosted Clef models.
+Nimble, Google Gemini Decisions and self-hosted Clef models. For video, audio,
+image and PDF evidence, the Gemini backend defaults to `gemini-decision-2` from
+v0.3.164; `gemini-decision-1` stays selectable with `SYSTEMONE_MODEL`. TOKN has
+not yet verified `gemini-decision-2` live.
 
 ```sh
 tokn system-one models
@@ -119,8 +122,9 @@ retrieved evidence; insufficient evidence can yield an unknown answer.
 The separate `tokn judgments` rules provider supports offline evaluation.
 
 Walkthroughs: [grounded decisions](examples/grounded-decisions/README.md),
-[decision council](examples/decision-council/README.md) and
-[offline judgments](examples/judgments/README.md).
+[decision council](examples/decision-council/README.md),
+[offline judgments](examples/judgments/README.md) and
+[Gemini multimodal decisions](examples/gemini-multimodal-decisions/README.md).
 
 ## Always-on agents — wake, work and hand off
 
@@ -281,6 +285,8 @@ browser, and prepare reusable knowledge artifacts.
 | Screenshot-guided browser actions | [Computer-use models](examples/computer-use-models/README.md) |
 | Photo damage checks with human referrals | [Loss inspection](examples/insurance-loss-inspection/README.md) |
 | Draft a reviewable ontology from tables | [Ontology from tables](examples/ontology-from-tables/README.md) |
+| Validate Apache Ossie semantic models, exchange ontology and mapping bundles, and load RDF offline (v0.3.164+) | [Apache Ossie interchange](examples/ossie-semantic-interchange/README.md) |
+| Walk a utility grid's Apache Ossie model through validation, joins, interchange and a guided edit (v0.3.164+) | [Alder Valley power-grid tutorial](examples/ossie-powergrid-domain-tutorial/README.md) |
 | PostgreSQL and CSV ontologies, model enrichment, shared-state decision batches and external RDF-row SHACL checks | [PostgreSQL + Excel-exported CSV](examples/postgresql-auto-ontology/README.md) |
 | Query and reason over RDF | [Ontology and SPARQL](examples/ontology-sparql/README.md) |
 | Move a portable knowledge bundle | [Knowledge bundles](examples/knowledge-bundles/README.md) |
@@ -378,6 +384,7 @@ tokn config egress
 tokn config gate-check --tool read_file --input '{"path":"README.md"}'
 tokn config instant-check --prompt "git status"
 tokn chain plan "git status; then /powergrid check N-1; then /finrisk assess materiality"
+tokn flightdeck status
 tokn doctor prompts
 ```
 
@@ -395,6 +402,14 @@ OS-kernel acting lock, and `/replay timing <id>` shows six-phase per-step
 latency breakdowns (`observe`, `transport`, `inference`, `dispatch`, `execute`,
 `feedback`) inside a session. In a session, `/teach` captures reusable guidance
 and `/recall` searches saved knowledge.
+
+**TOKN FlightDeck** (`tokn flightdeck`, or `/flightdeck` in a session) gives one
+offline view of the safety gate, model egress, the workspace acting lock,
+browser-perception tools and six telemetry clocks. `flightdeck check` dry-runs
+the action guard and the safety gate together; `gate`, `egress` and `instant`
+inspect one control each. The egress and lock sections describe your local
+configuration, so review them before you share the output. Walkthrough:
+[harness controls & multi-domain chaining](examples/harness-controls-and-domain-chaining/README.md).
 
 Review data before sharing it with a model or saving it. Scope tool permissions
 to the job, and use an appropriate sandbox where isolation is required.

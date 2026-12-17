@@ -1,8 +1,8 @@
-# Multimodal Video & Audio Decisions with Gemini (`gemini-decision-1`) & Proactive Model Recommendations
+# Multimodal Video & Audio Decisions with Gemini (`gemini-decision-2`) & Proactive Model Recommendations
 
 > "Score a product demo video on a custom rubric, route a customer support `.wav` call recording, or audit lecture audio — returning calibrated probabilities, SHA-256 media evidence hashes, and per-modality token counts."
 
-Google's Gemini Decisions API (`gemini-decision-1`) is TOKN's multimodal System One decision backend. Unlike text-only decision models, it accepts **Video**, **Audio**, **Images**, and **PDFs** directly (local files up to 20 MiB inline or public `https://` URIs) and returns calibrated `score`, `choice`, or yes/no (`noul`) probabilities with zero chat-prose parsing.
+Google's Gemini Decisions API is TOKN's multimodal System One decision backend. From v0.3.164 the default model is `gemini-decision-2`; `gemini-decision-1` stays selectable for existing calibrations. Unlike text-only decision models, it accepts **Video**, **Audio**, **Images**, and **PDFs** directly (local files up to 20 MiB inline or public `https://` URIs) and returns calibrated `score`, `choice`, or yes/no (`noul`) probabilities with zero chat-prose parsing.
 
 Compare with:
 - [decisions-api](../decisions-api/README.md) for OpenAI / Azure OpenAI text decisions (`gpt-6-luna`).
@@ -12,14 +12,14 @@ Compare with:
 
 | Requirement | Why | Check |
 |---|---|---|
-| TOKN v0.3.145+ (`tokn` on `PATH`) | Ships `/decide-media`, `tokn system-one media`, and proactive `/models recommend` | `tokn version` |
-| Gemini API key ([Google AI Studio](https://aistudio.google.com/apikey)) | Required for live `gemini-decision-1` calls (no key needed for status, `/models recommend`, or air-gap refusal checks) | Check `GEMINI_API_KEY` without printing it |
+| TOKN v0.3.164+ (`tokn` on `PATH`) | Ships `gemini-decision-2` as the default, plus `/decide-media`, `tokn system-one media`, and proactive `/models recommend` | `tokn version` |
+| Gemini API key ([Google AI Studio](https://aistudio.google.com/apikey)) | Required for live `gemini-decision-2` calls (no key needed for status, `/models recommend`, or air-gap refusal checks) | Check `GEMINI_API_KEY` without printing it |
 | Network access to `generativelanguage.googleapis.com` | Gemini Decisions API is cloud-hosted; strictly refused under `--air-gap` / `/offline` | — |
 | Optional: local media file (`.mp4`, `.wav`, `.mp3`, etc.) or public `https://` media URL | To score or classify your own clip | — |
 
 ### What leaves your machine
 
-- `tokn system-one models gemini-decision-1`, `/decide-media status`, and `/models recommend` run **100% locally** with zero network calls.
+- `tokn system-one models gemini-decision-2`, `tokn system-one models gemini-decision-1`, `/decide-media status`, and `/models recommend` run **100% locally** with zero network calls.
 - `/decide-media` and `tokn system-one media` send **only** the explicitly named media file/URI and `--task` rubric to Google's Gemini Decisions API (`POST /v1beta/decisions`). Local bytes are SHA-256 hashed in the response audit record; URI query strings are stripped from logs.
 - Note that TOKN refuses non-`https://` URIs and YouTube links, and caps inline local media at 20 MiB.
 
@@ -30,6 +30,7 @@ Compare with:
 Inspect the built-in catalog entry and check air-gap enforcement without making any API call:
 
 ```bash
+tokn system-one models gemini-decision-2
 tokn system-one models gemini-decision-1
 tokn system-one --air-gap status
 ```
@@ -40,7 +41,7 @@ Inside the interactive REPL (`tokn`), run:
 /decide-media status
 ```
 
-- **Auto-detection:** If `GEMINI_API_KEY` is exported in your environment, `/decide-media` and `tokn system-one media` automatically configure `gemini-decision-1` — even if `SYSTEMONE_BACKEND` is unset or pointed at another backend for text decisions.
+- **Auto-detection:** If `GEMINI_API_KEY` is exported in your environment, `/decide-media` and `tokn system-one media` automatically configure `gemini-decision-2` — even if `SYSTEMONE_BACKEND` is unset or pointed at another backend for text decisions.
 - **Strict fail-closed under air-gap:** Under `tokn --air-gap` (or `/offline on` in the REPL), Gemini media calls are refused before any network request is attempted. For 100% offline text-only decisions, switch to the on-device engine (`SYSTEMONE_BACKEND=local`, see `tokn system-one models tokn-local`).
 
 ---
@@ -72,6 +73,16 @@ Confirm readiness inside the REPL (`tokn`):
 ```
 
 Expected: `Ready (SYSTEMONE_BACKEND=gemini)` or `Ready (GEMINI_API_KEY (auto-detected))`.
+
+**Model compatibility.** `gemini-decision-2` is the default. Its noul probabilities span the full [0, 1] range, and its score confidence reflects how tightly the probability mass clusters. `gemini-decision-1` clamps noul to [0.01, 0.99]. TOKN has not yet verified `gemini-decision-2` live, so run one `check` on a non-sensitive clip before you rely on its scores. Existing calibrations can keep the legacy model until you recalibrate:
+
+```powershell
+$env:SYSTEMONE_MODEL = "gemini-decision-1"
+```
+
+```bash
+export SYSTEMONE_MODEL=gemini-decision-1
+```
 
 ---
 
@@ -150,7 +161,7 @@ TOKN surfaces the right model for the files and keys in your session without gue
    /models recommend
    ```
 
-   Displays tailored recommendations across categories — **Video & Audio Decisions** (`gemini-decision-1`), **Fast Text Decisions** (when Azure/Microsoft/Jev backends are configured), **Safety/Multimodal Domain** pairings (when a domain mode such as `physai`, `synbio`, or `precmed` is active), and **Air-Gap / On-Device** (`tokn-local` + local GGUF/Ollama).
+   Displays tailored recommendations across categories — **Video & Audio Decisions** (`gemini-decision-2`), **Fast Text Decisions** (when Azure/Microsoft/Jev backends are configured), **Safety/Multimodal Domain** pairings (when a domain mode such as `physai`, `synbio`, or `precmed` is active), and **Air-Gap / On-Device** (`tokn-local` + local GGUF/Ollama).
 3. **`@video.mp4` / `@audio.wav` REPL guidance:** Mentioning a media file with `@` in the REPL (for example `@demo.mp4` or `@call.wav`) never crashes as an unreadable binary — instead, TOKN recognizes the modality and prints copy-paste `/decide-media score`, `/decide-media choice`, and `/decide-media check` commands for that exact file.
 
 Run `/learn media-decisions` inside the REPL anytime for an interactive recap.
@@ -166,3 +177,4 @@ Run `/learn media-decisions` inside the REPL anytime for an interactive recap.
 | `exceeds 20 MiB inline cap` | Local video/audio exceeds 20 MiB | Trim/transcode the clip, or pass a public `https://` URI instead |
 | `cannot infer supported media MIME type` | Missing or unsupported file extension | Use `.mp4`/`.mov`/`.webm`/`.avi` (video), `.wav`/`.mp3`/`.m4a`/`.aac`/`.ogg`/`.flac`/`.opus` (audio), image, or `.pdf` |
 | YouTube URL rejected | Vendor API rejects YouTube links for Decisions | Download or host a direct media file (`https://` or local `<=20 MiB`) |
+| Scores shifted after upgrading | `gemini-decision-2` is now the default | Set `SYSTEMONE_MODEL=gemini-decision-1` to keep the old model, or recalibrate on `gemini-decision-2` |

@@ -1,0 +1,90 @@
+version: 0.3.0.dev0
+name: shop
+description: Synthetic one-product orders at a stationery shop. Prices are in USD.
+ai_context:
+  instructions: Count orders by order_id. A quantity can be greater than one.
+  synonyms: [stationery store, shop sales]
+datasets:
+  - name: customers
+    source: {kind: table, identifier: [retail, customers]}
+    description: Fictional shoppers identified by a store-issued number.
+    primary_key: [customer_id]
+    unique_keys: [[member_code]]
+    fields:
+      - name: customer_id
+        expression: {sql: customer_id}
+        datatype: Integer
+      - name: member_code
+        expression: {sql: member_code}
+        datatype: String
+      - name: joined_on
+        expression: {sql: joined_on}
+        datatype: Date
+        dimension: {is_time: true}
+  - name: products
+    source: {kind: table, identifier: [retail, products]}
+    primary_key: [product_id]
+    unique_keys: [[sku]]
+    fields:
+      - name: product_id
+        expression: {sql: product_id}
+        datatype: Integer
+      - name: sku
+        expression: {sql: sku}
+        datatype: String
+        ai_context:
+          instructions: Use the SKU on stock reports.
+          synonyms: [stock code, item number]
+      - name: category
+        expression: {sql: category}
+        datatype: String
+  - name: orders
+    source: {kind: table, identifier: [retail, orders]}
+    description: One order for one product at the price charged on the order date.
+    primary_key: [order_id]
+    fields:
+      - name: order_id
+        expression: {sql: order_id}
+        datatype: Integer
+      - name: customer_id
+        expression: {sql: customer_id}
+        datatype: Integer
+      - name: product_id
+        expression: {sql: product_id}
+        datatype: Integer
+      - name: placed_at
+        expression: {sql: placed_at}
+        datatype: DateTime
+        dimension: {is_time: true}
+      - name: quantity
+        expression: {sql: quantity}
+        datatype: Integer
+      - name: unit_price
+        expression: {sql: unit_price}
+        datatype: Decimal
+        description: Price per unit in USD, before tax.
+    metrics:
+      - name: units_sold
+        expression: {sql: "SUM(quantity)"}
+        datatype: Integer
+relationships:
+  - name: order_customer
+    from: orders
+    from_columns: [customer_id]
+    to: customers
+    to_columns: [customer_id]
+    cardinality: ManyToOne
+  - name: order_product
+    from: orders
+    from_columns: [product_id]
+    to: products
+    to_columns: [product_id]
+    cardinality: ManyToOne
+metrics:
+  - name: gross_sales
+    description: Total sales before tax, in USD.
+    expression: {sql: "SUM(orders.quantity * orders.unit_price)"}
+    datatype: Decimal
+nonportable_extensions:
+  - vendor_name: PaperKite
+    data: {display_currency: USD}

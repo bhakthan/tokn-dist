@@ -99,10 +99,22 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.163**. Get current binaries from the
+Updated for **v0.3.164**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
+- **TOKN FlightDeck: one view of safety, egress and telemetry.** `tokn flightdeck status`
+  reports the safety gate, model-egress posture, the workspace acting lock,
+  browser-perception tools and six telemetry clocks. `tokn flightdeck check`
+  dry-runs the action guard and the safety gate together, and `/flightdeck`
+  shows the same posture in a session.
+  → [harness controls & multi-domain chaining walkthrough](examples/harness-controls-and-domain-chaining/README.md) ·
+  `/learn flightdeck`
+- **Gemini Decision 2 for video, audio, images and PDFs.** `gemini-decision-2` is
+  the default Gemini Decisions model from v0.3.164. It scores, chooses or checks
+  media evidence with calibrated probabilities. `gemini-decision-1` stays
+  selectable with `SYSTEMONE_MODEL`. TOKN has not yet verified it live.
+  → [Gemini multimodal decisions](examples/gemini-multimodal-decisions/README.md)
 - **One-line verified installer for macOS & Linux — no Apple Developer ID or `sudo` needed.**
   Run `curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/install.sh | sh`
   to download the latest binary over HTTPS TLS 1.2+, verify both the Ed25519
@@ -142,6 +154,11 @@ These are selected capabilities, not the full command catalog:
   Generated SHACL shapes can be checked against actual RDF rows with external
   tools. Database constraints remain distinct from CSV inferences.
   → [PostgreSQL and an Excel-exported CSV](examples/postgresql-auto-ontology/README.md)
+- **Apache Ossie interchange and a power-grid walkthrough.** Check a semantic
+  model offline, export a matching ontology and mapping, and load metadata into
+  local RDF. Follow a synthetic grid model from validation to a guided edit.
+  → [Try the synthetic shop](examples/ossie-semantic-interchange/README.md) ·
+  [Alder Valley power-grid tutorial](examples/ossie-powergrid-domain-tutorial/README.md)
 - **Always-on agents, with handoffs.** An inbox wakes an agent for a bounded
   run; later events can continue the same session. Two agents can pass a case
   between configured desks, each with its own workspace, tools and budget.
