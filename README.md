@@ -99,23 +99,26 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.162**. Get current binaries from the
+Updated for **v0.3.163**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
 - **One-line verified installer for macOS & Linux — no Apple Developer ID or `sudo` needed.**
   Run `curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/install.sh | sh`
   to download the latest binary over HTTPS TLS 1.2+, verify both the Ed25519
-  release signature and SHA-256 checksum, install into `$HOME/.local/bin/tokn`,
-  and clear macOS Gatekeeper quarantine on that binary only.
-  → [macOS & Linux install guide](#1-download)
-- **Layered safety gate, model egress allowlist & workspace protection.**
+  release signature and SHA-256 checksum, install into `$HOME/.local/bin/tokn`, and clear macOS Gatekeeper quarantine
+  on that binary only.
+  → [macOS & Linux install guide](#1-download) ·
+  [macOS getting-started walkthrough](examples/macos-getting-started/README.md)
+- **Layered safety gate, model egress allowlist, workspace protection & native multi-domain chaining.**
   Simulate tool calls offline before running with `tokn config gate-check`
   (hard-deny shell/exfil rules, destructive confirmation floor, and offline
   fallback), enforce user-global provider/host boundaries with
   `tokn config egress` (repository `.nospace/config.yaml` can never widen user
-  egress), guard concurrent workspace edits with an OS-kernel acting lock, and
-  isolate cross-session memories inside untrusted-data fences.
+  egress), plan multi-domain chains & typed corridors offline with
+  `tokn chain plan`, guard concurrent workspace edits with an OS-kernel acting
+  lock, and isolate cross-session memories inside untrusted-data fences.
+  → [harness controls & multi-domain chaining walkthrough](examples/harness-controls-and-domain-chaining/README.md)
 - **Browser perception safety, six-clock replay profiling & zero-LLM instant checks.**
   Browser automation adds change-gated screenshots, fail-closed sensitive-field
   masking, pre-act `#N` element ref re-verification, and portable parameterized
@@ -460,8 +463,9 @@ What this script does before installing anything:
   Silicon ad-hoc signature, and runs `tokn version`.
 
 *(If you cannot install OpenSSL 3 on a restricted machine and knowingly want
-SHA-256 integrity verification only, run the script with `--checksum-only`; it
-prints a warning and never skips signature checks silently.)*
+SHA-256 integrity verification only, run:
+`curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/install.sh | sh -s -- --checksum-only` —
+it prints a loud warning and never skips signature checks silently.)*
 
 ### Manual download (all platforms)
 
@@ -553,9 +557,11 @@ in the same breath, and your checksum will match a file they wrote. The
 signature is the part they cannot forge without the private key, which is never
 in this repo, never in the binary, and never in CI logs.
 
-`SHA256SUMS.sig` is base64 of a raw 64-byte ed25519 signature over the exact
-bytes of `SHA256SUMS`. Verify it with OpenSSL — already present on macOS and
-Linux, and shipped with Git for Windows at
+`SHA256SUMS.sig` carries an `ed25519:` prefix followed by base64 of a raw
+64-byte ed25519 signature (`ed25519:<base64>`) over the exact bytes of
+`SHA256SUMS`. Strip the optional `ed25519:` prefix before base64-decoding,
+then verify it with OpenSSL — already present on Linux, via Homebrew OpenSSL 3
+on macOS, and shipped with Git for Windows at
 `C:\Program Files\Git\usr\bin\openssl.exe`:
 
 **Windows (PowerShell)**
@@ -568,9 +574,9 @@ $KEY = "3O2DznsYRy+OU2gTIbpvOfw0O6tUIIRQfiOUDbfoHxo="
 "-----BEGIN PUBLIC KEY-----`nMCowBQYDK2VwAyEA$KEY`n-----END PUBLIC KEY-----" |
   Set-Content tokn-release.pem -Encoding ascii
 
-# decode the base64 signature to raw bytes
+# strip the optional ed25519: prefix and decode the base64 signature to raw bytes
 [IO.File]::WriteAllBytes("$PWD\SHA256SUMS.sig.raw",
-  [Convert]::FromBase64String((Get-Content SHA256SUMS.sig -Raw).Trim()))
+  [Convert]::FromBase64String(((Get-Content SHA256SUMS.sig -Raw).Trim() -replace '^ed25519:', '')))
 
 & $ssl pkeyutl -verify -pubin -inkey tokn-release.pem `
   -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig.raw
@@ -582,7 +588,12 @@ KEY=3O2DznsYRy+OU2gTIbpvOfw0O6tUIIRQfiOUDbfoHxo=
 
 printf -- '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA%s\n-----END PUBLIC KEY-----\n' "$KEY" \
   > tokn-release.pem
-base64 -d < SHA256SUMS.sig > SHA256SUMS.sig.raw   # macOS: base64 -D
+
+# Strip the optional ed25519: prefix and decode base64:
+# Linux:
+tr -d '[:space:]' < SHA256SUMS.sig | sed 's/^ed25519://' | base64 -d > SHA256SUMS.sig.raw
+# macOS (BSD base64 uses -D):
+# tr -d '[:space:]' < SHA256SUMS.sig | sed 's/^ed25519://' | base64 -D > SHA256SUMS.sig.raw
 
 # Linux (system OpenSSL 3.x / 1.1.1+):
 openssl pkeyutl -verify -pubin -inkey tokn-release.pem \

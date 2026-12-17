@@ -1,0 +1,4 @@
+air_gap_only: true
+require_loopback: true
+allowed_providers:
+  - ollama

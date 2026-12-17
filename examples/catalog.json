@@ -1568,6 +1568,27 @@
       ]
     },
     {
+      "id": "harness-controls-and-domain-chaining",
+      "url": "harness-controls-and-domain-chaining/README.md",
+      "family": "model-safety",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "none",
+      "remote_calls": "none",
+      "writes": "none outside disposable temporary verifier directory",
+      "minimum_version": "0.3.163",
+      "last_verified": "2026-12-16",
+      "evidence_kind": "offline verify.py checking multi-domain chain planning, typed cross-domain corridors, 3-layer safety gate dry-runs, user egress repo-widening containment, and instant-command boundaries",
+      "next": [
+        "sovereignty-residency",
+        "harness-routing-three-pillars"
+      ]
+    },
+    {
       "id": "harness-integrity-audit",
       "url": "harness-integrity-audit/README.md",
       "family": "model-safety",
@@ -1817,6 +1838,27 @@
       "next": [
         "loop-graph",
         "replay-worlds"
+      ]
+    },
+    {
+      "id": "macos-getting-started",
+      "url": "macos-getting-started/README.md",
+      "family": "start",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional local Ollama or hosted provider in Step 5",
+      "writes": "none outside disposable temporary verifier directory",
+      "minimum_version": "0.3.163",
+      "last_verified": "2026-12-16",
+      "evidence_kind": "offline verify.py checking version, community domain previews, safety-gate dry-run, egress inspection, instant-check, and multi-domain chain plan",
+      "next": [
+        "harness-controls-and-domain-chaining",
+        "first-ten-minutes"
       ]
     },
     {

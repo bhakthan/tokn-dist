@@ -137,7 +137,10 @@ curl -fsSL https://raw.githubusercontent.com/bhakthan/tokn-dist/main/scripts/ins
 
 It verifies both the **Ed25519 release signature** and **SHA-256 checksum**,
 installs to `$HOME/.local/bin/tokn`, and clears macOS `com.apple.quarantine` on
-that binary only.
+that binary only. On a Mac (Apple Silicon or Intel), you can also follow the
+dedicated [macOS getting-started walkthrough](examples/macos-getting-started/README.md)
+covering Homebrew OpenSSL 3, macOS Sequoia 15+ browser-download quarantine
+recovery, offline checks, and local Apple Silicon Ollama setup.
 
 For **Windows** or manual downloads, follow the full download, checksum,
 signature, and macOS Gatekeeper recovery procedure in the

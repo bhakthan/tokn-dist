@@ -1,0 +1,12 @@
+.env
+.nospace/
+.tokn/
+work/
+out/
+tokn-release.pem
+SHA256SUMS
+SHA256SUMS.sig
+SHA256SUMS.sig.raw
+__pycache__/
+*.pyc
+*.log
