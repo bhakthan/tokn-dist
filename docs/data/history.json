@@ -659,6 +659,10 @@
     "2026-12-16": {
       "count": 35,
       "uniques": 17
+    },
+    "2026-12-17": {
+      "count": 68,
+      "uniques": 26
     }
   },
   "downloads_daily": {
@@ -811,7 +815,8 @@
     "2026-12-13": 6,
     "2026-12-15": 6,
     "2026-12-16": 21,
-    "2026-12-17": 19
+    "2026-12-17": 19,
+    "2026-12-18": 3
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2605,39 +2610,23 @@
         "tokn_windows_amd64.exe": 11
       },
       "total": 1533
+    },
+    "2026-12-18": {
+      "assets": {
+        "SHA256SUMS": 17,
+        "SHA256SUMS.sig": 15,
+        "tokn_darwin_amd64": 10,
+        "tokn_darwin_arm64": 10,
+        "tokn_linux_amd64": 14,
+        "tokn_linux_arm64": 10,
+        "tokn_windows_amd64.exe": 10
+      },
+      "total": 1536
     }
   },
   "downloads_state_v2": {
-    "banked": 1443,
+    "banked": 1450,
     "keys": {
-      "v0.3.154/SHA256SUMS": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.154/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.154/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.154/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.154/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.154/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.154/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
       "v0.3.155/SHA256SUMS": {
         "carry": 0,
         "last": 2
@@ -2889,6 +2878,34 @@
       "v0.3.163/tokn_windows_amd64.exe": {
         "carry": 0,
         "last": 1
+      },
+      "v0.3.164/SHA256SUMS": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.164/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.164/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 0
+      },
+      "v0.3.164/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 0
+      },
+      "v0.3.164/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.164/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 0
+      },
+      "v0.3.164/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 0
       }
     }
   },
@@ -2897,16 +2914,16 @@
       "count": 45,
       "path": "/bhakthan/tokn-dist",
       "title": "Overview",
-      "uniques": 3
+      "uniques": 1
     },
     {
-      "count": 20,
+      "count": 25,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
     },
     {
-      "count": 7,
+      "count": 8,
       "path": "/bhakthan/tokn-dist/tree/main",
       "title": "/tree/main",
       "uniques": 1
@@ -2921,12 +2938,6 @@
       "count": 6,
       "path": "/bhakthan/tokn-dist/actions",
       "title": "/actions",
-      "uniques": 1
-    },
-    {
-      "count": 5,
-      "path": "/bhakthan/tokn-dist/pulse",
-      "title": "/pulse",
       "uniques": 1
     },
     {
@@ -2952,6 +2963,12 @@
       "path": "/bhakthan/tokn-dist/actions/runs/48132881438",
       "title": "/actions/runs/48132881438",
       "uniques": 1
+    },
+    {
+      "count": 4,
+      "path": "/bhakthan/tokn-dist/actions/runs/48132881438/job/147724441033",
+      "title": "/actions/runs/48132881438/job/147724441033",
+      "uniques": 1
     }
   ],
   "referrers": [
@@ -2961,18 +2978,18 @@
       "uniques": 1
     },
     {
-      "count": 1,
-      "referrer": "Bing",
-      "uniques": 1
+      "count": 2,
+      "referrer": "Google",
+      "uniques": 2
     },
     {
       "count": 1,
-      "referrer": "DuckDuckGo",
+      "referrer": "openagentschool.org",
       "uniques": 1
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-17T13:18:52.529813+00:00",
+  "updated_at": "2026-12-18T12:55:21.594007+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3633,6 +3650,10 @@
     "2026-12-16": {
       "count": 13,
       "uniques": 5
+    },
+    "2026-12-17": {
+      "count": 36,
+      "uniques": 3
     }
   }
 }
