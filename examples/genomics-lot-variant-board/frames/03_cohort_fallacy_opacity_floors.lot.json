@@ -1,0 +1,161 @@
+{
+  "version": "toknish-lot/1",
+  "id": "cohort_fallacy_opacity_floors",
+  "chain": "reduce",
+  "problem_nl": "Test the converse, keep the readiness definition opaque and require observation for the synthetic prediction.",
+  "definitions": {
+    "ClinicalSignOutReady": {
+      "op": "and",
+      "args": [
+        {"op": "atom", "atom": {"pred": "HGVSValid", "args": ["SYN_G01"]}},
+        {"op": "atom", "atom": {"pred": "ConsentClinical", "args": ["SYN_G01"]}},
+        {"op": "atom", "atom": {"pred": "Tier1Curated", "args": ["SYN_G01"]}}
+      ]
+    }
+  },
+  "premises": [
+    {
+      "id": "hgvs_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "HGVSValid", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:31c7199de09b0644"
+    },
+    {
+      "id": "consent_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "ConsentClinical", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:368515527291b73b"
+    },
+    {
+      "id": "curated_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "Tier1Curated", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:af8913d89d988c9b"
+    },
+    {
+      "id": "assay_rule",
+      "formula": {
+        "op": "implies",
+        "args": [
+          {"op": "atom", "atom": {"pred": "InSilicoDamaging", "args": ["SYN_G04"]}},
+          {"op": "atom", "atom": {"pred": "NeedsFunctionalAssay", "args": ["SYN_G04"]}}
+        ]
+      },
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:0b852980a41d29e4"
+    },
+    {
+      "id": "request_syn_g04",
+      "formula": {"op": "atom", "atom": {"pred": "NeedsFunctionalAssay", "args": ["SYN_G04"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:218dee3d5b057c54"
+    },
+    {
+      "id": "prediction_syn_g05",
+      "formula": {"op": "atom", "atom": {"pred": "InSilicoDamaging", "args": ["SYN_G05"]}},
+      "class": "INF",
+      "k": 20,
+      "source": "demo-input/cohort_variants.json#/samples/4/evidence"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "sha256:31c7199de09b0644",
+      "subject": "SYN_G01",
+      "predicate": "HGVSValid",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "genomics-coord-hgvs/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0/hgvs",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:368515527291b73b",
+      "subject": "SYN_G01",
+      "predicate": "ConsentClinical",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0/clinical_consent",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:af8913d89d988c9b",
+      "subject": "SYN_G01",
+      "predicate": "Tier1Curated",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0/clinvar_stars",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:0b852980a41d29e4",
+      "subject": "SYN_G04",
+      "predicate": "AssayRuleDeclared",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/board_rules/assay",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:218dee3d5b057c54",
+      "subject": "SYN_G04",
+      "predicate": "NeedsFunctionalAssay",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/3/functional_assay_requested",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    }
+  ],
+  "goals": [
+    {
+      "id": "fallacy_syn_g04",
+      "formula": {"op": "atom", "atom": {"pred": "InSilicoDamaging", "args": ["SYN_G04"]}}
+    },
+    {"id": "opaque_signout", "formula": {"op": "atom", "atom": {"pred": "ClinicalSignOutReady"}}},
+    {
+      "id": "epistemic_floor_syn_g05",
+      "formula": {"op": "atom", "atom": {"pred": "InSilicoDamaging", "args": ["SYN_G05"]}},
+      "required_class": "OBS",
+      "min_k": 28
+    }
+  ]
+}

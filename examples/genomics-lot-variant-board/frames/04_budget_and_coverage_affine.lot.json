@@ -1,0 +1,31 @@
+{
+  "version": "toknish-lot/1",
+  "id": "budget_and_coverage_affine",
+  "chain": "reduce",
+  "problem_nl": "Prove per-sample resource bounds for the synthetic board using integer costs and depths.",
+  "unit_schema": {"USD": "US dollars", "x": "sequencing read depth fold"},
+  "entities": [
+    {"name": "wgs_usd", "type": {"kind": "int", "unit": "USD"}},
+    {"name": "sanger_usd", "type": {"kind": "int", "unit": "USD"}},
+    {"name": "analysis_usd", "type": {"kind": "int", "unit": "USD"}},
+    {"name": "raw_depth_x", "type": {"kind": "int", "unit": "x"}},
+    {"name": "dup_loss_x", "type": {"kind": "int", "unit": "x"}}
+  ],
+  "premises": [
+    {"id": "wgs_cap", "formula": {"op": "affine", "affine": {"terms": {"wgs_usd": 1}, "relation": "<=", "constant": 1200, "unit": "USD"}}},
+    {"id": "sanger_cap", "formula": {"op": "affine", "affine": {"terms": {"sanger_usd": 1}, "relation": "<=", "constant": 300, "unit": "USD"}}},
+    {"id": "analysis_cap", "formula": {"op": "affine", "affine": {"terms": {"analysis_usd": 1}, "relation": "<=", "constant": 200, "unit": "USD"}}},
+    {"id": "depth_floor", "formula": {"op": "affine", "affine": {"terms": {"raw_depth_x": 1}, "relation": ">=", "constant": 60, "unit": "x"}}},
+    {"id": "duplicate_cap", "formula": {"op": "affine", "affine": {"terms": {"dup_loss_x": 1}, "relation": "<=", "constant": 15, "unit": "x"}}}
+  ],
+  "goals": [
+    {
+      "id": "total_cost",
+      "formula": {"op": "affine", "affine": {"terms": {"wgs_usd": 1, "sanger_usd": 1, "analysis_usd": 1}, "relation": "<=", "constant": 1700, "unit": "USD"}}
+    },
+    {
+      "id": "net_depth",
+      "formula": {"op": "affine", "affine": {"terms": {"raw_depth_x": 1, "dup_loss_x": -1}, "relation": ">=", "constant": 45, "unit": "x"}}
+    }
+  ]
+}

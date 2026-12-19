@@ -1,0 +1,33 @@
+Molecular genetics research board | COHORT-SYN-2026 | GRCh38
+Synthetic training exercise only. No clinical classification, sign-out or return.
+
+The panel review queue covers SYN-G01 and SYN-G02. For each, a parseable
+transcript label, clinical consent and passing depth together imply eligibility
+for triage. The named readiness check for SYN-G01 combines the first two
+conditions with Tier-1 curation; the name does not authorize release.
+
+Use integer amounts per sample. The budget requires wgs_usd <= 1200 USD,
+sanger_usd <= 300 USD and analysis_usd <= 200 USD. The depth screen requires
+raw_depth_x >= 60 x and dup_loss_x <= 15 x. Can we guarantee a combined
+cost <= 1700 USD and remaining coverage >= 45 x?
+
+SYN-G01 (MYBPC3) has a parseable label, consent and a three-star synthetic
+Tier-1 record. Raw depth is 68 x with 12 x lost to duplicates. The quoted
+amounts are 1150 USD, 280 USD and 180 USD in budget order.
+
+For SYN-G02 (TNNT2), a Tier-1 pathogenic tag would imply no high population
+frequency. The mock gnomAD fraction is 0.082, above the exercise's 5% BA1
+threshold. Apply modus tollens to the tag, not to clinical risk.
+
+Hold SYN-G03 (BRCA1) for nomenclature review: c.5266dupC lacks a transcript.
+SYN-G04 (LMNA) is a VUS with a functional assay requested. A damaging
+prediction would trigger a request. Does the request alone imply a damaging
+prediction? Look for a counterexample rather than affirming the consequent.
+
+SYN-G05 (MYH7) has only a Tier-4 in silico prediction (INF, k=20).
+The review floor requires a verified observation (OBS, k >= 28).
+
+SYN-G06 (SCN5A) is research_only. The draft reads:
+"not all panel exons reached minimum depth and the cohort report is releasable".
+Request clarification of the negation's scope. Clinical return remains
+prohibited regardless of the interpretation.

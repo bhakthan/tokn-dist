@@ -1,0 +1,8 @@
+[
+  {"id": "qc-1", "input": {"depth_x": 60, "vaf_bps": 2500, "mq": 50}, "output": true},
+  {"id": "qc-2", "input": {"depth_x": 68, "vaf_bps": 4800, "mq": 60}, "output": true},
+  {"id": "qc-3", "input": {"depth_x": 59, "vaf_bps": 2500, "mq": 50}, "output": false},
+  {"id": "qc-4", "input": {"depth_x": 40, "vaf_bps": 4800, "mq": 60}, "output": false},
+  {"id": "qc-5", "input": {"depth_x": 60, "vaf_bps": 2499, "mq": 49}, "output": false},
+  {"id": "qc-6", "input": {"depth_x": 68, "vaf_bps": 1200, "mq": 35}, "output": false}
+]

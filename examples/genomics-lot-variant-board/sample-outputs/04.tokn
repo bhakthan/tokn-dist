@@ -1,0 +1,23 @@
+contract "budget_and_coverage_affine" v1 {
+  intent "Prove per-sample resource bounds for the synthetic board using integer costs and depths."
+  schema "budget_and_coverage_affine"
+
+  units {
+    USD = "US dollars"
+    x = "sequencing read depth fold"
+  }
+
+  inputs {
+    wgs_usd: int in USD
+    sanger_usd: int in USD
+    analysis_usd: int in USD
+    raw_depth_x: int in x
+    dup_loss_x: int in x
+  }
+
+  requires wgs_usd <= 1200 in USD and sanger_usd <= 300 in USD and analysis_usd <= 200 in USD and raw_depth_x >= 60 in x and dup_loss_x <= 15 in x
+
+  ensures checked analysis_usd + sanger_usd + wgs_usd <= 1700 in USD and -1 * dup_loss_x + raw_depth_x >= 45 in x
+
+  on_unknown hold
+}

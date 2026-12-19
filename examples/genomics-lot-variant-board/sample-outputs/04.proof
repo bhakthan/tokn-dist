@@ -1,0 +1,16 @@
+toknish-proof-v1
+
+claim contract "budget_and_coverage_affine" {
+  subject sha256:4cbb8f797cf99f0451766e7ccba5a7e938b84d5e926aa5f5a801d098767fa85c
+  contract sha256:579bda034acde52dd58a56f4d2bf3d94e484a763222ac95a97ec19f8d7e2c22d
+  verdict accept
+  root sha256:6ba9f78ce2d448f5d699bede798cef13dcb1ad052f8b884c7d5d4b9587a04c73
+}
+
+witness eval {
+  json "{\"claim\":\"budget_and_coverage_affine\",\"receipt_ids\":[\"sha256:5f5c68273beea82e\",\"sha256:7cfcc7f6c70af915\"],\"result\":{\"result\":\"true\"},\"trace\":[\"total_cost:proved\",\"net_depth:proved\"],\"verdict\":\"accept\"}"
+}
+
+witness affine sha256:6ba9f78ce2d448f5d699bede798cef13dcb1ad052f8b884c7d5d4b9587a04c73 for "affine(1*analysis_usd + 1*sanger_usd + 1*wgs_usd <= 1700 in USD)" {
+  json "{\"certificate\":{\"root\":6,\"steps\":[{\"kind\":\"premise\",\"row\":{\"coeffs\":[\"0\",\"0\",\"0\",\"0\",\"1\"],\"constant\":\"1200\"}},{\"kind\":\"premise\",\"premise_idx\":1,\"row\":{\"coeffs\":[\"0\",\"0\",\"0\",\"1\",\"0\"],\"constant\":\"300\"}},{\"kind\":\"premise\",\"premise_idx\":2,\"row\":{\"coeffs\":[\"1\",\"0\",\"0\",\"0\",\"0\"],\"constant\":\"200\"}},{\"kind\":\"negated-goal\",\"row\":{\"coeffs\":[\"-1\",\"0\",\"0\",\"-1\",\"-1\"],\"constant\":\"-1701\"}},{\"kind\":\"combine\",\"left\":2,\"left_weight\":\"1\",\"right\":3,\"right_weight\":\"1\",\"row\":{\"coeffs\":[\"0\",\"0\",\"0\",\"-1\",\"-1\"],\"constant\":\"-1501\"}},{\"kind\":\"combine\",\"left\":1,\"left_weight\":\"1\",\"right\":4,\"right_weight\":\"1\",\"row\":{\"coeffs\":[\"0\",\"0\",\"0\",\"0\",\"-1\"],\"constant\":\"-1201\"}},{\"kind\":\"combine\",\"left_weight\":\"1\",\"right\":5,\"right_weight\":\"1\",\"row\":{\"coeffs\":[\"0\",\"0\",\"0\",\"0\",\"0\"],\"constant\":\"-1\"}}]},\"description\":\"affine(1*analysis_usd + 1*sanger_usd + 1*wgs_usd <= 1700 in USD)\",\"goal\":{\"coeffs\":[\"1\",\"0\",\"0\",\"1\",\"1\"],\"constant\":\"1700\"},\"premises\":[{\"coeffs\":[\"0\",\"0\",\"0\",\"0\",\"1\"],\"constant\":\"1200\"},{\"coeffs\":[\"0\",\"0\",\"0\",\"1\",\"0\"],\"constant\":\"300\"},{\"coeffs\":[\"1\",\"0\",\"0\",\"0\",\"0\"],\"constant\":\"200\"},{\"coeffs\":[\"0\",\"0\",\"-1\",\"0\",\"0\"],\"constant\":\"-60\"},{\"coeffs\":[\"0\",\"1\",\"0\",\"0\",\"0\"],\"constant\":\"15\"}],\"root_digest\":\"sha256:6ba9f78ce2d448f5d699bede798cef13dcb1ad052f8b884c7d5d4b9587a04c73\"}"
+}

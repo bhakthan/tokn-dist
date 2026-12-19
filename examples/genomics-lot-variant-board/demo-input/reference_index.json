@@ -1,0 +1,23 @@
+{
+  "version": "1",
+  "records": [
+    {"database": "clinvar", "id": "SYN-CV-01", "title": "Synthetic MYBPC3 NM_000256.3:c.1504C>T | Tier-1 curated, 3-star demo record"},
+    {"database": "omim", "id": "SYN-OM-01", "title": "Synthetic MYBPC3 | panel annotation exercise 01"},
+    {"database": "gnomad", "id": "SYN-AF-01", "title": "Synthetic MYBPC3 NM_000256.3:c.1504C>T | AF 0.00001"},
+    {"database": "clinvar", "id": "SYN-CV-02", "title": "Synthetic TNNT2 NM_001001430.3:c.304C>T | frequency review pending"},
+    {"database": "omim", "id": "SYN-OM-02", "title": "Synthetic TNNT2 | panel annotation exercise 02"},
+    {"database": "gnomad", "id": "SYN-AF-02", "title": "Synthetic TNNT2 NM_001001430.3:c.304C>T | AF 0.082"},
+    {"database": "clinvar", "id": "SYN-CV-03", "title": "Synthetic BRCA1 | incomplete label c.5266dupC, no variant match asserted"},
+    {"database": "omim", "id": "SYN-OM-03", "title": "Synthetic BRCA1 | nomenclature exercise 03"},
+    {"database": "gnomad", "id": "SYN-AF-03", "title": "Synthetic BRCA1 | AF unavailable pending identifier review"},
+    {"database": "clinvar", "id": "SYN-CV-04", "title": "Synthetic LMNA NM_170707.4:c.1130G>A | VUS, assay request only"},
+    {"database": "omim", "id": "SYN-OM-04", "title": "Synthetic LMNA | panel annotation exercise 04"},
+    {"database": "gnomad", "id": "SYN-AF-04", "title": "Synthetic LMNA NM_170707.4:c.1130G>A | AF not supplied"},
+    {"database": "clinvar", "id": "SYN-CV-05", "title": "Synthetic MYH7 NM_000257.4:c.1208G>A | placeholder, no curated assertion"},
+    {"database": "omim", "id": "SYN-OM-05", "title": "Synthetic MYH7 | metadata only, no supporting evidence"},
+    {"database": "gnomad", "id": "SYN-AF-05", "title": "Synthetic MYH7 NM_000257.4:c.1208G>A | AF not supplied"},
+    {"database": "clinvar", "id": "SYN-CV-06", "title": "Synthetic SCN5A NM_000335.5:c.4868G>A | no classification assigned"},
+    {"database": "omim", "id": "SYN-OM-06", "title": "Synthetic SCN5A | panel annotation exercise 06"},
+    {"database": "gnomad", "id": "SYN-AF-06", "title": "Synthetic SCN5A NM_000335.5:c.4868G>A | AF not supplied"}
+  ]
+}

@@ -1,0 +1,6 @@
+.nospace/
+.tokn/
+.env
+outputs/
+TRIAGE_BOARD_REPORT.md
+*.tmp

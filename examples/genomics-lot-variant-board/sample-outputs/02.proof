@@ -1,0 +1,12 @@
+toknish-proof-v1
+
+claim contract "cohort_deduction_proved" {
+  subject sha256:9af74d0b9aa385e4470cb724feb8fc9627501256b917fb94627eedaeeb918597
+  contract sha256:6a2dce0adfaa415c26ed0067ec0831dd9d93914a6cb68391c70e012f04bc86f0
+  verdict accept
+  root sha256:039812b59a552611e0f3aebcd6cede36e355eb246294d3e263834e1e89d7b3b7
+}
+
+witness eval {
+  json "{\"claim\":\"cohort_deduction_proved\",\"receipt_ids\":[\"sha256:06786d7be6139e45\",\"sha256:d3374eb3c97c1203\",\"sha256:7859e8554077500a\"],\"result\":{\"result\":\"true\"},\"trace\":[\"eligible_syn_g01:proved\",\"excluded_syn_g02:proved\",\"unfolded_signout:proved\"],\"verdict\":\"accept\"}"
+}

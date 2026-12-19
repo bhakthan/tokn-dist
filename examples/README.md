@@ -176,6 +176,7 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 | [local-llamacpp](local-llamacpp/README.md) | Run TOKN against a local GGUF model served by llama.cpp, offline once weights are downloaded | llama.cpp, a GGUF model |
 | [insurance-loss-inspection](insurance-loss-inspection/README.md) | Three local models on one synthetic auto claim: a coding model drives insurance mode, a vision model answers photo damage checks, a decision model triages from a summary | llama.cpp, three GGUF models, tokn v0.3.95+ |
 | [toknish](toknish/README.md) | Auditable worker exchanges, with authentication checked using the run token; a separate compact-answer pilot benchmark | `tokn` on PATH; Ollama/local model or cloud provider |
+| [genomics-lot-variant-board](genomics-lot-variant-board/README.md) | Language of Thought → formal logical reasoning (`tokn lot` / `/lot`) combined with `genomics` domain gates on six synthetic GRCh38 cases: bounded FOL, constructive Modus Tollens, countermodels, epistemic floors, version-space QC tie probe, Fourier–Motzkin `USD`/`x` bounds, tamper check and `.tokn` contracts | none offline (`tokn` v0.3.167+); trial + model provider for optional live runs |
 | [agent-team](agent-team/README.md) | A declarative team (planner, implementer, reviewer) builds a small app | — |
 | [authority-frames](authority-frames/README.md) | When the agent acts, asks or stops: permission, ask-or-act and stuck signals | — |
 | [hands-off-run](hands-off-run/README.md) | A long autonomous run with budgets, checkpoints and a verified finish | — |

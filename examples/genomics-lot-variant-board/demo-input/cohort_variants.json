@@ -1,0 +1,89 @@
+{
+  "cohort_id": "COHORT-SYN-2026",
+  "assembly": "GRCh38",
+  "synthetic": true,
+  "notice": "Fictional research-board fixtures. Coordinates and transcript strings are syntax examples, not asserted biological mappings or clinical evidence.",
+  "units": {
+    "raw_depth_x": "x",
+    "dup_loss_x": "x",
+    "vaf_bps": "basis points",
+    "gnomad_af": "fraction",
+    "wgs_usd": "USD",
+    "sanger_usd": "USD",
+    "analysis_usd": "USD"
+  },
+  "board_rules": {
+    "eligible": "For SYN-G01 and SYN-G02, HGVSValid and ConsentClinical and DepthOK imply EligibleTriage.",
+    "depth_ok": "Raw depth >= 60 x and duplicate loss <= 15 x.",
+    "exclude": "PathogenicTier1 implies not HighPopAF. HighPopAF means synthetic AF > 0.05.",
+    "assay": "InSilicoDamaging implies NeedsFunctionalAssay, not conversely."
+  },
+  "samples": [
+    {
+      "sample_id": "SYN-G01",
+      "gene": "MYBPC3",
+      "chromosome": "chr11",
+      "position": 47342758,
+      "hgvs": "NM_000256.3:c.1504C>T",
+      "tier": 1,
+      "clinvar_id": "SYN-CV-01",
+      "clinvar_stars": 3,
+      "gnomad_af": 0.00001,
+      "raw_depth_x": 68,
+      "dup_loss_x": 12,
+      "vaf_bps": 4800,
+      "mq": 60,
+      "clinical_consent": true,
+      "wgs_usd": 1150,
+      "sanger_usd": 280,
+      "analysis_usd": 180
+    },
+    {
+      "sample_id": "SYN-G02",
+      "gene": "TNNT2",
+      "chromosome": "chr1",
+      "position": 201364345,
+      "hgvs": "NM_001001430.3:c.304C>T",
+      "gnomad_af": 0.082,
+      "clinical_consent": true,
+      "flag": "Synthetic BA1 frequency screen: AF > 5%."
+    },
+    {
+      "sample_id": "SYN-G03",
+      "gene": "BRCA1",
+      "chromosome": "chr17",
+      "position": 43057051,
+      "hgvs": "c.5266dupC",
+      "missing_prefix": "NM_007294.4:",
+      "flag": "Deliberately malformed. Do not repair before parsing."
+    },
+    {
+      "sample_id": "SYN-G04",
+      "gene": "LMNA",
+      "chromosome": "chr1",
+      "position": 156134901,
+      "hgvs": "NM_170707.4:c.1130G>A",
+      "classification": "VUS",
+      "functional_assay_requested": true
+    },
+    {
+      "sample_id": "SYN-G05",
+      "gene": "MYH7",
+      "chromosome": "chr14",
+      "position": 23428993,
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "tier": 4,
+      "evidence": {"claim": "InSilicoDamaging", "source": "in silico only", "class": "INF", "k": 20}
+    },
+    {
+      "sample_id": "SYN-G06",
+      "gene": "SCN5A",
+      "chromosome": "chr3",
+      "position": 38554055,
+      "hgvs": "NM_000335.5:c.4868G>A",
+      "consent": "research_only",
+      "clinical_consent": false,
+      "memo": "not all panel exons reached minimum depth and the cohort report is releasable"
+    }
+  ]
+}

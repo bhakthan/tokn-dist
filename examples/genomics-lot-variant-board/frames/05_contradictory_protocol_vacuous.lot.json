@@ -1,0 +1,15 @@
+{
+  "version": "toknish-lot/1",
+  "id": "contradictory_protocol_vacuous",
+  "chain": "reduce",
+  "problem_nl": "A conflicting protocol cannot certify a sequencing depth bound.",
+  "unit_schema": {"x": "sequencing read depth fold"},
+  "entities": [{"name": "raw_depth_x", "type": {"kind": "int", "unit": "x"}}],
+  "premises": [
+    {"id": "minimum", "formula": {"op": "affine", "affine": {"terms": {"raw_depth_x": 1}, "relation": ">=", "constant": 60, "unit": "x"}}},
+    {"id": "maximum", "formula": {"op": "affine", "affine": {"terms": {"raw_depth_x": 1}, "relation": "<=", "constant": 40, "unit": "x"}}}
+  ],
+  "goals": [
+    {"id": "unsupported_depth", "formula": {"op": "affine", "affine": {"terms": {"raw_depth_x": 1}, "relation": ">=", "constant": 100, "unit": "x"}}}
+  ]
+}

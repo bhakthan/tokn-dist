@@ -1,0 +1,6 @@
+[
+  {"id": "exon-1", "input": [5, 7], "output": [7, 5, 7]},
+  {"id": "exon-2", "input": [12, 18, 24], "output": [24, 12, 18, 24]},
+  {"id": "exon-3", "input": [30, 45, 60], "output": [60, 30, 45, 60]},
+  {"id": "exon-4", "input": [40, 50], "output": [50, 40, 50], "holdout": true}
+]

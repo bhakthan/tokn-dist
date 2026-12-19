@@ -1,0 +1,25 @@
+contract "cohort_deduction_proved" v1 {
+  intent "Synthetic triage only. Receipts attest fixture fields and declared rules, not clinical validity or authorization."
+  schema "cohort_deduction_proved"
+
+  inputs {
+    HGVSValid_SYN_G01: bool about "LoT atom HGVSValid(SYN_G01)"
+    ConsentClinical_SYN_G01: bool about "LoT atom ConsentClinical(SYN_G01)"
+    Tier1Curated_SYN_G01: bool about "LoT atom Tier1Curated(SYN_G01)"
+    DepthOK_SYN_G01: bool about "LoT atom DepthOK(SYN_G01)"
+    PathogenicTier1_SYN_G02: bool about "LoT atom PathogenicTier1(SYN_G02)"
+    HighPopAF_SYN_G02: bool about "LoT atom HighPopAF(SYN_G02)"
+    EligibleTriage_SYN_G01: bool about "LoT atom EligibleTriage(SYN_G01)"
+    ClinicalSignOutReady: bool about "LoT atom ClinicalSignOutReady"
+    HGVSValid_SYN_G02: bool about "LoT atom HGVSValid(SYN_G02)"
+    ConsentClinical_SYN_G02: bool about "LoT atom ConsentClinical(SYN_G02)"
+    DepthOK_SYN_G02: bool about "LoT atom DepthOK(SYN_G02)"
+    EligibleTriage_SYN_G02: bool about "LoT atom EligibleTriage(SYN_G02)"
+  }
+
+  requires HGVSValid_SYN_G01 and ConsentClinical_SYN_G01 and Tier1Curated_SYN_G01 and DepthOK_SYN_G01 and (not (HGVSValid_SYN_G01 and ConsentClinical_SYN_G01 and DepthOK_SYN_G01) or EligibleTriage_SYN_G01) and (not (HGVSValid_SYN_G02 and ConsentClinical_SYN_G02 and DepthOK_SYN_G02) or EligibleTriage_SYN_G02) and (not PathogenicTier1_SYN_G02 or not HighPopAF_SYN_G02) and HighPopAF_SYN_G02
+
+  ensures checked EligibleTriage_SYN_G01 and not PathogenicTier1_SYN_G02 and HGVSValid_SYN_G01 and ConsentClinical_SYN_G01 and Tier1Curated_SYN_G01
+
+  on_unknown hold
+}

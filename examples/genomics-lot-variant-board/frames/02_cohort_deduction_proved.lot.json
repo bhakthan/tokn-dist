@@ -1,0 +1,232 @@
+{
+  "version": "toknish-lot/1",
+  "id": "cohort_deduction_proved",
+  "chain": "reduce",
+  "problem_nl": "Synthetic triage only. Receipts attest fixture fields and declared rules, not clinical validity or authorization.",
+  "definitions": {
+    "ClinicalSignOutReady": {
+      "op": "and",
+      "args": [
+        {"op": "atom", "atom": {"pred": "HGVSValid", "args": ["SYN_G01"]}},
+        {"op": "atom", "atom": {"pred": "ConsentClinical", "args": ["SYN_G01"]}},
+        {"op": "atom", "atom": {"pred": "Tier1Curated", "args": ["SYN_G01"]}}
+      ]
+    }
+  },
+  "premises": [
+    {
+      "id": "hgvs_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "HGVSValid", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:31c7199de09b0644"
+    },
+    {
+      "id": "consent_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "ConsentClinical", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:368515527291b73b"
+    },
+    {
+      "id": "curated_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "Tier1Curated", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:af8913d89d988c9b"
+    },
+    {
+      "id": "depth_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "DepthOK", "args": ["SYN_G01"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:eed0f777aa98b563"
+    },
+    {
+      "id": "triage_rule",
+      "formula": {
+        "op": "forall",
+        "var": "s",
+        "domain": "ClinicalPanel",
+        "args": [
+          {
+            "op": "implies",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {"op": "atom", "atom": {"pred": "HGVSValid", "args": ["s"]}},
+                  {"op": "atom", "atom": {"pred": "ConsentClinical", "args": ["s"]}},
+                  {"op": "atom", "atom": {"pred": "DepthOK", "args": ["s"]}}
+                ]
+              },
+              {"op": "atom", "atom": {"pred": "EligibleTriage", "args": ["s"]}}
+            ]
+          }
+        ]
+      },
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:561f2e44948f3706"
+    },
+    {
+      "id": "exclusion_rule",
+      "formula": {
+        "op": "implies",
+        "args": [
+          {"op": "atom", "atom": {"pred": "PathogenicTier1", "args": ["SYN_G02"]}},
+          {"op": "not", "args": [{"op": "atom", "atom": {"pred": "HighPopAF", "args": ["SYN_G02"]}}]}
+        ]
+      },
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:eea13a3d806efad4"
+    },
+    {
+      "id": "high_af_syn_g02",
+      "formula": {"op": "atom", "atom": {"pred": "HighPopAF", "args": ["SYN_G02"]}},
+      "class": "OBS",
+      "k": 30,
+      "source": "demo-input/cohort_variants.json",
+      "receipt_id": "sha256:45c3886725847866"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "sha256:31c7199de09b0644",
+      "subject": "SYN_G01",
+      "predicate": "HGVSValid",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "genomics-coord-hgvs/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0/hgvs",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:368515527291b73b",
+      "subject": "SYN_G01",
+      "predicate": "ConsentClinical",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0/clinical_consent",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:af8913d89d988c9b",
+      "subject": "SYN_G01",
+      "predicate": "Tier1Curated",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0/clinvar_stars",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:eed0f777aa98b563",
+      "subject": "SYN_G01",
+      "predicate": "DepthOK",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/0",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:561f2e44948f3706",
+      "subject": "ClinicalPanel",
+      "predicate": "EligibilityRuleDeclared",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/board_rules/eligible",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:eea13a3d806efad4",
+      "subject": "ClinicalPanel",
+      "predicate": "ExclusionRuleDeclared",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/board_rules/exclude",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    },
+    {
+      "id": "sha256:45c3886725847866",
+      "subject": "SYN_G02",
+      "predicate": "HighPopAF",
+      "value": {"kind": "bool", "bool": true},
+      "class": "OBS",
+      "k": 30,
+      "issuer": "synthetic-board-fixture",
+      "extractor_id": "synthetic-board/1",
+      "extractor_version": "1.0.0",
+      "source_digest": "sha256:5ca2eefd4686b25455d3845f1096584c6bf7b269e5c2f1ba13173dd8738cad18",
+      "field_path": "/samples/1/gnomad_af",
+      "resolved": true,
+      "policy_version": "synthetic-board/1"
+    }
+  ],
+  "domains": {"ClinicalPanel": ["SYN_G01", "SYN_G02"]},
+  "unfold": ["ClinicalSignOutReady"],
+  "goals": [
+    {
+      "id": "eligible_syn_g01",
+      "formula": {"op": "atom", "atom": {"pred": "EligibleTriage", "args": ["SYN_G01"]}},
+      "required_class": "OBS",
+      "min_k": 28
+    },
+    {
+      "id": "excluded_syn_g02",
+      "formula": {
+        "op": "not",
+        "args": [{"op": "atom", "atom": {"pred": "PathogenicTier1", "args": ["SYN_G02"]}}]
+      },
+      "required_class": "OBS",
+      "min_k": 28
+    },
+    {
+      "id": "unfolded_signout",
+      "formula": {"op": "atom", "atom": {"pred": "ClinicalSignOutReady"}},
+      "required_class": "OBS",
+      "min_k": 28
+    }
+  ]
+}

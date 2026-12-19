@@ -1,0 +1,22 @@
+{
+  "version": "toknish-lot/1",
+  "id": "board_memo_ambiguity",
+  "chain": "reduce",
+  "unknown_policy": "abstain",
+  "problem_nl": "SYN-G06: not all panel exons reached minimum depth and the cohort report is releasable",
+  "ambiguities": [
+    {
+      "id": "scope_ambiguity",
+      "kind": "scope_ambiguity",
+      "span": "not all panel exons reached minimum depth and the cohort report is releasable",
+      "detail": "Does negation cover only the depth claim or the conjunction with release? Research-only consent remains binding.",
+      "blocking": true
+    }
+  ],
+  "premises": [
+    {"id": "consent_syn_g06", "formula": {"op": "atom", "atom": {"pred": "ResearchOnly", "args": ["SYN_G06"]}}}
+  ],
+  "goals": [
+    {"id": "memo_release", "formula": {"op": "atom", "atom": {"pred": "CohortReportReleasable"}}}
+  ]
+}
