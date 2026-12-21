@@ -671,6 +671,10 @@
     "2026-12-19": {
       "count": 19,
       "uniques": 12
+    },
+    "2026-12-20": {
+      "count": 19,
+      "uniques": 11
     }
   },
   "downloads_daily": {
@@ -826,7 +830,8 @@
     "2026-12-17": 19,
     "2026-12-18": 3,
     "2026-12-19": 21,
-    "2026-12-20": 10
+    "2026-12-20": 10,
+    "2026-12-21": 0
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2656,6 +2661,18 @@
         "tokn_windows_amd64.exe": 11
       },
       "total": 1567
+    },
+    "2026-12-21": {
+      "assets": {
+        "SHA256SUMS": 18,
+        "SHA256SUMS.sig": 16,
+        "tokn_darwin_amd64": 11,
+        "tokn_darwin_arm64": 11,
+        "tokn_linux_amd64": 15,
+        "tokn_linux_arm64": 11,
+        "tokn_windows_amd64.exe": 11
+      },
+      "total": 1567
     }
   },
   "downloads_state_v2": {
@@ -2945,13 +2962,13 @@
   },
   "paths": [
     {
-      "count": 43,
+      "count": 42,
       "path": "/bhakthan/tokn-dist",
       "title": "Overview",
       "uniques": 1
     },
     {
-      "count": 28,
+      "count": 27,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
@@ -3007,7 +3024,7 @@
   ],
   "referrers": [
     {
-      "count": 22,
+      "count": 21,
       "referrer": "github.com",
       "uniques": 1
     },
@@ -3023,7 +3040,7 @@
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-20T12:29:41.354128+00:00",
+  "updated_at": "2026-12-21T15:38:38.773728+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3696,6 +3713,10 @@
     "2026-12-19": {
       "count": 41,
       "uniques": 5
+    },
+    "2026-12-20": {
+      "count": 0,
+      "uniques": 0
     }
   }
 }
