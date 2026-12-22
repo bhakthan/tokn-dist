@@ -675,6 +675,10 @@
     "2026-12-20": {
       "count": 19,
       "uniques": 11
+    },
+    "2026-12-21": {
+      "count": 14,
+      "uniques": 10
     }
   },
   "downloads_daily": {
@@ -831,7 +835,8 @@
     "2026-12-18": 3,
     "2026-12-19": 21,
     "2026-12-20": 10,
-    "2026-12-21": 0
+    "2026-12-21": 0,
+    "2026-12-22": 0
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2673,6 +2678,18 @@
         "tokn_windows_amd64.exe": 11
       },
       "total": 1567
+    },
+    "2026-12-22": {
+      "assets": {
+        "SHA256SUMS": 18,
+        "SHA256SUMS.sig": 16,
+        "tokn_darwin_amd64": 11,
+        "tokn_darwin_arm64": 11,
+        "tokn_linux_amd64": 15,
+        "tokn_linux_arm64": 11,
+        "tokn_windows_amd64.exe": 11
+      },
+      "total": 1567
     }
   },
   "downloads_state_v2": {
@@ -2962,19 +2979,19 @@
   },
   "paths": [
     {
-      "count": 42,
+      "count": 38,
       "path": "/bhakthan/tokn-dist",
       "title": "Overview",
       "uniques": 1
     },
     {
-      "count": 27,
+      "count": 23,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
     },
     {
-      "count": 10,
+      "count": 9,
       "path": "/bhakthan/tokn-dist/tree/main",
       "title": "/tree/main",
       "uniques": 1
@@ -2992,12 +3009,6 @@
       "uniques": 2
     },
     {
-      "count": 6,
-      "path": "/bhakthan/tokn-dist/actions",
-      "title": "/actions",
-      "uniques": 1
-    },
-    {
       "count": 5,
       "path": "/bhakthan/tokn-dist/blob/main/examples/postgresql-auto-ontology/README.md",
       "title": "/blob/main/examples/postgresql-auto-ontology/README.md",
@@ -3005,14 +3016,8 @@
     },
     {
       "count": 5,
-      "path": "/bhakthan/tokn-dist/releases/tag/v0.3.152",
-      "title": "/releases/tag/v0.3.152",
-      "uniques": 1
-    },
-    {
-      "count": 5,
-      "path": "/bhakthan/tokn-dist/tree/main/examples/connectomics",
-      "title": "/tree/main/examples/connectomics",
+      "path": "/bhakthan/tokn-dist/actions",
+      "title": "/actions",
       "uniques": 1
     },
     {
@@ -3020,11 +3025,23 @@
       "path": "/bhakthan/tokn-dist/tree/main/examples/genomics-lot-variant-board",
       "title": "/tree/main/examples/genomics-lot-variant-board",
       "uniques": 1
+    },
+    {
+      "count": 4,
+      "path": "/bhakthan/tokn-dist/releases/tag/v0.3.155",
+      "title": "/releases/tag/v0.3.155",
+      "uniques": 2
+    },
+    {
+      "count": 4,
+      "path": "/bhakthan/tokn-dist/actions/runs/48132881438",
+      "title": "/actions/runs/48132881438",
+      "uniques": 1
     }
   ],
   "referrers": [
     {
-      "count": 21,
+      "count": 19,
       "referrer": "github.com",
       "uniques": 1
     },
@@ -3040,7 +3057,7 @@
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-21T15:38:38.773728+00:00",
+  "updated_at": "2026-12-22T14:13:36.422560+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3715,6 +3732,10 @@
       "uniques": 5
     },
     "2026-12-20": {
+      "count": 0,
+      "uniques": 0
+    },
+    "2026-12-21": {
       "count": 0,
       "uniques": 0
     }
