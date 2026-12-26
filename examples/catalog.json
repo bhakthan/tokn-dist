@@ -3111,6 +3111,26 @@
         "structural-biology",
         "biomolecular-modeling"
       ]
+    },
+    {
+      "id": "enterprise-data-analytics",
+      "url": "enterprise-data-analytics/README.md",
+      "family": "data",
+      "level": "worked-guided",
+      "tier": "community",
+      "requires": [
+        "tokn"
+      ],
+      "model": "optional",
+      "remote_calls": "none",
+      "writes": "scratch work/ (state.json, SHA-256 CSV artifacts, crsi ledger)",
+      "minimum_version": "0.3.173",
+      "last_verified": "2026-12-26",
+      "evidence_kind": "4 real CSV SQL queries (Mar 10 GAAP=96000, North/Enterprise=62000), DELETE & SSRF blocks, 4/4 CSV SHA-256 lineage verification & reassessment, Self-Judge fail/pass/tamper verdicts, and finrisk governed RSI",
+      "next": [
+        "ossie-semantic-interchange",
+        "continual-rsi"
+      ]
     }
   ]
 }

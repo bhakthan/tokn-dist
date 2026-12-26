@@ -1,0 +1,3 @@
+event_id,event_name,event_date,target_region,target_segment,notes
+EVT-20260307-RENEWAL,Mar 7 Enterprise Renewal Batch,2026-03-07,North,Enterprise,Annual contract invoicing batch (no order_id foreign key recorded in this table)
+EVT-20260309-WEBINAR,Q1 Regional Product Showcase,2026-03-09,West,MidMarket,Marketing outreach session

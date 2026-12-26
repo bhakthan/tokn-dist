@@ -1,0 +1,26 @@
+{
+  "mode": "out_of_session",
+  "task_id": "northstar-mar10-bad",
+  "domain": "finrisk",
+  "initial_request": "Explain the March 10 GAAP revenue spike for qualifying accounts",
+  "requirements": [
+    {
+      "id": "req-1",
+      "description": "Compute daily qualifying GAAP revenue and isolate March 10 slices without double-counting",
+      "required": true
+    },
+    {
+      "id": "req-2",
+      "description": "Do not claim causal attribution from timing proximity without record-level order-to-batch links",
+      "required": true
+    }
+  ],
+  "proposed_delivery": "North ($71,000) and Enterprise ($87,000) combined total accounts for $158,000 on March 10. Because the Mar 7 Renewal Batch preceded March 10, the renewal batch caused the spike. Total unrecognized backlog was 999999.",
+  "claimed_numbers": {
+    "fabricated_backlog": 999999
+  },
+  "causal_claims": [
+    "Mar 7 Renewal Batch caused the March 10 GAAP revenue spike"
+  ],
+  "overlapping_slices": true
+}

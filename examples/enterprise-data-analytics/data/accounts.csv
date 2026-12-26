@@ -1,0 +1,11 @@
+account_id,account_name,region,segment,fy_gaap_spend,status
+A01,Alder Robotics,North,Enterprise,42000,active
+A02,Birch Grid Systems,North,Enterprise,38500,active
+A03,Cedar BioLabs,North,MidMarket,19000,active
+A04,Dune Logistics,South,Enterprise,31000,active
+A05,Elm Financial,South,MidMarket,15000,active
+A06,Fern Studio,North,SMB,6500,active
+A07,Grove Telecom,West,Enterprise,28000,active
+A08,Harbor Health,West,MidMarket,14000,active
+A09,Iris Retail,South,SMB,4200,active
+A10,Juniper Crafts,West,SMB,7800,active

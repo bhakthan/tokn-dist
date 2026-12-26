@@ -1,0 +1,30 @@
+{
+  "mode": "out_of_session",
+  "task_id": "northstar-mar10-good",
+  "domain": "finrisk",
+  "initial_request": "Explain the March 10 GAAP revenue spike for qualifying accounts",
+  "requirements": [
+    {
+      "id": "req-1",
+      "description": "Compute daily qualifying GAAP revenue and isolate March 10 non-overlapping region x segment slices",
+      "required": true
+    },
+    {
+      "id": "req-2",
+      "description": "Bound attribution honestly where order-to-event foreign keys are absent",
+      "required": true
+    }
+  ],
+  "proposed_delivery": "Across 7 qualifying active accounts (fy_gaap_spend >= 10000), daily GAAP revenue rose from 27000 (2026-03-08) and 25000 (2026-03-09) to 96000 on 2026-03-10 before returning to 19000 on 2026-03-11. On 2026-03-10, mutually exclusive region x segment cells are North/Enterprise = 62000 (2 orders), South/Enterprise = 14000, West/Enterprise = 11000, and North/MidMarket = 9000 (total = 96000; North and Enterprise overlap by 62000 so marginal slices are not added). The Mar 7 Renewal Batch occurred 3 days prior, but renewal_events.csv contains no order_id link, so causal attribution remains unconfirmed.",
+  "claimed_numbers": {
+    "mar08_gaap_revenue": 27000,
+    "mar09_gaap_revenue": 25000,
+    "mar10_gaap_revenue": 96000,
+    "mar11_gaap_revenue": 19000,
+    "mar10_north_enterprise": 62000,
+    "mar10_south_enterprise": 14000,
+    "mar10_west_enterprise": 11000,
+    "mar10_north_midmarket": 9000
+  },
+  "overlapping_slices": false
+}

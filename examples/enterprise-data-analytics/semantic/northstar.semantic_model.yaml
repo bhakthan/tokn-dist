@@ -1,0 +1,64 @@
+version: "0.3.0.dev0"
+name: "northstar_revenue"
+description: "Synthetic Northstar Cloud Ops enterprise GAAP revenue semantic model"
+datasets:
+  - name: "accounts"
+    source:
+      kind: "table"
+      identifier: ["accounts"]
+    primary_key: ["account_id"]
+    description: "Enterprise account roster with fiscal-year GAAP spend eligibility"
+    fields:
+      - name: "account_id"
+        expression: { sql: "account_id" }
+        datatype: "String"
+      - name: "account_name"
+        expression: { sql: "account_name" }
+        datatype: "String"
+      - name: "region"
+        expression: { sql: "region" }
+        datatype: "String"
+      - name: "segment"
+        expression: { sql: "segment" }
+        datatype: "String"
+      - name: "fy_gaap_spend"
+        expression: { sql: "fy_gaap_spend" }
+        datatype: "Decimal"
+      - name: "status"
+        expression: { sql: "status" }
+        datatype: "String"
+  - name: "orders"
+    source:
+      kind: "table"
+      identifier: ["orders"]
+    primary_key: ["order_id"]
+    description: "Daily recognized order ledger"
+    fields:
+      - name: "order_id"
+        expression: { sql: "order_id" }
+        datatype: "String"
+      - name: "account_id"
+        expression: { sql: "account_id" }
+        datatype: "String"
+      - name: "order_date"
+        expression: { sql: "order_date" }
+        datatype: "Date"
+      - name: "amount"
+        expression: { sql: "amount" }
+        datatype: "Decimal"
+      - name: "currency"
+        expression: { sql: "currency" }
+        datatype: "String"
+    metrics:
+      - name: "gaap_revenue"
+        display_name: "GAAP Revenue"
+        description: "Recognized daily GAAP revenue for qualifying accounts (fy_gaap_spend >= 10000)"
+        expression: { sql: "SUM(amount)" }
+        datatype: "Decimal"
+relationships:
+  - name: "orders_to_accounts"
+    from: "orders"
+    to: "accounts"
+    from_columns: ["account_id"]
+    to_columns: ["account_id"]
+    cardinality: "ManyToOne"
