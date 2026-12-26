@@ -30,6 +30,8 @@ enterprise-data-analytics/
 ├── audits/
 │   ├── audit_fail.json               # Overlapping-slice additive fallacy + timing-only causal leap + fake figure
 │   └── audit_pass.json               # Exact CSV-traced figures + bounded non-causal attribution
+├── prompts/
+│   └── live_lineage_prompt.md        # Copy-pasteable --mode dataanalytics prompt wiring rule_keys + parent_ids
 ├── skills/
 │   ├── cohort-check.md               # Clean procedural workflow skill (no SQL/table leakage)
 │   └── leaky-skill.md                # Hardcoded SQL & physical table prefix (rejected by boundary lint)
@@ -131,13 +133,31 @@ tokn data-analytics exec --source csv:data --sql-file queries/04_blocked_mutatio
 
 ```sh
 tokn data-analytics lineage verify --artifacts work/artifacts
-tokn data-analytics lineage reassess rule:valid_account --kind rule --artifacts work/artifacts
+tokn data-analytics lineage reassess rule:valid_account --kind rule --artifacts work/artifacts --json
 ```
 
 `lineage verify` recomputes SHA-256 across all 4 materialized CSVs.
-`lineage reassess` walks the DAG and reports that changing `rule:valid_account`
-invalidates **exactly** `cohort_valid_accounts -> daily_gaap_revenue -> march10_slices`
-in topological recompute order while keeping `renewal_events_ref` valid.
+`lineage reassess` walks the `LineageDAG` (`rule_keys` + `parent_ids`):
+
+| Artifact label | `rule_keys` | `parent_ids` | Status when `rule:valid_account` changes |
+|---|---|---|---|
+| `cohort_valid_accounts` | `["rule:valid_account"]` | *(root)* | **Stale (1st to recompute)** |
+| `daily_gaap_revenue` | *(inherited)* | `cohort_valid_accounts` | **Stale (2nd to recompute)** |
+| `march10_slices` | *(inherited)* | `daily_gaap_revenue` | **Stale (3rd to recompute)** |
+| `renewal_events_ref` | *(none)* | *(independent)* | **Valid (reused without recomputing)** |
+
+Expected JSON shape from `lineage reassess`:
+
+```json
+{
+  "trigger_id": "rule:valid_account",
+  "trigger_kind": "rule",
+  "stale_artifacts": ["<cohort_id>", "<daily_id>", "<march10_slices_id>"],
+  "valid_artifacts": ["<renewal_events_ref_id>"],
+  "recompute_order": ["<cohort_id>", "<daily_id>", "<march10_slices_id>"],
+  "reason": "upstream dependency changed"
+}
+```
 
 ## Step 6 — Run the independent read-only Self-Judge (fail, pass, and tamper check)
 
@@ -198,15 +218,31 @@ python verify.py
 Pass `--tokn /path/to/tokn` to test a specific binary or `--keep-work` to
 inspect the materialized CSV artifacts and sidecars afterward.
 
-## Step 9 — Optional live agent session (`--mode dataanalytics`)
+## Step 9 — Optional live agent session (`--mode dataanalytics`) with wired lineage
 
-With any configured model provider (including airgapped Ollama/GGUF; see
-`.env.example`), run the same investigation conversationally through the 8
+With any configured model provider (including airgapped Ollama/GGUF or hosted
+open-weights models; see `.env.example`), run the exact prompt in
+[prompts/live_lineage_prompt.md](prompts/live_lineage_prompt.md) through the 8
 `databridge_*` tools and L0–L3 hierarchical skills:
 
 ```sh
-tokn agent-run --mode dataanalytics "Load semantic/ into DataBridge, publish it, query data/ CSVs for the March 10 qualifying GAAP revenue spike, run databridge_self_judge before answering, and report non-overlapping region x segment totals."
+tokn agent-run --mode dataanalytics --token-budget 1000000 --max-steps 16 "$(cat prompts/live_lineage_prompt.md)"
 ```
+
+PowerShell:
+
+```powershell
+tokn agent-run --mode dataanalytics --token-budget 1000000 --max-steps 16 (Get-Content -Raw prompts/live_lineage_prompt.md)
+```
+
+Expected tool sequence and observed live receipt (verified against TOKN
+`v0.3.173`, 7 steps, 8 tool calls, 0 errors):
+
+1. `databridge_load_ossie` (`path: "semantic"`, `publish: true`) → `revision: 1`, 4 concepts, 1 metric (`gaap_revenue`), 119 RDF quads.
+2. `databridge_resolve_intent` → `task_family: "anomaly_diagnosis"`, `metric_status: "hit"`, L0–L3 plan (`data-intent-router` → `analysis-plan-builder` → `anomaly-diagnosis`, `bi-metric-analysis` → `attribution-guard`, `cohort-verification`, `grain-normalization` → `analytics-runtime-guide`).
+3. `databridge_execute_read` (×4) → materializes SHA-256 CSV artifacts wiring `rule_keys: ["rule:valid_account"]` on `cohort_valid_accounts` and chaining `parent_ids` (`cohort_valid_accounts` → `daily_gaap_revenue` → `march10_slices`), leaving `renewal_events_ref` independent.
+4. `databridge_lineage_reassess` (`trigger_id: "rule:valid_account"`, `trigger_kind: "rule"`) → `recompute_order: [cohort_valid_accounts, daily_gaap_revenue, march10_slices]` and `valid_artifacts: [renewal_events_ref]`.
+5. `databridge_self_judge` (`mode: "out_of_session"`) → verifies all 4 CSV SHA-256 hashes and 18 direct CSV `claimed_numbers`, returning `passed: true`, `score: 1`, `confidence_level: "high"`, `req-1: met`, `req-2: met`.
 
 Clean up `work/` when finished; `.gitignore` already excludes `.nospace/`,
 `.tokn/`, and `work/`.
