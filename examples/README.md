@@ -148,6 +148,7 @@ level, model, network and writes, is in [catalog.json](catalog.json).
 | [air-quality](air-quality/README.md) | Air-quality model evaluation gates (MFB/MFE/NMB/R²) on synthetic modelled vs observed data | trial |
 | [quantum-experiment](quantum-experiment/README.md) | Error-budget, tier-labelling, ZNE and NISQ/FT gates on synthetic device specs | trial |
 | [structural-biology](structural-biology/README.md) | The FSC-0.143 resolution gate and AlphaFold3 governance on a synthetic cryo-EM summary | trial |
+| [via-align](via-align/README.md) | Fast DALI-style 3D protein search & AlphaFold2/AF3 confidence triage (`1MBO` vs `1ASH` + 2-domain AF3 PAE demo + usage/process infographics; Anthropic PBC Apache-2.0) | none offline; Linux/WSL2/Docker + `mkdssp >= 4.3` for full C++ search |
 | [robotics-twin](robotics-twin/README.md) | Robotics and digital-twin safety gates on a synthetic mission spec | trial |
 | [pharma-phase3](pharma-phase3/README.md) | An end-to-end Phase 3 analysis package with an endpoint-provenance check, all fictional | — |
 | [diligence-pack](diligence-pack/README.md) | An end-to-end diligence pack on a fictional company, with every figure traced to evidence | — |

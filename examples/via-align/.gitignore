@@ -1,0 +1,8 @@
+# TOKN runtime / session state — never commit to public examples
+.nospace/
+.tokn/
+.env
+work/
+superposed/
+out/
+*.tmp

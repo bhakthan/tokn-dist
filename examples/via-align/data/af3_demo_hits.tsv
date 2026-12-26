@@ -1,0 +1,4 @@
+query	target	score	z	aligned	rmsd	identity	query_length	target_length	query_start	query_end	target_start	target_end	blocks	score_plus_z	cover
+af3_two_domain_demo	ref_domain1_homolog	16.40000	10.80	36	1.42	27.8	80	40	3	38	2	37	3-2:36	27.20000	45.0
+af3_two_domain_demo	cross_linker_candidate	9.50000	7.10	60	3.85	18.3	80	80	21	80	1	60	21-1:60	16.60000	75.0
+af3_two_domain_demo	weak_helical_lead	3.20000	3.60	32	4.40	12.5	80	95	45	76	10	41	45-10:32	6.80000	33.7
