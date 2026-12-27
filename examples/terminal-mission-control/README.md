@@ -154,7 +154,10 @@ Key bindings you can try right away:
 | `Ctrl+X g` | Cycle TopBar density (`auto` / `full` / `compact` / `off`) |
 | `Ctrl+X o` | Open the most recent URL in your default browser (`/open-link`) |
 | `Ctrl+X v` | Check voice prerequisites / toggle dictation (`/voice`) |
-| `Ctrl+Q` | Queue a follow-up prompt while a turn is running |
+| `Ctrl+Q` | Queue a follow-up prompt (or active proactive next-steering suggestion) |
+| `Enter` *(empty prompt or running)* | Continue immediately with the proactive next-steering suggestion |
+| `Tab` *(empty prompt)* | Stage the proactive next-steering suggestion into the edit buffer |
+| `Esc` / `Alt+D` *(prompt)* · `Ctrl+D` *(running)* | Dismiss the proactive next-steering suggestion (`/suggest off` to disable) |
 | `Ctrl+R` | Reverse-search prompt history |
 | `Ctrl+L` | Clear viewport and repaint the pinned TopBar |
 | `Shift+Tab` | Cycle permission posture (`default` / `accept_edits` / `plan` / `autopilot`) |
@@ -167,6 +170,7 @@ Key bindings you can try right away:
 
 Productivity slash commands available in the REPL:
 
+- `/suggest [status|on|off|refresh|accept|queue|dismiss]` — manage proactive mid-run & post-turn next-steering suggestions (powered by your configured cloud or air-gap local model with zero-token deterministic fallback)
 - `/worktree new feat-ui`, `/worktree list` — isolate parallel edits in git worktrees
 - `/every 5m run tests`, `/after 5m check build` — recurring & one-shot prompt schedules
 - `/search <query>` — search the live conversation timeline
