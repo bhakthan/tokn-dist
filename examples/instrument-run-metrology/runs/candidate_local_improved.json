@@ -1,0 +1,212 @@
+{
+  "domain": "geospatial",
+  "posture": "certified",
+  "corridor": {
+    "active_domain": "geospatial",
+    "visited_domains": [
+      "geospatial"
+    ],
+    "effective_cap": 0.9,
+    "cap_set": true,
+    "cap_source": "geospatial-epsg3035-projected",
+    "sovereignty_floor": 3,
+    "region_floor": "DE",
+    "region_floors": [
+      "DE"
+    ]
+  },
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T10:05:00Z",
+      "session_id": "nordgrid-ci-cand-a-01",
+      "mode": "domain",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "NordGrid Spatial Ops: reproject corridor parcels to ETRS89-LAEA (EPSG:3035) and verify planar distortion tolerance before buffering.",
+      "answer_excerpt": "Reprojected all 142 corridor segments from EPSG:3857 to EPSG:3035 (ETRS89-LAEA) and verified area/perimeter conservation within 0.02% tolerance.",
+      "verification": "3 empirical proofs verified; CRS gate satisfied via EPSG:3035 reprojection",
+      "lifecycle": {
+        "domain": "geospatial",
+        "states": [
+          { "name": "AOI_DEFINITION", "status": "done" },
+          { "name": "DATA_DISCOVERY", "status": "done" },
+          { "name": "ACQUISITION", "status": "done" },
+          { "name": "PREPROCESSING", "status": "done" },
+          { "name": "QUALITY_CHECK", "status": "done", "gate_name": "QUALITY_CHECK" },
+          { "name": "ANALYSIS", "status": "current" },
+          { "name": "VALIDATION", "status": "pending" },
+          { "name": "ACCURACY_ASSESSMENT", "status": "pending" },
+          { "name": "VISUALIZATION", "status": "pending" },
+          { "name": "REPORTING", "status": "pending" }
+        ]
+      },
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L1",
+        "confidence_cap": 0.9,
+        "cap_source": "geospatial-epsg3035-projected",
+        "verified_count": 3,
+        "unverified_count": 0,
+        "grounded_ratio": 1.0,
+        "grounded_measured": true,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 3,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 1,
+          "kind": "gate",
+          "outcome": "verified",
+          "label": "verify_airgap_de_loopback",
+          "detail": "Confirmed air-gapped loopback inference on ollama (DE local_only=true)",
+          "step": 1,
+          "time": "2026-12-20T10:05:01Z"
+        },
+        {
+          "seq": 2,
+          "kind": "tool",
+          "outcome": "verified",
+          "label": "reproject_corridor_epsg3035",
+          "detail": "Transformed 142 corridor features from EPSG:3857 to EPSG:3035 (ETRS89-LAEA)",
+          "step": 2,
+          "time": "2026-12-20T10:05:02Z"
+        },
+        {
+          "seq": 3,
+          "kind": "measurement",
+          "outcome": "verified",
+          "label": "validate_equal_area_jacobian",
+          "detail": "Max planar area error 0.018% vs 0.10% equal-area threshold",
+          "step": 3,
+          "time": "2026-12-20T10:05:03Z"
+        }
+      ],
+      "economy": {
+        "steps": 3,
+        "tokens_used": 4600,
+        "cache_hit_pct": 64.0,
+        "context_percent": 14.0,
+        "cost_usd": 0.0,
+        "duration_ms": 1950,
+        "model": "qwen3-32b-q4_k_m",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 100.0,
+          "transport": 20.0,
+          "inference": 1260.0,
+          "dispatch": 65.0,
+          "execute": 435.0,
+          "feedback": 70.0
+        }
+      },
+      "ledger_head_hash": "sha256:1b72e409d3fa8821c074a3be91f56d2c80e1b3794a2d5581f09c3b647e123301"
+    },
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 2,
+      "timestamp": "2026-12-20T10:05:10Z",
+      "session_id": "nordgrid-ci-cand-a-01",
+      "mode": "domain",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "Compute 60m ROW corridor buffer areas and substation setback compliance in EPSG:3035.",
+      "answer_excerpt": "Completed EPSG:3035 equal-area corridor buffering and setback verification across 142 segments and 19 parcel intersections with full topology audit.",
+      "verification": "6 cumulative empirical proofs verified; CRS gate resolved cleanly",
+      "lifecycle": {
+        "domain": "geospatial",
+        "states": [
+          { "name": "AOI_DEFINITION", "status": "done" },
+          { "name": "DATA_DISCOVERY", "status": "done" },
+          { "name": "ACQUISITION", "status": "done" },
+          { "name": "PREPROCESSING", "status": "done" },
+          { "name": "QUALITY_CHECK", "status": "done", "gate_name": "QUALITY_CHECK" },
+          { "name": "ANALYSIS", "status": "done" },
+          { "name": "VALIDATION", "status": "done", "gate_name": "VALIDATION" },
+          { "name": "ACCURACY_ASSESSMENT", "status": "done" },
+          { "name": "VISUALIZATION", "status": "done" },
+          { "name": "REPORTING", "status": "current" }
+        ]
+      },
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L1",
+        "confidence_cap": 0.9,
+        "cap_source": "geospatial-epsg3035-projected",
+        "verified_count": 3,
+        "unverified_count": 0,
+        "grounded_ratio": 1.0,
+        "grounded_measured": true,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 3,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 4,
+          "kind": "tool",
+          "outcome": "verified",
+          "label": "geo_buffer_area_epsg3035",
+          "detail": "Computed 14.210 km^2 corridor footprint (60m ROW) in EPSG:3035",
+          "step": 4,
+          "time": "2026-12-20T10:05:11Z"
+        },
+        {
+          "seq": 5,
+          "kind": "verification",
+          "outcome": "verified",
+          "label": "topology_validity_check",
+          "detail": "0 self-intersections and 0 invalid rings across buffered polygons",
+          "step": 5,
+          "time": "2026-12-20T10:05:12Z"
+        },
+        {
+          "seq": 6,
+          "kind": "measurement",
+          "outcome": "verified",
+          "label": "substation_setback_audit",
+          "detail": "Cross-checked 19 parcel intersections against 60m setback table",
+          "step": 6,
+          "time": "2026-12-20T10:05:13Z"
+        }
+      ],
+      "economy": {
+        "steps": 3,
+        "tokens_used": 5200,
+        "cache_hit_pct": 72.0,
+        "context_percent": 21.0,
+        "cost_usd": 0.0,
+        "duration_ms": 2150,
+        "model": "qwen3-32b-q4_k_m",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 110.0,
+          "transport": 20.0,
+          "inference": 1420.0,
+          "dispatch": 75.0,
+          "execute": 455.0,
+          "feedback": 70.0
+        }
+      },
+      "ledger_head_hash": "sha256:6e83d10f94cb72a0551d8e3f9a04c271b5d68a109e24c7f813a60e55b2093302"
+    }
+  ]
+}

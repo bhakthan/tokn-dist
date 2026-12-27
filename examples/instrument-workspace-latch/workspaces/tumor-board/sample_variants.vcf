@@ -1,0 +1,6 @@
+##fileformat=VCFv4.2
+##source=Synthetic_Alder_Meridian_Example_Not_Clinical_Data
+##INFO=<ID=GENE,Number=1,Type=String,Description="Synthetic gene symbol">
+##INFO=<ID=NOTE,Number=1,Type=String,Description="Fixture provenance">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr1	97450058	SYNTH_DPYD_01	C	T	99	PASS	GENE=DPYD;NOTE=Synthetic_teaching_fixture_not_real_patient_data

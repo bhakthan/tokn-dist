@@ -1,0 +1,212 @@
+{
+  "domain": "geospatial",
+  "posture": "certified",
+  "corridor": {
+    "active_domain": "geospatial",
+    "visited_domains": [
+      "geospatial"
+    ],
+    "effective_cap": 0.85,
+    "cap_set": true,
+    "cap_source": "geospatial-crs-fallback",
+    "sovereignty_floor": 3,
+    "region_floor": "DE",
+    "region_floors": [
+      "DE"
+    ]
+  },
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T09:15:00Z",
+      "session_id": "nordgrid-ci-base-01",
+      "mode": "domain",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "NordGrid Spatial Ops: compute high-voltage 380kV corridor buffer areas and substation setback distances across Schleswig-Holstein parcels.",
+      "answer_excerpt": "Geospatial CRS gate held on EPSG:3857 (Web Mercator) input layer; area and distance measurements paused until reprojection or geodesic fallback is verified.",
+      "verification": "2 empirical checks verified; CRS gate held before area aggregation",
+      "lifecycle": {
+        "domain": "geospatial",
+        "states": [
+          { "name": "AOI_DEFINITION", "status": "done" },
+          { "name": "DATA_DISCOVERY", "status": "done" },
+          { "name": "ACQUISITION", "status": "done" },
+          { "name": "PREPROCESSING", "status": "current" },
+          { "name": "QUALITY_CHECK", "status": "gated", "gate_name": "QUALITY_CHECK" },
+          { "name": "ANALYSIS", "status": "pending" },
+          { "name": "VALIDATION", "status": "pending" },
+          { "name": "ACCURACY_ASSESSMENT", "status": "pending" },
+          { "name": "VISUALIZATION", "status": "pending" },
+          { "name": "REPORTING", "status": "pending" }
+        ]
+      },
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L2",
+        "confidence_cap": 0.85,
+        "cap_source": "geospatial-crs-fallback",
+        "downgrade_from": "L1",
+        "downgrade_reason": "CRS gate held EPSG:3857 area call; capped to geodesic fallback estimate",
+        "verified_count": 2,
+        "unverified_count": 0,
+        "grounded_ratio": 1.0,
+        "grounded_measured": true,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "detents": [
+        {
+          "id": "det-crs-3857-base",
+          "boundary": "CRS / Web Mercator",
+          "domain": "geospatial",
+          "phase": "pre-tooluse",
+          "tool": "geo_buffer_area",
+          "reading": "Input layer corridor_parcels.geojson uses EPSG:3857 (Web Mercator) at 54.3N",
+          "limit": "EPSG:3857 unsuitable for area or distance (~46% planar scale distortion at 54N)",
+          "authority": "geospatial CRS validation gate",
+          "unlock_path": "Reproject corridor layer to EPSG:3035 (ETRS89-LAEA) or EPSG:25832 before area/buffer calls",
+          "raw_reason": "Blocked planar area computation in EPSG:3857 at 54.3N; requires equal-area or local UTM projection.",
+          "severity": "block",
+          "timestamp": "2026-12-20T09:15:12Z"
+        }
+      ],
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 3,
+        "blocked_count": 0,
+        "local_only": false
+      },
+      "proof_entries": [
+        {
+          "seq": 1,
+          "kind": "tool",
+          "outcome": "verified",
+          "label": "inspect_geojson_crs",
+          "detail": "Detected source CRS EPSG:3857 across 142 corridor segments",
+          "step": 1,
+          "time": "2026-12-20T09:15:04Z"
+        },
+        {
+          "seq": 2,
+          "kind": "gate",
+          "outcome": "verified",
+          "label": "check_de_sovereignty_boundary",
+          "detail": "Confirmed eu-central-gateway endpoint bound to DE residency policy",
+          "step": 2,
+          "time": "2026-12-20T09:15:08Z"
+        }
+      ],
+      "economy": {
+        "steps": 3,
+        "tokens_used": 6400,
+        "cache_hit_pct": 42.0,
+        "context_percent": 18.0,
+        "cost_usd": 0.019,
+        "duration_ms": 3900,
+        "model": "cloud-frontier-eu",
+        "provider": "eu-cloud-gateway",
+        "is_local_model": false,
+        "clocks_ms": {
+          "observe": 130.0,
+          "transport": 540.0,
+          "inference": 2480.0,
+          "dispatch": 100.0,
+          "execute": 550.0,
+          "feedback": 100.0
+        }
+      },
+      "ledger_head_hash": "sha256:9f24c8a10d7e31b5c08f412e9b3a77d2c1e650a8b4f3d1e90c22a7b5d8f01101"
+    },
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 2,
+      "timestamp": "2026-12-20T09:15:40Z",
+      "session_id": "nordgrid-ci-base-01",
+      "mode": "domain",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "Apply WGS84 geodesic fallback over the 380kV corridor centerline and emit parcel setback summary.",
+      "answer_excerpt": "Completed geodesic fallback setback check for 142 corridor segments with explicit L2 confidence ceiling (0.85) pending EPSG:3035 parcel reprojection.",
+      "verification": "4 cumulative empirical checks verified; CRS detent remains logged for audit",
+      "lifecycle": {
+        "domain": "geospatial",
+        "states": [
+          { "name": "AOI_DEFINITION", "status": "done" },
+          { "name": "DATA_DISCOVERY", "status": "done" },
+          { "name": "ACQUISITION", "status": "done" },
+          { "name": "PREPROCESSING", "status": "done" },
+          { "name": "QUALITY_CHECK", "status": "done", "gate_name": "QUALITY_CHECK" },
+          { "name": "ANALYSIS", "status": "done" },
+          { "name": "VALIDATION", "status": "current" },
+          { "name": "ACCURACY_ASSESSMENT", "status": "pending" },
+          { "name": "VISUALIZATION", "status": "pending" },
+          { "name": "REPORTING", "status": "pending" }
+        ]
+      },
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L2",
+        "confidence_cap": 0.85,
+        "cap_source": "geospatial-crs-fallback",
+        "verified_count": 2,
+        "unverified_count": 0,
+        "grounded_ratio": 1.0,
+        "grounded_measured": true,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 3,
+        "blocked_count": 0,
+        "local_only": false
+      },
+      "proof_entries": [
+        {
+          "seq": 3,
+          "kind": "measurement",
+          "outcome": "verified",
+          "label": "geodesic_corridor_length_check",
+          "detail": "Ellipsoidal WGS84 span 118.42 km across 142 segments",
+          "step": 4,
+          "time": "2026-12-20T09:15:46Z"
+        },
+        {
+          "seq": 4,
+          "kind": "verification",
+          "outcome": "verified",
+          "label": "setback_clearance_checksum",
+          "detail": "Verified 19 parcel intersections within 60m ROW corridor",
+          "step": 5,
+          "time": "2026-12-20T09:15:52Z"
+        }
+      ],
+      "economy": {
+        "steps": 4,
+        "tokens_used": 7800,
+        "cache_hit_pct": 51.0,
+        "context_percent": 29.0,
+        "cost_usd": 0.023,
+        "duration_ms": 4500,
+        "model": "cloud-frontier-eu",
+        "provider": "eu-cloud-gateway",
+        "is_local_model": false,
+        "clocks_ms": {
+          "observe": 150.0,
+          "transport": 580.0,
+          "inference": 2920.0,
+          "dispatch": 120.0,
+          "execute": 630.0,
+          "feedback": 100.0
+        }
+      },
+      "ledger_head_hash": "sha256:4c89b72e11a654f0d83c91a2e7b45501c88d21f09a43e6127d9b004a5c182202"
+    }
+  ]
+}

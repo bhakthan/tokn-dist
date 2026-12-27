@@ -1,0 +1,5 @@
+.nospace/
+.tokn/
+work/
+*.tmp
+__pycache__/

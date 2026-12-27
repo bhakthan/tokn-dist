@@ -99,10 +99,23 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.164**. Get current binaries from the
+Updated for **v0.3.174**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
+- **Calibrated Domain Instrument (`tokn instrument`, v0.3.174+): zero-LLM workspace latching, offline Tufte-margin dossiers & fail-closed run metrology.**
+  Detect single domains and cross-domain corridors without activating hooks
+  (`tokn instrument latch`), seal turns into self-contained, air-gap-verifiable
+  HTML and JSON-LD dossiers with optional Ed25519 signing (`tokn instrument keygen` /
+  `seal` / `verify`), preserve monotonic taints and multi-region sovereignty
+  floors across handoffs, and gate cloud-vs-local migrations in CI on real
+  governance deltas (`tokn instrument diff --fail-on-regression --pubkey`).
+  Inside a session, use the calm front door: `/latch`, `/inspect`, `/posture`,
+  `/challenge`, and `/seal`.
+  → [workspace latch](examples/instrument-workspace-latch/README.md) ·
+  [calibrated dossiers](examples/instrument-calibrated-dossiers/README.md) ·
+  [corridor airlocks](examples/instrument-corridor-airlocks/README.md) ·
+  [run metrology](examples/instrument-run-metrology/README.md) · `/learn instrument`
 - **TOKN FlightDeck: one view of safety, egress and telemetry.** `tokn flightdeck status`
   reports the safety gate, model-egress posture, the workspace acting lock,
   browser-perception tools and six telemetry clocks. `tokn flightdeck check`

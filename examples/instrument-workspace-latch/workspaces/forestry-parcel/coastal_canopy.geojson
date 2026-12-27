@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "alder_meridian_coastal_canopy_synthetic",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "AM-FOREST-042",
+        "site_name": "North Ridge Synthetic Stand",
+        "canopy_class": "temperate_conifer",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-123.512, 46.182],
+            [-123.498, 46.182],
+            [-123.498, 46.191],
+            [-123.512, 46.191],
+            [-123.512, 46.182]
+          ]
+        ]
+      }
+    }
+  ]
+}

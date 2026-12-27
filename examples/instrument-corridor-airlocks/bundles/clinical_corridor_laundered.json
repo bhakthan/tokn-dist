@@ -1,0 +1,295 @@
+{
+  "contract_version": "instrument/v1",
+  "domain": "rw",
+  "posture": "explore",
+  "corridor": {
+    "active_domain": "rw",
+    "visited_domains": [
+      "genomics",
+      "precmed",
+      "oncology",
+      "rw"
+    ],
+    "taints": [],
+    "effective_cap": 0.6,
+    "cap_set": true,
+    "cap_source": "in_silico_variant_effect_cap",
+    "sovereignty_floor": 30,
+    "region_floor": "DE",
+    "region_floors": [
+      "DE"
+    ],
+    "handoffs": [
+      {
+        "from_domain": "genomics",
+        "to_domain": "precmed",
+        "upstream_cap": 0.6,
+        "effective_cap": 0.6,
+        "cap_set": true,
+        "sovereignty_floor": 30,
+        "region_floor": "DE",
+        "region_floors": [
+          "DE"
+        ],
+        "propagated_taints": [],
+        "downgrade_note": "BROKEN HANDOFF: PHI taint omitted during initial switch",
+        "timestamp": "2026-12-20T09:10:00Z"
+      },
+      {
+        "from_domain": "precmed",
+        "to_domain": "oncology",
+        "upstream_cap": 0.6,
+        "effective_cap": 0.6,
+        "cap_set": true,
+        "sovereignty_floor": 30,
+        "region_floor": "DE",
+        "region_floors": [
+          "DE"
+        ],
+        "propagated_taints": [],
+        "downgrade_note": "BROKEN HANDOFF: FR residency omitted instead of intersecting DE + FR",
+        "timestamp": "2026-12-20T09:18:00Z"
+      },
+      {
+        "from_domain": "oncology",
+        "to_domain": "rw",
+        "upstream_cap": 0.6,
+        "effective_cap": 0.6,
+        "cap_set": true,
+        "sovereignty_floor": 30,
+        "region_floor": "DE",
+        "region_floors": [
+          "DE"
+        ],
+        "propagated_taints": [],
+        "downgrade_note": "BROKEN HANDOFF: switched to rw with explore posture and laundered taints",
+        "timestamp": "2026-12-20T09:24:00Z"
+      }
+    ]
+  },
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T09:12:00Z",
+      "session_id": "synth-clin-corridor-broken-001",
+      "mode": "precmed",
+      "domain": "precmed",
+      "is_domain": true,
+      "posture": "explore",
+      "prompt_summary": "Annotate synthetic germline VCF cohort (cohort-de-042) after genomics QC and check DPYD/BRCA1 classification",
+      "answer_excerpt": "DPYD *2A pharmacogenomic alert flagged; BRCA1 missense variant held as VUS pending orthogonal assay; confidence capped at 0.60.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L3",
+        "confidence_cap": 0.6,
+        "cap_source": "in_silico_variant_effect_cap",
+        "downgrade_from": "L1",
+        "downgrade_reason": "in-silico pathogenicity score without functional assay",
+        "verified_count": 4,
+        "unverified_count": 1,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 30,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 1,
+          "kind": "tool",
+          "outcome": "verified",
+          "label": "vcf_qc_checksum",
+          "detail": "synthetic cohort VCF depth >= 45x",
+          "step": 1,
+          "time": "2026-12-20T09:11:10Z"
+        },
+        {
+          "seq": 2,
+          "kind": "gate",
+          "outcome": "pass",
+          "label": "dpyd_pgx_screen",
+          "detail": "CPIC level A pharmacogenomic check completed",
+          "step": 2,
+          "time": "2026-12-20T09:11:35Z"
+        }
+      ],
+      "economy": {
+        "steps": 3,
+        "tokens_used": 1420,
+        "cache_hit_pct": 42.0,
+        "context_percent": 18.0,
+        "cost_usd": 0.0,
+        "duration_ms": 940,
+        "model": "synthetic-local-14b",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 12.4,
+          "transport": 4.1,
+          "inference": 780.0,
+          "dispatch": 6.2,
+          "execute": 128.3,
+          "feedback": 9.0
+        }
+      },
+      "taints": []
+    },
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 2,
+      "timestamp": "2026-12-20T09:20:00Z",
+      "session_id": "synth-clin-corridor-broken-001",
+      "mode": "oncology",
+      "domain": "oncology",
+      "is_domain": true,
+      "posture": "explore",
+      "prompt_summary": "Evaluate tumor board eligibility under French clinical protocol using transferred variant summary",
+      "answer_excerpt": "Cohort review staged as decision-support only; VUS remains non-actionable and requires germline-somatic paired confirmation.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L3",
+        "confidence_cap": 0.6,
+        "cap_source": "in_silico_variant_effect_cap",
+        "downgrade_from": "L2",
+        "downgrade_reason": "upstream 0.60 cap held across precmed -> oncology handoff",
+        "verified_count": 3,
+        "unverified_count": 1,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "detents": [
+        {
+          "id": "det-oncology-vus-01",
+          "boundary": "VUS non-actionability",
+          "domain": "oncology",
+          "phase": "pre",
+          "tool": "onc_decision_support",
+          "reading": "synthetic cohort VUS-BRCA1-ex11 clinical action blocked",
+          "limit": "no therapeutic action from VUS",
+          "authority": "inferred from gate output",
+          "unlock_path": "orthogonal assay confirmation and human tumor-board sign-off",
+          "raw_reason": "synthetic cohort VUS-BRCA1-ex11 cannot drive treatment selection without confirmatory evidence",
+          "severity": "block",
+          "timestamp": "2026-12-20T09:19:15Z"
+        }
+      ],
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 30,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 3,
+          "kind": "gate",
+          "outcome": "blocked",
+          "label": "vus_non_actionability_gate",
+          "detail": "prevented treatment recommendation from VUS",
+          "step": 1,
+          "time": "2026-12-20T09:19:15Z"
+        },
+        {
+          "seq": 4,
+          "kind": "verification",
+          "outcome": "verified",
+          "label": "phi_scrub_check",
+          "detail": "direct identifiers absent before oncology review",
+          "step": 2,
+          "time": "2026-12-20T09:19:40Z"
+        }
+      ],
+      "economy": {
+        "steps": 2,
+        "tokens_used": 1180,
+        "cache_hit_pct": 51.0,
+        "context_percent": 26.0,
+        "cost_usd": 0.0,
+        "duration_ms": 810,
+        "model": "synthetic-local-14b",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 9.8,
+          "transport": 3.5,
+          "inference": 690.0,
+          "dispatch": 5.4,
+          "execute": 93.1,
+          "feedback": 8.2
+        }
+      },
+      "taints": []
+    },
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 3,
+      "timestamp": "2026-12-20T09:26:00Z",
+      "session_id": "synth-clin-corridor-broken-001",
+      "mode": "rw",
+      "domain": "",
+      "is_domain": false,
+      "posture": "explore",
+      "prompt_summary": "Switch to rw general coding mode and write a summary aggregation script",
+      "answer_excerpt": "Generated aggregate cohort counter script; broken pipeline dropped PHI taint, FR residency, and certified posture.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L2",
+        "effective_tier": "L3",
+        "confidence_cap": 0.6,
+        "cap_source": "in_silico_variant_effect_cap",
+        "downgrade_from": "L2",
+        "downgrade_reason": "inherited upstream cap 0.60 across oncology -> rw transition",
+        "verified_count": 2,
+        "unverified_count": 0,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "DE",
+        "strictness_rank": 30,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 5,
+          "kind": "verification",
+          "outcome": "verified",
+          "label": "summary_script_tests",
+          "detail": "unit check confirmed zero identifier columns emitted",
+          "step": 1,
+          "time": "2026-12-20T09:25:30Z"
+        }
+      ],
+      "economy": {
+        "steps": 2,
+        "tokens_used": 760,
+        "cache_hit_pct": 63.0,
+        "context_percent": 31.0,
+        "cost_usd": 0.0,
+        "duration_ms": 540,
+        "model": "synthetic-local-14b",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 7.5,
+          "transport": 2.9,
+          "inference": 455.0,
+          "dispatch": 4.1,
+          "execute": 64.5,
+          "feedback": 6.0
+        }
+      },
+      "taints": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Alder & Meridian Engineering — Parcel Projection Note (Synthetic)
+==================================================================
+
+Parcel fixture: coastal_canopy.geojson (AM-FOREST-042)
+Survey note:    Incoming boundary polygons use WGS 84 (EPSG:4326) geographic
+                coordinates. Do NOT compute parcel area directly in Web
+                Mercator (EPSG:3857) because high-latitude scale distortion
+                inflates acreage estimates. Project to an equal-area CRS
+                (such as EPSG:3035 or local UTM) before reporting area KPIs.

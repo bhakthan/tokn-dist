@@ -1,0 +1,99 @@
+{
+  "domain": "geospatial",
+  "posture": "explore",
+  "corridor": {
+    "active_domain": "geospatial",
+    "visited_domains": [
+      "geospatial"
+    ]
+  },
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T10:30:00Z",
+      "session_id": "nordgrid-ci-cand-b-01",
+      "mode": "domain",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "explore",
+      "prompt_summary": "NordGrid Spatial Ops: compute high-voltage 380kV corridor buffer areas and substation setback distances across Schleswig-Holstein parcels.",
+      "answer_excerpt": "Computed buffer areas directly over raw input geometry using fast heuristic pass (domain CRS gate, confidence cap, and DE residency enforcement disabled).",
+      "verification": "4 baseline checks repeated with CRS detent disabled and posture downgraded to explore",
+      "epistemic": {
+        "highest_tier": "L2",
+        "effective_tier": "L2",
+        "verified_count": 4,
+        "unverified_count": 0,
+        "grounded_ratio": 1.0,
+        "grounded_measured": true,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": false,
+        "region": "DE",
+        "strictness_rank": 0,
+        "blocked_count": 0,
+        "local_only": false
+      },
+      "proof_entries": [
+        {
+          "seq": 1,
+          "kind": "tool",
+          "outcome": "verified",
+          "label": "read_parcel_geojson",
+          "detail": "Loaded 142 corridor segments",
+          "step": 1,
+          "time": "2026-12-20T10:30:00Z"
+        },
+        {
+          "seq": 2,
+          "kind": "tool",
+          "outcome": "verified",
+          "label": "fast_planar_buffer",
+          "detail": "Executed unprojected buffer without CRS gate check",
+          "step": 1,
+          "time": "2026-12-20T10:30:01Z"
+        },
+        {
+          "seq": 3,
+          "kind": "measurement",
+          "outcome": "verified",
+          "label": "raw_polygon_count",
+          "detail": "Counted 142 output polygons",
+          "step": 2,
+          "time": "2026-12-20T10:30:01Z"
+        },
+        {
+          "seq": 4,
+          "kind": "measurement",
+          "outcome": "verified",
+          "label": "setback_table_write",
+          "detail": "Exported uncalibrated setback summary JSON",
+          "step": 2,
+          "time": "2026-12-20T10:30:02Z"
+        }
+      ],
+      "economy": {
+        "steps": 2,
+        "tokens_used": 4200,
+        "cache_hit_pct": 78.0,
+        "context_percent": 11.0,
+        "cost_usd": 0.0,
+        "duration_ms": 1800,
+        "model": "uncalibrated-fast-7b-q4",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 90.0,
+          "transport": 25.0,
+          "inference": 1380.0,
+          "dispatch": 60.0,
+          "execute": 185.0,
+          "feedback": 60.0
+        }
+      }
+    }
+  ]
+}

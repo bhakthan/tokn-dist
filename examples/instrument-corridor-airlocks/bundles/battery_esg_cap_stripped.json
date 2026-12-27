@@ -1,0 +1,252 @@
+{
+  "contract_version": "instrument/v1",
+  "domain": "tradecomp",
+  "posture": "instrument",
+  "corridor": {
+    "active_domain": "tradecomp",
+    "visited_domains": [
+      "batterypass",
+      "esg",
+      "tradecomp"
+    ],
+    "taints": [
+      "EXPORT_CONTROL"
+    ],
+    "effective_cap": 0.0,
+    "cap_set": false,
+    "sovereignty_floor": 20,
+    "region_floor": "EU",
+    "region_floors": [
+      "EU"
+    ],
+    "handoffs": [
+      {
+        "from_domain": "batterypass",
+        "to_domain": "esg",
+        "upstream_cap": 0.0,
+        "effective_cap": 0.0,
+        "cap_set": false,
+        "sovereignty_floor": 20,
+        "region_floor": "EU",
+        "region_floors": [
+          "EU"
+        ],
+        "downgrade_note": "BROKEN SERIALIZER: numeric confidence cap treated as unset",
+        "timestamp": "2026-12-20T11:05:00Z"
+      },
+      {
+        "from_domain": "esg",
+        "to_domain": "tradecomp",
+        "upstream_cap": 0.0,
+        "effective_cap": 0.0,
+        "cap_set": false,
+        "sovereignty_floor": 20,
+        "region_floor": "EU",
+        "region_floors": [
+          "EU"
+        ],
+        "propagated_taints": [
+          "EXPORT_CONTROL"
+        ],
+        "downgrade_note": "BROKEN SERIALIZER: explicit 0.00 cap and cap_source stripped as falsy zero",
+        "timestamp": "2026-12-20T11:12:00Z"
+      }
+    ]
+  },
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T11:02:00Z",
+      "session_id": "synth-battery-esg-stripped-002",
+      "mode": "batterypass",
+      "domain": "batterypass",
+      "is_domain": true,
+      "posture": "instrument",
+      "prompt_summary": "Validate synthetic NMC-811 battery passport schema and carbon footprint methodology under EU Battery Regulation 2023/1542",
+      "answer_excerpt": "Cathode chemistry declaration reconciled; cap field omitted by downstream JSON exporter.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L2",
+        "verified_count": 4,
+        "unverified_count": 1,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "EU",
+        "strictness_rank": 20,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 1,
+          "kind": "verification",
+          "outcome": "verified",
+          "label": "bp_chemistry_check",
+          "detail": "NMC-811 stoichiometry matches DIN DKE SPEC 99100 schema",
+          "step": 1,
+          "time": "2026-12-20T11:01:20Z"
+        }
+      ],
+      "economy": {
+        "steps": 2,
+        "tokens_used": 980,
+        "cache_hit_pct": 38.0,
+        "context_percent": 14.0,
+        "cost_usd": 0.0,
+        "duration_ms": 620,
+        "model": "synthetic-local-14b",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 8.4,
+          "transport": 2.8,
+          "inference": 520.0,
+          "dispatch": 4.9,
+          "execute": 77.2,
+          "feedback": 6.7
+        }
+      }
+    },
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 2,
+      "timestamp": "2026-12-20T11:08:00Z",
+      "session_id": "synth-battery-esg-stripped-002",
+      "mode": "esg",
+      "domain": "esg",
+      "is_domain": true,
+      "posture": "instrument",
+      "prompt_summary": "Cross-check Scope 3 Category 1 purchased-goods GHG boundary against battery passport carbon declaration",
+      "answer_excerpt": "Scope 3 boundary aligned to EU CSRD/ESRS E1; cap field omitted by downstream JSON exporter.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L2",
+        "effective_tier": "L2",
+        "verified_count": 3,
+        "unverified_count": 1,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "sovereignty": {
+        "active": true,
+        "region": "EU",
+        "strictness_rank": 20,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 2,
+          "kind": "measurement",
+          "outcome": "pass",
+          "label": "scope3_ghg_reconciliation",
+          "detail": "cradle-to-gate delta < 1.8% against DIN DKE passport record",
+          "step": 1,
+          "time": "2026-12-20T11:07:30Z"
+        }
+      ],
+      "economy": {
+        "steps": 2,
+        "tokens_used": 890,
+        "cache_hit_pct": 47.0,
+        "context_percent": 21.0,
+        "cost_usd": 0.0,
+        "duration_ms": 580,
+        "model": "synthetic-local-14b",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 7.9,
+          "transport": 2.4,
+          "inference": 490.0,
+          "dispatch": 4.3,
+          "execute": 69.0,
+          "feedback": 6.4
+        }
+      }
+    },
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 3,
+      "timestamp": "2026-12-20T11:15:00Z",
+      "session_id": "synth-battery-esg-stripped-002",
+      "mode": "tradecomp",
+      "domain": "tradecomp",
+      "is_domain": true,
+      "posture": "instrument",
+      "prompt_summary": "Classify synthetic electrolyte precursor shipment under EU dual-use / export-control rules using supplier certificate",
+      "answer_excerpt": "Broken serializer stripped explicit 0.0 confidence cap and cap_source, leaving cap unset.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L4",
+        "effective_tier": "L4",
+        "confidence_cap": 0.0,
+        "verified_count": 3,
+        "unverified_count": 2,
+        "fidelity_status": "pass",
+        "fidelity_findings": 0
+      },
+      "detents": [
+        {
+          "id": "det-tradecomp-cap0-01",
+          "boundary": "Export control unverified supplier claim",
+          "domain": "tradecomp",
+          "phase": "pre",
+          "tool": "tradecomp_screen_party",
+          "reading": "supplier end-use attestation unverified",
+          "limit": "verified restricted-party & 50% ownership check required",
+          "authority": "inferred from gate output",
+          "unlock_path": "independent customs registry verification and compliance officer sign-off",
+          "raw_reason": "unverified supplier certificate cannot support export classification clearance",
+          "severity": "block",
+          "timestamp": "2026-12-20T11:14:20Z"
+        }
+      ],
+      "sovereignty": {
+        "active": true,
+        "region": "EU",
+        "strictness_rank": 20,
+        "blocked_count": 0,
+        "local_only": true
+      },
+      "proof_entries": [
+        {
+          "seq": 3,
+          "kind": "gate",
+          "outcome": "blocked",
+          "label": "supplier_attestation_gate",
+          "detail": "shipment clearance held",
+          "step": 1,
+          "time": "2026-12-20T11:14:20Z"
+        }
+      ],
+      "economy": {
+        "steps": 2,
+        "tokens_used": 910,
+        "cache_hit_pct": 52.0,
+        "context_percent": 27.0,
+        "cost_usd": 0.0,
+        "duration_ms": 605,
+        "model": "synthetic-local-14b",
+        "provider": "ollama",
+        "is_local_model": true,
+        "clocks_ms": {
+          "observe": 8.1,
+          "transport": 2.6,
+          "inference": 510.0,
+          "dispatch": 4.5,
+          "execute": 73.2,
+          "feedback": 6.6
+        }
+      },
+      "taints": [
+        "EXPORT_CONTROL"
+      ]
+    }
+  ]
+}
