@@ -2408,6 +2408,28 @@
       ]
     },
     {
+      "id": "proactive-autosuggest",
+      "url": "proactive-autosuggest/README.md",
+      "family": "model-safety",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "go",
+        "python3"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional cloud provider or local air-gap llama-server/Ollama for live REPL steps",
+      "writes": "none inside repo; scratch workspace copy and .nospace/.tokn session state in temporary directory",
+      "minimum_version": "0.3.177",
+      "last_verified": "2026-12-27",
+      "evidence_kind": "offline verify.py (fixture bugs, PRM006 prompt override, public hygiene, and optional tokn flag check) plus interactive mid-run and prompt-time /suggest REPL steps",
+      "next": [
+        "checkpoints",
+        "airgap-model-preflight"
+      ]
+    },
+    {
       "id": "programmable-molecular-design",
       "url": "biomolecular-modeling/programmable-design/README.md",
       "family": "knowledge",

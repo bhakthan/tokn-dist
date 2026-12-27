@@ -99,10 +99,19 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.174**. Get current binaries from the
+Updated for **v0.3.177**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
+- **Proactive Context-Aware Next-Steering Suggestions (`/suggest`, v0.3.177+): live mid-run & prompt-time steering across cloud and air-gap local models.**
+  While a multi-step agent turn runs in `tokn agent-repl` (or `tokn`), TOKN
+  streams bounded, secret-redacted tool observations to your configured cloud or
+  `--air-gap --sovereignty LOCAL` model and pops up a concrete next steering
+  prompt before the turn completes (`Enter` continue next, `Ctrl+Q` queue,
+  `Ctrl+D` dismiss mid-run; `Tab` edit, `Esc`/`Alt+D` dismiss at idle prompt),
+  with zero-token deterministic safety fallback and file-based
+  `.nospace/prompts/autosuggest/next-steer.md` customization.
+  → [proactive next-steering walkthrough](examples/proactive-autosuggest/README.md) · `/learn autosuggest`
 - **Calibrated Domain Instrument (`tokn instrument`, v0.3.174+): zero-LLM workspace latching, offline Tufte-margin dossiers & fail-closed run metrology.**
   Detect single domains and cross-domain corridors without activating hooks
   (`tokn instrument latch`), seal turns into self-contained, air-gap-verifiable
