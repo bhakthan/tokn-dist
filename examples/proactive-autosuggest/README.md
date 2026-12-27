@@ -8,16 +8,17 @@ model and surfaces a concrete next-steering suggestion right in the terminal.
 You can continue immediately with `Enter`, queue a follow-up with `Ctrl+Q`,
 edit at the prompt with `Tab`, or dismiss cleanly without interrupting work.
 
-This walkthrough targets **TOKN v0.3.177+** on the **Community tier** (no
+This walkthrough targets **TOKN v0.3.178+** on the **Community tier** (no
 trial or license required). `verify.py` runs 100% offline with zero API keys
 to validate the fixture; the interactive REPL steps work with either a Cloud
-provider (OpenAI, Anthropic, Azure OpenAI) or an Air-Gap Local server
+provider (OpenAI, Anthropic, Azure OpenAI, Gemini) or an Air-Gap Local server
 (`llama.cpp` `llama-server` or Ollama).
 
-> **First time using TOKN? Three words in plain English:**
+> **First time using TOKN? Four words in plain English:**
 > - **Proactive next steer (`/suggest`)** = while a turn is running (or right after it finishes), TOKN watches real tool outputs and suggests the single most useful next prompt to send.
-> - **Live-model first, `0-tok` fallback** = your active cloud or local model writes contextual suggestions first with zero boilerplate filler; deterministic zero-token rules only fire immediately when no model is configured or a domain/safety boundary blocks, and act as a silent fallback if the model errors or times out.
-> - **Air-gap local (`◎ LOCAL`)** = passing `--air-gap --sovereignty LOCAL` with `llama-server` or Ollama keeps every prompt, observation, and suggestion strictly on your machine with zero cloud egress.
+> - **Mid-sentence inline autocomplete** = as you type a longer prompt (4+ words) and pause briefly (~500ms), TOKN predicts the rest of your sentence in muted gray ghost text right after your cursor (`Tab` / `→` accept, `Alt+→` word-by-word, `Esc` dismiss).
+> - **Live-model first, `0-tok` safety lock** = your active cloud or local model writes contextual suggestions first with zero boilerplate filler; authoritative safety/domain boundary detents stay locked to their verified unlock path so small models cannot override clinical or safety gates.
+> - **Air-gap local (`◎ LOCAL`)** = passing `--air-gap --sovereignty LOCAL` with `llama-server` or Ollama keeps every prompt, observation, and ghost completion strictly on your machine with zero cloud egress.
 
 ## Before you start
 
@@ -271,38 +272,82 @@ Try pressing **`Tab`** first so you can inspect and refine a suggestion (for
 example adding `"and add TestFeeRatioZeroTotal in ledger_test.go"`), then press
 `Enter` to watch TOKN fix both bugs and pass all tests!
 
-### Slash commands (`/suggest` & `/learn autosuggest`)
+### Step 3B — Mid-sentence inline AI ghost-text autocomplete (while typing)
 
-Control suggestions explicitly at any time from the REPL prompt:
+As you type a natural-language prompt in the REPL, once you cross the **word &
+length threshold** (default **4 words** and **18 characters**) and pause
+briefly (default **500ms** cloud / **700ms** local air-gap), TOKN calls your
+configured model in the background and renders the predicted remaining sentence
+in muted gray ghost text right after your cursor:
 
 ```text
-/suggest            # show current status and active suggestion
-/suggest status     # same as /suggest
-/suggest refresh    # ask the configured model for a fresh suggestion right now
-/suggest accept     # execute the active suggestion immediately
-/suggest queue      # queue the active suggestion for the next prompt
-/suggest dismiss    # dismiss the active suggestion
-/suggest off        # turn off proactive suggestions for this session
-/suggest on         # turn proactive suggestions back on
-/learn autosuggest  # open the interactive built-in lesson
+◈ default ❯ Fix the overdraft bug in ledger.go and handle zero totals in FeeRatio, then run the tests.
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                  muted gray inline ghost text (cursor stays after "and")
 ```
 
-### Disabling at startup via environment variable
+Short prompts (under 4 words, like `Fix bug`), slash commands (`/…`), shell
+escapes (`!…`), and `@file` mentions never trigger inline AI ghost text so
+normal command and file completion stay instantaneous.
 
-Set `TOKN_AUTOSUGGEST` to `off` (or `0` / `false`) before launching TOKN if you
-want proactive next-steer suggestions disabled from startup:
+| Shortcut (while typing with ghost text) | What it does |
+|---|---|
+| **`Tab`** or **`→` (Right Arrow at end-of-line)** | Accepts the full inline AI completion directly into your edit buffer |
+| **`Alt+→`** or **`Ctrl+→`** *(at end-of-line)* | Accepts **one word at a time** so you can steer clause by clause |
+| **Keep typing matching characters** | Ghost text shrinks character-by-character with zero flicker and zero extra model calls |
+| **`Esc`** *(single press)* or **`Alt+D`** | Dismisses the ghost text cleanly without touching your typed text or arming `Esc Esc` rewind |
+| **`Enter`** | Erases any unaccepted ghost text and submits **only** what you actually typed |
+
+Try it live right after your Step 1 audit turn:
+
+1. Type `Fix bug` and pause 1 second — confirm **zero** ghost text appears (below the 4-word threshold). Press `Ctrl+U` to clear.
+2. Type `Fix the overdraft bug in ledger.go and` (do **not** press `Enter`) and pause ~0.5–2 seconds. Watch the gray continuation appear right after your cursor.
+3. Tap **`Alt+→`** once or twice to accept word-by-word, then press **`→`** (or **`Tab`**) to accept the rest of the sentence.
+4. On a fresh prompt, type `Add a unit test for FeeRatio when` and wait for ghost text, then press single **`Esc`** to dismiss it without losing what you typed.
+
+### Slash commands (`/suggest` & `/learn autosuggest`)
+
+Control both proactive next-steering and inline autocomplete from the prompt:
+
+```text
+/suggest                           # show next-steer + inline autocomplete status
+/suggest status                    # same as /suggest
+/suggest refresh                   # ask the configured model for a fresh next-steer suggestion
+/suggest inline on                 # enable mid-sentence inline ghost-text autocomplete
+/suggest inline off                # disable inline ghost text while keeping mid-run /suggest popups
+/suggest complete Fix the overdraft bug in ledger.go and   # test inline completion directly
+/suggest accept                    # execute the active next-steer suggestion immediately
+/suggest queue                     # queue the active next-steer suggestion
+/suggest dismiss                   # dismiss the active next-steer suggestion
+/suggest off                       # turn off both proactive next-steer and inline autocomplete
+/suggest on                        # re-enable both
+/learn autosuggest                 # open the interactive built-in lesson
+```
+
+### Tuning & disabling via environment variables
+
+Set `TOKN_AUTOSUGGEST=off` to disable both features, or `TOKN_AUTOCOMPLETE=off`
+to disable only mid-sentence inline ghost text. You can also tune the word
+threshold (`2`–`20`, default `4`) and idle pause (`150`–`5000` ms, default
+`500` cloud / `700` local):
 
 **PowerShell**
 
 ```powershell
-$env:TOKN_AUTOSUGGEST = "off"
+$env:TOKN_AUTOCOMPLETE_MIN_WORDS = "4"
+$env:TOKN_AUTOCOMPLETE_DELAY_MS = "500"
+# Disable only inline ghost text:  $env:TOKN_AUTOCOMPLETE = "off"
+# Disable both features:           $env:TOKN_AUTOSUGGEST = "off"
 tokn agent-repl --repo-root ./workspace --mcp-disabled
 ```
 
 **Bash**
 
 ```bash
-export TOKN_AUTOSUGGEST=off
+export TOKN_AUTOCOMPLETE_MIN_WORDS=4
+export TOKN_AUTOCOMPLETE_DELAY_MS=500
+# Disable only inline ghost text:  export TOKN_AUTOCOMPLETE=off
+# Disable both features:           export TOKN_AUTOSUGGEST=off
 tokn agent-repl --repo-root ./workspace --mcp-disabled
 ```
 
@@ -397,16 +442,18 @@ calls.
 - **Tainted & `StreamerMode` remote withholding:** On tainted sessions (`PHI`,
   `ITAR`, `BIOSAFETY`, `PRIVILEGED`) or when `StreamerMode` is enabled with a
   remote cloud model, TOKN withholds raw prompts, answers, live tool
-  observations, and tool arguments from the remote model. Local air-gap models
-  (`◎ LOCAL`) keep all context strictly on-device.
+  observations, and tool arguments — and suppresses remote mid-sentence inline
+  autocomplete completely (as well as any typed line containing a detected
+  secret). Local air-gap models (`◎ LOCAL`) keep all context strictly on-device.
 
-### Customizing the suggestion prompt (without recompiling)
+### Customizing the suggestion prompts (without recompiling)
 
-TOKN treats prompt text as data, not compiled code. Override the autosuggest
-prompt by placing a Markdown file at either:
+TOKN treats prompt text as data, not compiled code. Override either prompt by
+placing a Markdown file under `.nospace/prompts/autosuggest/` (project-local)
+or `~/.nospace/prompts/autosuggest/` (user-global):
 
-- Project-local: `workspace/.nospace/prompts/autosuggest/next-steer.md`
-- User-global: `~/.nospace/prompts/autosuggest/next-steer.md`
+- Next-steering popups: `next-steer.md`
+- Mid-sentence inline ghost text: `inline-complete.md`
 
 Try the supplied `custom-prompt.example.md` in your scratch workspace:
 

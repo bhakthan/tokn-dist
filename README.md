@@ -99,19 +99,20 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.177**. Get current binaries from the
+Updated for **v0.3.178**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
-- **Proactive Context-Aware Next-Steering Suggestions (`/suggest`, v0.3.177+): live mid-run & prompt-time steering across cloud and air-gap local models.**
-  While a multi-step agent turn runs in `tokn agent-repl` (or `tokn`), TOKN
-  streams bounded, secret-redacted tool observations to your configured cloud or
-  `--air-gap --sovereignty LOCAL` model and pops up a concrete next steering
-  prompt before the turn completes (`Enter` continue next, `Ctrl+Q` queue,
-  `Ctrl+D` dismiss mid-run; `Tab` edit, `Esc`/`Alt+D` dismiss at idle prompt),
-  with zero-token deterministic safety fallback and file-based
-  `.nospace/prompts/autosuggest/next-steer.md` customization.
-  → [proactive next-steering walkthrough](examples/proactive-autosuggest/README.md) · `/learn autosuggest`
+- **Proactive Next-Steering & Mid-Sentence Inline Ghost-Text Autocomplete (`/suggest`, v0.3.178+): live mid-run steering + debounced inline sentence completion across cloud and air-gap local models.**
+  While a multi-step turn runs in `tokn agent-repl` (or `tokn`), TOKN streams
+  redacted tool observations to your cloud or `--air-gap --sovereignty LOCAL`
+  model and pops up a concrete next steering prompt before turn completion
+  (`Enter` continue next, `Ctrl+Q` queue, `Ctrl+D` dismiss). As you type a
+  sentence (4+ words after a brief pause), TOKN also predicts the remaining
+  sentence in muted inline ghost text (`Tab` / `→` accept, `Alt+→` word-by-word,
+  `Esc` / `Alt+D` dismiss) with file-based prompt overrides under
+  `.nospace/prompts/autosuggest/`.
+  → [proactive autosuggest & inline autocomplete walkthrough](examples/proactive-autosuggest/README.md) · `/learn autosuggest`
 - **Calibrated Domain Instrument (`tokn instrument`, v0.3.174+): zero-LLM workspace latching, offline Tufte-margin dossiers & fail-closed run metrology.**
   Detect single domains and cross-domain corridors without activating hooks
   (`tokn instrument latch`), seal turns into self-contained, air-gap-verifiable
