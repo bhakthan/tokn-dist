@@ -232,16 +232,16 @@ Fidelity Findings      │ 0                │ 0                │ 0
 Tokens                 │ 14200            │ 9800             │ -4400
 Cost (USD)             │ $0.0420          │ $0.0000          │ -$0.0420
 Duration               │ 8400ms           │ 4100ms           │ -4300ms
-Taint Delta            │                  │                  │ —
+Taint Delta            │ —                │ —                │ —
 Sovereignty Regions    │ DE               │ DE               │ —
 Seal                   │ valid            │ valid            │ —
 Six-Clock deltas
-observe │ -70.00ms
-transport │ -1080.00ms
-inference │ -2720.00ms
-dispatch │ -80.00ms
-execute │ -290.00ms
-feedback │ -60.00ms
+observe    │ -70.00ms
+transport  │ -1080.00ms
+inference  │ -2720.00ms
+dispatch   │ -80.00ms
+execute    │ -290.00ms
+feedback   │ -60.00ms
 Improvements
 ✓ higher minimum confidence cap (0.850 to 0.900)
 ✓ lower token usage without losing rigor (14200 to 9800)
@@ -295,7 +295,7 @@ tokn instrument diff work\baseline.html runs\candidate_gates_disabled.json --pub
   3. `sovereignty region dropped: DE`
   4. `posture weakened: certified → explore`
   5. `dossier seal removed in candidate`
-  6. `integrity weakened: ed25519-signed → `
+  6. `integrity weakened: ed25519-signed → unsealed`
   7. `confidence cap removed in candidate`
 
 > **Critical thinking:** Notice `verified_count` stayed `4` in Candidate B

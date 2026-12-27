@@ -20,6 +20,13 @@ python verify.py
 python verify.py --tokn /path/to/tokn
 ```
 
+> **First time using TOKN? Three words in plain English:**
+> - **EnvelopeBundle** = a structured JSON record of what happened during a session's turns: prompts, answers, empirical proof checks, held boundaries, and token/timing clocks.
+> - **Detent** = a deterministic safety or domain boundary that *held* or *blocked* an action (for example blocking a therapy recommendation on an unconfirmed VUS variant) until objective evidence unlocks it.
+> - **Calibrated Dossier** = a self-contained, archival HTML report (plus embedded canonical JSON-LD) that opens offline in any browser and can be verified mathematically months later with zero internet and zero LLM.
+>
+> **Note on stderr:** If your 14-day trial has ended, TOKN may print a Community-tier notice to `stderr`. Machine-readable `--json` output always goes cleanly to `stdout`.
+
 ---
 
 ## Why TOKN separates SHA-256 sealing from Ed25519 signing (and re-renders HTML)
@@ -267,12 +274,18 @@ tokn instrument seal --input envelopes/meridian_case.json --out work/meridian-si
 
 ## Step 7 — Guided: Inspect the offline HTML & map to the REPL workflow
 
-1. Open `work/meridian-signed.html` directly from disk in any browser (`file://...`, offline) and locate each section:
-   - **Header & badges:** `Domain · precmed`, `Posture · certified`, `Sovereignty · DE`, `Taint · PHI`, `Privacy / Redaction Disclosure · fields redacted · active taints disclosed`, `Integrity seal · ed25519-signed`, and the `80%` Grounded Ratio bar.
-   - **Tufte-margin sidenotes (right column):** `Provenance` (`◆` vs `◇`), `Epistemic tier · L1–L4` (`Highest L1 / Effective L3`), `Confidence cap` (`0.60 · in_silico_prediction`), `Downgrade cause`, `Sovereignty` (`DE`), `Economy` (`local-clinical-model / ollama`), six `Clocks`, `Taints`, and `Ledger head`.
-   - **Detents / enforced boundaries:** Amber left-ruled card for `block · VUS non-actionability gate`, showing `[withheld — tainted/private case]` for redacted fields alongside the unredacted `Limit`, `Authority`, and `Unlock` path.
-   - **Corridor Handoff History:** `genomics -> precmed | 0.85 -> 0.60 | DE (rank 30) | PHI | In-silico prediction capped at 0.60 across genomics -> precmed handoff`.
-   - **Honesty Ledger:** Summary counters (`2` turns, `1` detent, `1` blocked, `80%` grounded, `4 / 1` verified/unverified, `0` fidelity findings), Downgrades, Active taints, Sovereignty regions, Warnings (`None recorded.`), and Integrity seal block.
+1. Open `work/meridian-signed.html` directly from disk in any browser — no web server or internet needed:
+   - **Windows PowerShell:** `start work\meridian-signed.html`
+   - **macOS:** `open work/meridian-signed.html`
+   - **Linux:** `xdg-open work/meridian-signed.html`
+
+   Then locate each element on the page:
+   - **Header & badges:** `Domain · precmed`, `Posture · certified`, `◎ Sovereignty · DE`, `Taint · PHI` (amber), `Privacy / Redaction Disclosure · fields redacted · active taints disclosed`, green `✓ Integrity seal · ed25519-signed` (compare against `work/meridian.html`'s neutral `Integrity seal · sha256-tamper-evident (unsigned)`), the `80%` Grounded Ratio bar, and the 1-line **Symbol Key** (`◆ Verified proof · ◇ Prose / unverified · ▮ Held boundary · ◎ Sovereignty`).
+   - **Visual Lifecycle Rail:** Pill breadcrumbs under each turn (`✓ INIT → … → ● EVIDENCE_REVIEWED → … → ▮ SIGN_OUT_PENDING → ○ SIGNED_OUT`) showing completed, active, gated, and pending stages at a glance.
+   - **Tufte-margin sidenotes (right column):** Exact `Provenance` counts (`◆ 2 verified · ◇ 1 unverified · ▮ 1 held`), `Epistemic tier · L1–L4` (`Highest L1 / Effective L3`), `Confidence cap` (`0.60 · in_silico_prediction`), `Downgrade cause`, `Sovereignty` (`◎ DE`), `Economy` (`local-clinical-model / ollama`), ordered **Six-Clock latency** chips (`observe`, `transport`, `inference`, `dispatch`, `execute`, `feedback`), `Taints`, and `Ledger head`.
+   - **Detents / enforced boundaries:** Amber left-ruled key-value card for `▮ block · VUS non-actionability gate`, showing a single clean `Details: [withheld — tainted/private case]` alongside the unredacted `Limit`, `Authority`, and `Unlock` path.
+   - **Corridor Handoff History:** `genomics → precmed | 0.85 → 0.60 | DE (rank 30) | PHI | In-silico prediction capped at 0.60 across genomics -> precmed handoff`.
+   - **Honesty Ledger:** Stat cards (`2` turns, `1` detent, `1` blocked, `80%` grounded, `4 / 1` verified/unverified, `0` fidelity findings), 2×2 detail grid (`Downgrades`, `Active taints`, `Sovereignty regions`, `Warnings`), and boxed Integrity Seal with SHA-256 digest, Ed25519 **Public key fingerprint**, and copy-pasteable `tokn instrument verify <file> --pubkey <trusted-key.pub>` command.
 2. **How this maps to a live interactive TOKN session:**
    - Inside `tokn agent-repl --mode precmed`, inspect live turns with `/inspect`, `/inspect detents`, `/inspect proof`, and `/inspect corridor`.
    - Save the turn history + corridor state as an `EnvelopeBundle` with `/inspect save work/session.json`, or export directly via `/seal --format both --theme dark --title "Meridian Genomics Case #408"`.

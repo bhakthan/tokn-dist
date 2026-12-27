@@ -16,6 +16,11 @@ interactive REPL's **Calm Four-Verb Front Door** (`/latch`, `/inspect`,
 `/challenge`, `/seal`, plus `/posture`), and Step 8 gives you a self-directed
 header-sniffing challenge.
 
+> **First time using TOKN? Three words in plain English:**
+> - **Latch** = scan a folder's file names locally (0 tokens) and *recommend* the matching TOKN domain without turning anything on until you say `/latch apply`.
+> - **Corridor** = an ordered multi-domain path (for example `genomics → precmed → oncology`) where safety labels and confidence ceilings stay locked across handoffs.
+> - **Zero-LLM** = runs purely in Go on your machine in a few milliseconds — no model call, no API key, no internet.
+
 ## What's in this folder
 
 ```text
@@ -254,6 +259,7 @@ Expected human output:
   Corridor:    genomics -> precmed -> oncology (recommended: precmed)
   precmed: sample_variants.vcf
     Reason: clinical variant context
+  oncology: (prompt context)
     Reason: clinical variant corridor
   genomics: sample_variants.vcf
     Reason: VCF variants
@@ -402,14 +408,21 @@ artifacts remain.
 
 ## Step 7 — Guided Walkthrough: The Calm Four-Verb Front Door in `tokn agent-repl`
 
-Once you are ready to work interactively in one of the workspaces (for example,
-with local Ollama or any configured provider in `.env.example`), launch the
-interactive REPL from inside a workspace folder:
+Once you are ready to work interactively in one of the workspaces, you can try
+the Community-tier REPL right away with the built-in offline `mock` provider
+(no API key, no external MCP calls, and no trial required for `/latch`,
+`/posture`, `/inspect`, `/challenge`, and `/seal`):
 
 ```sh
 cd workspaces/tumor-board
-tokn agent-repl
+tokn agent-repl --mode default --mcp-disabled --model-provider mock -m mock
 ```
+
+> **Note on `/latch apply` into domain modes:** Reading `/latch`, `/latch dismiss`,
+> `/latch reset`, `/posture`, `/inspect`, `/challenge`, and `/seal` all work on
+> the free Community tier. Switching into a licensed vertical domain such as
+> `genomics` or `precmed` via `/latch apply` requires a free 14-day trial
+> (`tokn license trial`) or applicable license.
 
 Inside the REPL, TOKN gives you **four verbs** (`/latch`, `/inspect`,
 `/challenge`, `/seal`) and **one calibration dial** (`/posture`):

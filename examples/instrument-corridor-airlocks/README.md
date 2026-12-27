@@ -181,14 +181,14 @@ Grounded ratio: 81.8%
 Notice:         SHA-256 is tamper-evident, not a cryptographic signature; anyone with write access could recompute it.
 ```
 
-Open `work/corridor_a.html` in a browser (zero external fonts, scripts, or network calls) or inspect its HTML structure and verify it contains:
-- Header badges: `Posture · certified`, `Taint · PHI`, and **`Privacy / Redaction Disclosure · fields redacted · active taints disclosed`**
-- Turn 1 (`precmed`, `DE`), Turn 2 (`oncology`, `FR`, redacted VUS detent), and Turn 3 (`rw` general mode still carrying `PHI` taint and `0.60 · in_silico_variant_effect_cap`)
+Open `work/corridor_a.html` in a browser (Windows: `start work\corridor_a.html`; macOS: `open work/corridor_a.html`; Linux: `xdg-open work/corridor_a.html` — zero external fonts, scripts, or network calls) and verify it contains:
+- Header badges: `Posture · certified`, `◎ Sovereignty · DE, FR` (both jurisdictions!), `Taint · PHI`, **`Privacy / Redaction Disclosure · fields redacted · active taints disclosed`**, and neutral `Integrity seal · sha256-tamper-evident (unsigned)`
+- Visual lifecycle rails on Turns 1–2, `▮ blocked` amber proof mark on Turn 2's VUS gate, and Turn 3 (`rw` general mode still carrying `PHI` taint and `0.60 · in_silico_variant_effect_cap`)
 - **Corridor Handoff History** table listing all three transitions:
-  - `genomics → precmed`
-  - `precmed → oncology`
-  - `oncology → rw`
-  with sovereignty floors `FR DE (rank 30)` and propagated taint `PHI`.
+  - `genomics → precmed` (`DE (rank 30)`)
+  - `precmed → oncology` (`DE, FR (rank 30)`)
+  - `oncology → rw` (`DE, FR (rank 30)`)
+  all with propagated taint `PHI`.
 
 > **Optional cryptographic attestation:** Because Corridor A uses `certified` posture, `seal` reminds you to pass `--sign-key` for Ed25519 authorship attestation:
 > ```bash
@@ -299,11 +299,17 @@ What to inspect:
 
 ## Step 6 — Guided Interactive REPL Walkthrough
 
-Launch an offline REPL session in `genomics` mode under German residency using the built-in `mock` provider (no API key or network traffic):
+Choose the launch path matching your tier (pass `--mcp-disabled` offline so
+external MCP servers don't emit residency warnings under `--sovereignty DE`):
 
-```bash
-tokn agent-repl --mode genomics --sovereignty DE --model-provider mock -m mock
-```
+- **Community tier (no trial required — test `/posture`, `/inspect`, `/seal`, `/new`, `/resume` right now):**
+  ```bash
+  tokn agent-repl --mode default --sovereignty DE --mcp-disabled --model-provider mock -m mock
+  ```
+- **Trial or licensed tier (run `tokn license trial` first to live-switch across `genomics → precmed → oncology → rw`):**
+  ```bash
+  tokn agent-repl --mode genomics --sovereignty DE --mcp-disabled --model-provider mock -m mock
+  ```
 
 Walk through these commands inside the REPL and watch the airlock preserve every constraint:
 
