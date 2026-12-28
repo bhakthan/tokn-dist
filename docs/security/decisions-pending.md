@@ -2,13 +2,13 @@
 
 Use this as a short checklist of evidence to request, not a promise that
 unconfirmed controls are live.
-The [security overview](README.md) records observations for v0.3.100.
+The [security overview](README.md) records observations for v0.3.183.
 
 | Question | Current guidance |
 |---|---|
 | Can I authenticate a public download? | Verify both the signed manifest and the matching binary checksum |
-| Is this release immutable on GitHub? | Check the particular release; v0.3.100 reports `immutable: false` |
-| Does the download include an SBOM? | No SBOM assets are listed on v0.3.100 |
+| Is this release immutable on GitHub? | Check the particular release; v0.3.183 reports `immutable: false` |
+| Does the download include an SBOM? | No SBOM assets are listed on v0.3.183 |
 | Can I assume a public build attestation exists? | No; request evidence matching the exact downloaded artifact |
 | Is a macOS download notarized? | Do not infer this from TOKN's release signature; inspect the asset and release-specific evidence |
 | Is Developer licensing ready on Apple Silicon? | No; Community use and licence readiness are separate |

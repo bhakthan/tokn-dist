@@ -34,6 +34,9 @@ Models and external tools can return untrusted content.
 | Agent to host tools | Allowed actions can affect files, processes or networks | Use least privilege and a suitable sandbox when isolation is required |
 | TOKN to MCP or plugins | External code or services can receive data and act with their own permissions | Inspect and trust integrations deliberately; disable unneeded connections |
 | Worker or peer to reviewer | A reported success may be wrong or incomplete | Require tests and evidence; an authenticated message is not a correct answer |
+| Projects & dynamic workflows | Parallel threads or saved workflows could cross seams, launder taints, or inject untrusted specs | Use exclusive write seams or Git worktrees; monotonic taint/sovereignty corridors, strict simulated-run rejection, and exact saved-workflow domain opt-in stay enforced |
+| Studio local web UI | Local HTTP surface could be targeted by cross-origin requests or expose private state | Binds `127.0.0.1:8787` by default with strict nonce CSP, CSRF/Host/Origin checks, zero external requests, project-only saved-workflow loading, and tainted-content withholding; non-loopback binds require explicit auth |
+| Calibrated Dossiers | A signed dossier can still reflect bad input data or incomplete checks | Verify signatures offline (`tokn instrument verify --pubkey`, Ed25519 or FIPS 204 ML-DSA/hybrid) and inspect detents, advisories, and grounded ratios |
 | Download channel to machine | A corrupted or substituted binary could execute as you | Verify checksum and release signature before running it |
 
 Workspace trust, tool restrictions and domain safeguards help constrain

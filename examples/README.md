@@ -4,7 +4,7 @@ Synthetic, non-sensitive input files referenced by
 [GETTING_STARTED.md](../GETTING_STARTED.md), plus step-by-step walkthroughs
 that each run one real task end to end. None of them contain real data.
 
-Reviewed against **v0.3.160**; see the
+Reviewed against **v0.3.183**; see the
 [releases page](https://github.com/bhakthan/tokn-dist/releases/latest) for the
 latest binary. Minimum versions are per walkthrough; an older minimum is not
 release news. Only the ten most recent releases are retained. Use

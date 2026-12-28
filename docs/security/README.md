@@ -24,13 +24,13 @@ Download -> verify checksum AND signature -> configure data access -> run
 
 ## Current public-release evidence
 
-Checked against **v0.3.100**:
+Checked against **v0.3.183**:
 
 | Item | Observed status |
 |---|---|
-| Platform binaries | Five assets listed on the public release |
+| Platform binaries | Five assets listed on the public release (`windows_amd64`, `darwin_amd64`, `darwin_arm64`, `linux_amd64`, `linux_arm64`) |
 | Checksum manifest | `SHA256SUMS` listed |
-| Manifest signature | `SHA256SUMS.sig` listed |
+| Manifest signature | `SHA256SUMS.sig` listed (7 assets total) |
 | GitHub release immutability | The release API reports `immutable: false` for this tag |
 | SBOM downloads | No SBOM assets listed on this release |
 | Independent audit report | No report published in these guides |

@@ -4,7 +4,7 @@
 task, use tools, collaborate and check its work. Bring a cloud model or prepare
 a local setup; choose the workflows and controls your task needs.
 
-Updated for **v0.3.164**. Get current binaries from the
+Updated for **v0.3.183**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 This is a selected product overview; use the commands below for your installed build.
 Availability depends on your platform, licence, model and installed tools.
@@ -45,6 +45,121 @@ edit files and run development tools, subject to your permissions. Builds and
 tests still need the project's own toolchain.
 
 Walkthrough: [first ten minutes](examples/first-ten-minutes/README.md).
+
+## TOKN Studio — guided workflows and a minimal local web launchpad
+
+Start exploring deep domains without memorizing flags or even configuring an
+API key. **TOKN Studio** (`tokn studio`, `--experience guided`, or `/guided`
+and `/studio` inside a session) wraps TOKN behind four plain actions
+(**Ask / Build**, **Check**, **Fix / Challenge**, **Export Report**), a
+three-step Posture Dial (**Sandbox**, **Build**, **Audit-Ready**), deterministic
+Goal Cards, plain-language Detent cards with safe unlock steps, and automatic
+session undo checkpoints — while preserving explicit domain opt-in and every
+hard safety boundary.
+
+- **Six zero-key starter sandboxes:** `battery-passport-check`,
+  `clinical-variant-triage`, `csv-sqlite-dashboard`, `finrisk-10k-check`,
+  `geo-parcel-audit`, and `legal-brief-citecheck`.
+- **Minimal local web launchpad:** `tokn studio web` serves a zero-external-request
+  UI on `127.0.0.1:8787` (strict nonce CSP, CSRF/Host/Origin checks) with live
+  Projects & Dynamic Workflow controls, adjudication candidate previews, and
+  `/api/studio/handshake` parity for Synapse.
+
+```sh
+tokn studio starters
+tokn studio try --id geo-parcel-audit
+tokn studio goal "Audit parcel CRS before computing hectares"
+tokn studio web
+```
+
+Walkthrough: [TOKN Studio & local web UI](examples/studio-guided-ui/README.md) · `/learn studio`.
+
+## TOKN Projects & Dynamic Workflows — scoped multi-thread workspaces
+
+For multi-part work that outgrows a single chat, **`tokn project`** (and
+`/project` in the REPL) creates durable, workspace-confined projects under
+gitignored `.nospace/projects/<id>/` with cross-process file locks and run
+leases:
+
+- **Living full-session threads with exclusive seams or Git worktrees:** Plan
+  disjoint file/folder/glob ownership seams or branch-backed worktrees, run
+  parallel waves, and drive threads across turns with `continue`, monotonic
+  `fork`, `steer`, `retry` (failed), and `requeue` (rejected). Unrecovered file
+  edits fail the thread rather than silently approving missing outputs.
+- **Versioned shared memory & human adjudication:** Five default channels
+  (`decisions`, `facts`, `artifacts`, `review_notes`, `glossary`) plus custom
+  channels with trust floors, TTLs, and anti-taint-laundering policies
+  (`inherit`, `block_tainted_writes`, `strict_local_only`). Competing assertions
+  from different threads, operators, or workflows raise automatic contradictions
+  in the `adjudicate` inbox (with content previews in Studio).
+- **Dynamic workflows inside projects (`tokn project workflow`):** Run or plan
+  all 8 bundled and dynamic-controller templates (`adversarial-review`,
+  `adversarial-verification`, `deep-research`, `find-and-refute`,
+  `iterative-refine`, `multi-angle-draft`, `self-organize`, `vote`) plus saved
+  workflows directly inside a project — inheriting monotonic taint/sovereignty
+  corridors, domain capsules, shared project budgets, cached `resume`, reusable
+  `save`, and actor-qualified memory publication.
+- **Independent review, verified Git stitching & sealed dossiers:** Run
+  deterministic, model, or human reviews and bounded review loops
+  (`--max-revisions`, `--escalate-on-deadlock`; rejected reviews exit non-zero),
+  preview and apply verified three-way Git merges (`tokn project git-stitch`
+  with automatic rollback on verification failure), inspect unified
+  thread+workflow six-clock metrology (`tokn project metrology`), and seal
+  offline-verifiable Ed25519 or FIPS 204 ML-DSA/hybrid dossiers. Simulated
+  (`--simulate`) and stub (`mock`/`fake`) runs are tagged simulated and refused
+  approval, memory publication, and sealing.
+
+```sh
+tokn project workflow templates --json
+tokn project create audit-q4 --posture instrument
+tokn project plan audit-q4 --spec plan-spec.json --deterministic
+tokn project stitch audit-q4 --seal
+```
+
+Walkthrough: [TOKN Projects & Dynamic Workflows](examples/projects-orchestration/README.md) · `/learn projects`.
+
+## Calibrated Domain Instrument — offline checks, post-quantum dossiers & MCP co-processor
+
+**`tokn instrument`** turns TOKN into a deterministic, air-gap-ready domain
+calibration and sealing co-processor (Community tier, zero model tokens for
+local commands):
+
+- **Workspace latching & 3 postures:** `tokn instrument latch` recommends a
+  domain or cross-domain corridor without activating hooks; inside a session,
+  switch between `EXPLORE`, `INSTRUMENT`, and `CERTIFIED` via `/posture` (with
+  claim-level `◆`/`◇` grounding checks in `CERTIFIED` posture and live
+  taint-driven egress enforcement).
+- **Seven zero-LLM domain checks:** `tokn instrument check --domain <d>` runs
+  offline validators for `batterypass`, `finrisk`, `geospatial`, `legalai`,
+  `powergrid`, `precmed`, and `structbio`, exiting non-zero on failure.
+- **Offline Tufte-margin dossiers with post-quantum signing:** Seal turn
+  envelopes (`tokn instrument seal` or headless `tokn agent-run --seal-out`)
+  into self-contained HTML and JSON-LD dossiers signed with Ed25519, FIPS 204
+  `mldsa65`/`mldsa87`, or `hybrid-ed25519-mldsa65`/`hybrid-ed25519-mldsa87`
+  (`tokn instrument keygen --alg`), and verify offline with
+  `tokn instrument verify --pubkey`.
+- **Fail-closed run comparison & MCP co-processor:** Gate model or prompt
+  changes with `tokn instrument diff` and `tokn instrument replay --fail-on-regression`,
+  or expose 5 deterministic instrument tools (`instrument_latch`,
+  `instrument_check`, `instrument_seal`, `instrument_verify`, `instrument_diff`)
+  to Copilot CLI, Claude Code, or Cursor via `tokn serve --instrument-mcp`.
+
+Walkthroughs: [PQC sealing, replay & MCP co-processor](examples/instrument-pqc-replay-mcp/README.md),
+[workspace latch](examples/instrument-workspace-latch/README.md),
+[calibrated dossiers](examples/instrument-calibrated-dossiers/README.md),
+[corridor airlocks](examples/instrument-corridor-airlocks/README.md), and
+[run metrology](examples/instrument-run-metrology/README.md) · `/learn instrument`.
+
+## Proactive next-steering & inline ghost-text autocomplete
+
+In interactive sessions (`tokn` / `tokn agent-repl`), `/suggest` provides both
+**mid-run next-steering prompts** (`Enter` continue next, `Ctrl+Q` queue,
+`Ctrl+D` dismiss) and **debounced mid-sentence inline ghost-text completion**
+(`Tab` / `→` accept, `Alt+→` word-by-word, `Esc` / `Alt+D` dismiss) across
+cloud and `--air-gap --sovereignty LOCAL` models, with file-based prompt
+overrides under `.nospace/prompts/autosuggest/`.
+
+Walkthrough: [proactive autosuggest & inline autocomplete](examples/proactive-autosuggest/README.md) · `/learn autosuggest`.
 
 ## Bring your own models — local or cloud
 
@@ -105,12 +220,12 @@ and [local tabular prediction](TABULAR.md).
 ## Typed decisions — fast, bounded judgments beside the LLM
 
 **System One** asks typed questions rather than requesting an essay: a choice,
-a probability or a score. Use it for triage, routing and bulk labelling.
-Backends include Jev, OpenAI/Azure Decisions API, Microsoft-Decision-1,
-Nimble, Google Gemini Decisions and self-hosted Clef models. For video, audio,
-image and PDF evidence, the Gemini backend defaults to `gemini-decision-2` from
-v0.3.164; `gemini-decision-1` stays selectable with `SYSTEMONE_MODEL`. TOKN has
-not yet verified `gemini-decision-2` live.
+a probability, a bounding box, or a score. Use it for triage, routing, image
+localization and bulk labelling. Backends include TypeSafe Jev (`jev-1.16.0`
+LTSafe, `jev-1.14.0`, `jev-latest`, with PNG/JPEG image assets and `box`
+localization), OpenAI/Azure Decisions API, Microsoft-Decision-1, Nimble, Google
+Gemini Decisions (`gemini-decision-2` default, `gemini-decision-1` selectable
+with `SYSTEMONE_MODEL`) and self-hosted Clef models.
 
 ```sh
 tokn system-one models
@@ -196,15 +311,35 @@ Walkthroughs: [loops and checks](examples/loops-and-ship-ready/README.md),
 
 ## Self-organizing teams of agents — scale without a central orchestrator
 
-`tokn agora org` lets workers claim tasks, share findings and submit patches.
-The host verifies work before merging. Workers can use local model endpoints
-or run on other machines; remote operation needs explicit setup.
+`tokn agora org` coordinates durable agent teams through dependency-aware work
+queues with path-backed claims, stale-claim fencing, evidence-linked findings,
+operator question inboxes, deterministic team digests, and active-session
+contention timelines. Workers can use local model endpoints or run on other
+machines; remote operation needs explicit setup.
 
 Plan capacity and model-call costs before scaling out. Local models require
 staged weights and sufficient memory. A worker reporting success is not a
 substitute for verification.
 
 Walkthrough: [agent organization](examples/agent-organization/README.md).
+
+## Enterprise Data Analytics — four-graph DataBridge, offline SQL & Self-Judge
+
+`tokn data-analytics` (and `--mode dataanalytics`) brings air-gap-first
+enterprise analytics without external warehouse lock-in:
+
+- **Offline read-only SQL over CSV & SQLite (`tokn data-analytics exec`):**
+  Validate read-only SQL, execute against local CSV folders or SQLite
+  databases, write SHA-256 verified CSV + JSON sidecars, and reassess affected
+  downstream datasets and rules via a Lineage DAG.
+- **Four-graph DataBridge:** Manage Knowledge, Logical, Physical, and Scoped
+  User graphs over Apache Ossie and local RDF with two-phase commits and local
+  SPARQL querying.
+- **L0–L3 hierarchical skills & independent Self-Judge:** Separate procedural
+  skills from domain facts and audit materialized artifacts with an isolated
+  read-only Self-Judge (`tokn data-analytics judge`).
+
+Walkthrough: [enterprise data analytics](examples/enterprise-data-analytics/README.md) · `/learn databridge`.
 
 ## Software factory: a gated pipeline of agent roles
 
@@ -274,16 +409,19 @@ a network service needs authentication and deliberate exposure controls.
 Walkthroughs: [coding CLIs](examples/coding-clis/README.md),
 [MCP server](examples/mcp-server/README.md) and [T3 Code](examples/t3code/README.md).
 
-## Images, browser work and knowledge
+## Images, browser work, structural search and knowledge
 
 With appropriate models and dependencies, TOKN can work with images, drive a
-browser, and prepare reusable knowledge artifacts.
+browser, search 3D protein structures, generate receipt-grounded explainer
+videos, and prepare reusable knowledge artifacts.
 
 | Task | Walkthrough |
 |---|---|
 | Repeatable, code-first browser work | [Webwright](examples/webwright/README.md) |
 | Screenshot-guided browser actions | [Computer-use models](examples/computer-use-models/README.md) |
 | Photo damage checks with human referrals | [Loss inspection](examples/insurance-loss-inspection/README.md) |
+| Fast DALI-style 3D protein structure search & AlphaFold2/3 pLDDT/PAE triage (`tokn via-align`) | [VIA-align structural search](examples/via-align/README.md) |
+| Receipt-grounded code-first explainer videos (`tokn explain-video`) | [Explain video walkthrough](examples/explain-video-transcriptomics/README.md) |
 | Draft a reviewable ontology from tables | [Ontology from tables](examples/ontology-from-tables/README.md) |
 | Validate Apache Ossie semantic models, exchange ontology and mapping bundles, and load RDF offline (v0.3.164+) | [Apache Ossie interchange](examples/ossie-semantic-interchange/README.md) |
 | Walk a utility grid's Apache Ossie model through validation, joins, interchange and a guided edit (v0.3.164+) | [Alder Valley power-grid tutorial](examples/ossie-powergrid-domain-tutorial/README.md) |
@@ -304,7 +442,8 @@ additional preflight and review requirements; see their
 
 ## Domain harnesses
 
-TOKN offers **38 domain modes** with field-specific tools, checks and review
+TOKN offers **39 domain plug modes** plus **`dataanalytics`** (**56 selectable
+agent and domain modes total**), with field-specific tools, checks and review
 workflows. Launch an entitled mode with `tokn agent-repl --mode <name>`.
 Inspect your installed roster with `tokn introspect --section modes`.
 
@@ -316,6 +455,7 @@ Inspect your installed roster with `tokn introspect --section modes`.
 | `climsci` | Climate analysis |
 | `clintrial` | Clinical-trial analysis |
 | `compbio` | Computational biology workflows |
+| `connectomics` | Version-pinned EM/optical reconstruction, proofreading QC and circuit analysis |
 | `cybersec` | Defensive cybersecurity |
 | `drugdisc` | Drug-discovery analysis |
 | `edagent` | Sandbox-only emergency-department scenarios |
@@ -411,9 +551,19 @@ inspect one control each. The egress and lock sections describe your local
 configuration, so review them before you share the output. Walkthrough:
 [harness controls & multi-domain chaining](examples/harness-controls-and-domain-chaining/README.md).
 
+**Regional Data Sovereignty (`--sovereignty`, `tokn sovereignty`), 3-Pillar Routing (`tokn route`), and Pre-Write Implementation Fidelity Guard (`/fidelity`).**
+Enforce 12 regional data-residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`,
+`US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`; env `TOKN_SOVEREIGNTY`) on any
+command, route prompts offline across Token / Context / Intelligence pillars
+(`tokn route`), and guard edits against silent truncation or deletion of
+biological sequences and structured data (JSON, JSONL, CSV/TSV, YAML, TOML,
+SQL seed fixtures, and lookup maps) before disk is modified.
+
 Review data before sharing it with a model or saving it. Scope tool permissions
 to the job, and use an appropriate sandbox where isolation is required.
-Walkthroughs: [macOS getting started](examples/macos-getting-started/README.md),
+Walkthroughs: [sovereignty & residency](examples/sovereignty-residency/README.md),
+[3-pillar harness routing](examples/harness-routing-three-pillars/README.md),
+[macOS getting started](examples/macos-getting-started/README.md),
 [harness controls & multi-domain chaining](examples/harness-controls-and-domain-chaining/README.md),
 [custom hooks](examples/custom-hooks/README.md),
 [memory](examples/memory/README.md) and

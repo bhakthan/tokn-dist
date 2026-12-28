@@ -4,7 +4,7 @@ TOKN is **bring-your-own-model**. Choose a hosted provider or prepare a local
 runtime and model. The Community previews and rules-based judgments need
 neither; start with [GETTING_STARTED.md](GETTING_STARTED.md) for that path.
 
-Updated for **v0.3.100**. Replace every uppercase placeholder below.
+Updated for **v0.3.183**. Replace every uppercase placeholder below.
 Use model IDs available to your account or installed runtime rather than
 assuming an old example model is still offered.
 
@@ -231,9 +231,26 @@ separately. Do not assume a GGUF file can be used as an ONNX model.
 
 ### Mock — smoke tests only
 
-`mock` is not a real assistant. A canned response does not demonstrate that
-your hosted credentials, local model or tool-use path works.
+`mock` and `fake` are not real assistants. A canned response does not
+demonstrate that your hosted credentials, local model or tool-use path works.
+In **TOKN Projects**, `mock`, `fake`, and `--simulate` runs are tagged
+simulated and are refused approval, memory publication, and dossier sealing.
 Select a real provider before evaluating model behaviour.
+
+## 3b. Residency, egress & air-gap controls
+
+Use environment variables or flags to pin where model traffic is allowed to go:
+
+| Variable / Flag | Purpose |
+|---|---|
+| `TOKN_SOVEREIGNTY` / `--sovereignty <region>` | Enforce one of 12 residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`, `US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`) |
+| `TOKN_AIR_GAP=1` / `--air-gap` | Restrict model execution to local providers (`ollama`, `gguf`, `onnx`) across CLI, REPL, Projects, and Workflows |
+| `TOKN_ALLOWED_PROVIDERS` / `~/.tokn/config/egress-allowlist.yaml` | User-global provider/host allowlist that repository `.nospace/config.yaml` files can never widen |
+
+Inspect active boundaries offline with `tokn sovereignty status` and
+`tokn config egress`. In **TOKN Projects** (`tokn project run` / `workflow run`)
+and **TOKN Studio** (`tokn studio web`), you can also pass explicit `--provider`
+and `--model` overrides per command or per thread.
 
 ## 4. Verify it's wired up
 

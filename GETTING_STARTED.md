@@ -5,7 +5,7 @@ model provider or trial activation**. The optional model-backed steps are
 labelled separately and can send your supplied data to the chosen provider.
 Expected output helps you tell success from failure without guessing.
 
-Updated for **v0.3.100**. Older minimum-version notes identify when a feature
+Updated for **v0.3.183**. Older minimum-version notes identify when a feature
 became available; they are not recommendations to install an old release.
 
 ```mermaid
@@ -154,10 +154,10 @@ tokn version
 ```
 
 Expected: the installed version, OS/architecture and a `variant:` field.
-This guide describes v0.3.100; the current public download reports
+This guide is checked against v0.3.183; the current public download reports
 `variant: public`. That means the embedded wiki is excluded, not the previews,
-lessons or judgment engine. The shorter `tokn --version` does not print all
-these fields.
+lessons, Studio starters, Instrument checks, or judgment engine. The shorter
+`tokn --version` does not print all these fields.
 
 ```text
 tokn community list
@@ -679,9 +679,31 @@ embedded wiki does not ship with it:
 
 ```text
 /learn community
+/learn studio
+/learn projects
+/learn instrument
+/learn autosuggest
 /learn judgments
 /learn system-one
 ```
+
+### Try next — still zero API key, zero trial
+
+You can keep exploring TOKN's newer capabilities offline before adding any key:
+
+- **TOKN Studio guided starters & local web UI:** run `tokn studio starters`,
+  create a sandbox with `tokn studio try --id geo-parcel-audit`, or open the
+  minimal local web UI with `tokn studio web` (`http://127.0.0.1:8787`).
+  → [Studio & local web UI walkthrough](examples/studio-guided-ui/README.md)
+- **Calibrated Domain Instrument (checks, PQC keys, dossiers & MCP):** run
+  `tokn instrument latch`, `tokn instrument check --domain geospatial --text "EPSG:3857 area"`,
+  and `tokn instrument keygen --alg hybrid-ed25519-mldsa65`.
+  → [Instrument PQC, replay & MCP walkthrough](examples/instrument-pqc-replay-mcp/README.md)
+- **TOKN Projects & Dynamic Workflows (offline planning, adjudication & simulation):**
+  list templates with `tokn project workflow templates --json`, plan seams with
+  `tokn project plan`, test contradiction detection with `tokn project adjudicate`,
+  and simulate workflows with `tokn project workflow run ... --simulate`.
+  → [Projects & Dynamic Workflows walkthrough](examples/projects-orchestration/README.md)
 
 The domain previews and the offline judgment examples in sections 2 and 3 need
 none of this. They were the point of this guide.
