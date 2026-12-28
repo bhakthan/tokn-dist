@@ -21,7 +21,7 @@ Separate explicit action: feedback submission
 | Update checks and downloads | Startup checks or `tokn update` | Release metadata and artifacts from the public GitHub channel |
 | Feedback | You invoke `tokn feedback` or `/feedback` | Your message is transmitted; review it for sensitive content |
 | MCP connections | Enabled integration startup or tool use | A local subprocess or remote server can receive tool inputs |
-| Studio local web server | You run `tokn studio web` | Serves locally on `127.0.0.1:8787` with zero external requests (no CDNs, fonts, or telemetry calls); model calls happen only if a provider is configured and invoked |
+| Studio local web server | You run `tokn studio web` | Serves locally on `127.0.0.1:8787` with zero external requests by default (`--air-gap=true`, no CDNs, fonts, or telemetry calls); using a cloud model requires `--air-gap=false`, which also re-enables startup install registration unless `TOKN_NO_REGISTER=1` is set |
 | Search, browsers and specialist services | You enable or invoke the relevant workflow | Requests go to those services; check the walkthrough and provider policy |
 | Model/package preparation | You explicitly download models or install dependencies | Requires a connected preparation step; not an offline inference operation |
 

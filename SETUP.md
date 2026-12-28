@@ -233,9 +233,9 @@ separately. Do not assume a GGUF file can be used as an ONNX model.
 
 `mock` and `fake` are not real assistants. A canned response does not
 demonstrate that your hosted credentials, local model or tool-use path works.
-In **TOKN Projects**, `mock`, `fake`, and `--simulate` runs are tagged
-simulated and are refused approval, memory publication, and dossier sealing.
-Select a real provider before evaluating model behaviour.
+In **TOKN Projects**, `mock`, `fake`, `--simulate`, and `--deterministic` runs
+are tagged simulated and are refused approval, memory publication, and dossier
+sealing. Select a real provider before evaluating model behaviour.
 
 ## 3b. Residency, egress & air-gap controls
 
@@ -243,14 +243,17 @@ Use environment variables or flags to pin where model traffic is allowed to go:
 
 | Variable / Flag | Purpose |
 |---|---|
-| `TOKN_SOVEREIGNTY` / `--sovereignty <region>` | Enforce one of 12 residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`, `US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`) |
-| `TOKN_AIR_GAP=1` / `--air-gap` | Restrict model execution to local providers (`ollama`, `gguf`, `onnx`) across CLI, REPL, Projects, and Workflows |
-| `TOKN_ALLOWED_PROVIDERS` / `~/.tokn/config/egress-allowlist.yaml` | User-global provider/host allowlist that repository `.nospace/config.yaml` files can never widen |
+| `TOKN_SOVEREIGNTY` / `--sovereignty <region>` | Enforce one of 12 residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`, `US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`) on agent, REPL, and Project model calls (`tokn system-one` does not enforce it yet) |
+| `TOKN_AIR_GAP=1` / `--air-gap` | Restrict `agent-run`, `agent-repl`, `project run`, and `project workflow run` to loopback model endpoints and turn off web tools (aliases: `NOSPACE_AIR_GAP`, `TOKN_OFFLINE`). Other commands, including `tokn system-one`, need their own `--air-gap` flag. This is not a network kill switch |
+| `TOKN_ALLOWED_PROVIDERS` / `~/.tokn/config/egress-allowlist.yaml` | User-global provider/host allowlist that repository `.nospace/config.yaml` files can never widen (does not apply to `tokn system-one`) |
 
 Inspect active boundaries offline with `tokn sovereignty status` and
-`tokn config egress`. In **TOKN Projects** (`tokn project run` / `workflow run`)
-and **TOKN Studio** (`tokn studio web`), you can also pass explicit `--provider`
-and `--model` overrides per command or per thread.
+`tokn config egress`. In **TOKN Projects** (`tokn project run`,
+`tokn project workflow run`, and `tokn project thread add`), you can pass
+explicit `--provider` and `--model` overrides per command or per thread.
+**TOKN Studio web** (`tokn studio web`) reads `NOSPACE_MODEL_PROVIDER` and
+`NOSPACE_MODEL_NAME` from the environment (and requires `--air-gap=false` to
+use a cloud provider).
 
 ## 4. Verify it's wired up
 

@@ -61,14 +61,16 @@ hard safety boundary.
   `clinical-variant-triage`, `csv-sqlite-dashboard`, `finrisk-10k-check`,
   `geo-parcel-audit`, and `legal-brief-citecheck`.
 - **Minimal local web launchpad:** `tokn studio web` serves a zero-external-request
-  UI on `127.0.0.1:8787` (strict nonce CSP, CSRF/Host/Origin checks) with live
-  Projects & Dynamic Workflow controls, adjudication candidate previews, and
-  `/api/studio/handshake` parity for Synapse.
+  UI on `127.0.0.1:8787` (strict nonce CSP, CSRF/Host/Origin checks; air-gapped
+  by default) with Projects & Dynamic Workflow controls, adjudication candidate
+  previews, and `/api/studio/handshake` parity for compatible Studio clients.
+  Running threads or workflows needs a local model, or a cloud model with
+  `--air-gap=false`. Session undo works in the REPL only.
 
 ```sh
 tokn studio starters
-tokn studio try --id geo-parcel-audit
-tokn studio goal "Audit parcel CRS before computing hectares"
+tokn studio try geo-parcel-audit
+tokn studio goal --objective "Audit parcel CRS before computing hectares"
 tokn studio web
 ```
 
@@ -87,11 +89,12 @@ leases:
   `fork`, `steer`, `retry` (failed), and `requeue` (rejected). Unrecovered file
   edits fail the thread rather than silently approving missing outputs.
 - **Versioned shared memory & human adjudication:** Five default channels
-  (`decisions`, `facts`, `artifacts`, `review_notes`, `glossary`) plus custom
-  channels with trust floors, TTLs, and anti-taint-laundering policies
-  (`inherit`, `block_tainted_writes`, `strict_local_only`). Competing assertions
-  from different threads, operators, or workflows raise automatic contradictions
-  in the `adjudicate` inbox (with content previews in Studio).
+  (`decisions`, `facts`, `artifacts`, `review_notes`, `glossary` — with a 7-day
+  TTL on `facts`) plus custom CLI channels (`name:scope:trust:taintpolicy`)
+  with trust floors and anti-taint-laundering policies (`inherit`,
+  `block_tainted_writes`, `strict_local_only`). Competing assertions from
+  different threads, operators, or workflows raise automatic contradictions in
+  the `adjudicate` inbox (with content previews in Studio).
 - **Dynamic workflows inside projects (`tokn project workflow`):** Run or plan
   all 8 bundled and dynamic-controller templates (`adversarial-review`,
   `adversarial-verification`, `deep-research`, `find-and-refute`,
@@ -103,17 +106,22 @@ leases:
   deterministic, model, or human reviews and bounded review loops
   (`--max-revisions`, `--escalate-on-deadlock`; rejected reviews exit non-zero),
   preview and apply verified three-way Git merges (`tokn project git-stitch`
-  with automatic rollback on verification failure), inspect unified
-  thread+workflow six-clock metrology (`tokn project metrology`), and seal
-  offline-verifiable Ed25519 or FIPS 204 ML-DSA/hybrid dossiers. Simulated
-  (`--simulate`) and stub (`mock`/`fake`) runs are tagged simulated and refused
-  approval, memory publication, and sealing.
+  with automatic rollback on verification failure), inspect unified thread and
+  workflow token/cost totals plus six-clock timing for threads
+  (`tokn project metrology`), and seal offline-verifiable dossiers (unsigned
+  SHA-256 tamper-evident by default; signed with Ed25519 or FIPS 204
+  ML-DSA/hybrid when you pass `--sign-key` or `--pqc-key`). Simulated
+  (`--simulate`, `--deterministic`) and stub (`mock`/`fake`) runs are tagged
+  simulated and refused approval, memory publication, and sealing.
 
 ```sh
+# Using plan-spec.json from examples/projects-orchestration/
 tokn project workflow templates --json
 tokn project create audit-q4 --posture instrument
 tokn project plan audit-q4 --spec plan-spec.json --deterministic
-tokn project stitch audit-q4 --seal
+tokn project run audit-q4 --provider ollama --model <model>
+tokn project review audit-q4 <thread-id> --deterministic   # repeat per thread
+tokn project stitch audit-q4 --seal                        # add --sign-key or --pqc-key to sign
 ```
 
 Walkthrough: [TOKN Projects & Dynamic Workflows](examples/projects-orchestration/README.md) · `/learn projects`.
@@ -131,18 +139,26 @@ local commands):
   taint-driven egress enforcement).
 - **Seven zero-LLM domain checks:** `tokn instrument check --domain <d>` runs
   offline validators for `batterypass`, `finrisk`, `geospatial`, `legalai`,
-  `powergrid`, `precmed`, and `structbio`, exiting non-zero on failure.
-- **Offline Tufte-margin dossiers with post-quantum signing:** Seal turn
-  envelopes (`tokn instrument seal` or headless `tokn agent-run --seal-out`)
-  into self-contained HTML and JSON-LD dossiers signed with Ed25519, FIPS 204
-  `mldsa65`/`mldsa87`, or `hybrid-ed25519-mldsa65`/`hybrid-ed25519-mldsa87`
-  (`tokn instrument keygen --alg`), and verify offline with
-  `tokn instrument verify --pubkey`.
+  `powergrid`, `precmed`, and `structbio`, exiting non-zero on failure. Input
+  with no matching domain signals returns `PASS` (`not applicable`, exit 0) —
+  `PASS` can mean nothing was checked.
+- **Offline Tufte-margin dossiers with optional post-quantum signing:** Seal
+  turn envelopes (`tokn instrument seal` or headless `tokn agent-run --seal-out`)
+  into self-contained HTML and JSON-LD dossiers. Dossiers are unsigned SHA-256
+  tamper-evident by default; pass `--sign-key` (or `--seal-sign-key` on
+  `agent-run`) with an Ed25519, FIPS 204 `mldsa65`/`mldsa87`, or
+  `hybrid-ed25519-mldsa65`/`hybrid-ed25519-mldsa87` key
+  (`tokn instrument keygen --alg <alg> --out <prefix>`), and verify offline
+  with `tokn instrument verify --pubkey` (`VALID` alone without `--pubkey`
+  confirms integrity, not a signature).
 - **Fail-closed run comparison & MCP co-processor:** Gate model or prompt
-  changes with `tokn instrument diff` and `tokn instrument replay --fail-on-regression`,
-  or expose 5 deterministic instrument tools (`instrument_latch`,
-  `instrument_check`, `instrument_seal`, `instrument_verify`, `instrument_diff`)
-  to Copilot CLI, Claude Code, or Cursor via `tokn serve --instrument-mcp`.
+  changes with `tokn instrument diff` or
+  `tokn instrument replay <dossier> --provider <p> --model <m> --fail-on-regression`
+  (use `--offline-mirror` for baseline integrity checks), or expose only the 5
+  deterministic instrument tools (`instrument_latch`, `instrument_check`,
+  `instrument_seal`, `instrument_verify`, `instrument_diff`) to external coding
+  agents via `tokn serve --instrument-mcp --air-gap --tools instrument_`
+  (without `--tools instrument_`, `serve` exposes the full default tool set).
 
 Walkthroughs: [PQC sealing, replay & MCP co-processor](examples/instrument-pqc-replay-mcp/README.md),
 [workspace latch](examples/instrument-workspace-latch/README.md),
@@ -225,7 +241,8 @@ localization and bulk labelling. Backends include TypeSafe Jev (`jev-1.16.0`
 LTSafe, `jev-1.14.0`, `jev-latest`, with PNG/JPEG image assets and `box`
 localization), OpenAI/Azure Decisions API, Microsoft-Decision-1, Nimble, Google
 Gemini Decisions (`gemini-decision-2` default, `gemini-decision-1` selectable
-with `SYSTEMONE_MODEL`) and self-hosted Clef models.
+with `SYSTEMONE_MODEL`; TOKN has not yet verified `gemini-decision-2` live) and
+self-hosted Clef models.
 
 ```sh
 tokn system-one models
@@ -278,7 +295,7 @@ proof certificates, and checkable audit records.**
   tokn toknish check task.tokn                    # validate syntax, units, and effects
   tokn toknish proof update task.tokn             # generate an offline proof certificate
   tokn toknish proof check task.tokn              # replay the certificate with zero model calls
-  tokn toknish verify-artifact <artifact>         # independently verify emitted artifacts
+  tokn toknish verify-artifact task.tokn --kind worktree --artifact diff.txt  # independently verify emitted artifacts
   tokn toknish audit <session-id> --gloss         # read a session audit record in plain English
   ```
 
@@ -420,7 +437,7 @@ videos, and prepare reusable knowledge artifacts.
 | Repeatable, code-first browser work | [Webwright](examples/webwright/README.md) |
 | Screenshot-guided browser actions | [Computer-use models](examples/computer-use-models/README.md) |
 | Photo damage checks with human referrals | [Loss inspection](examples/insurance-loss-inspection/README.md) |
-| Fast DALI-style 3D protein structure search & AlphaFold2/3 pLDDT/PAE triage (`tokn via-align`) | [VIA-align structural search](examples/via-align/README.md) |
+| Fast DALI-style 3D protein structure search & AlphaFold2/3 pLDDT/PAE triage (`tokn via-align`; full search needs Linux, WSL2 or Docker plus `mkdssp` 4.3+) | [VIA-align structural search](examples/via-align/README.md) |
 | Receipt-grounded code-first explainer videos (`tokn explain-video`) | [Explain video walkthrough](examples/explain-video-transcriptomics/README.md) |
 | Draft a reviewable ontology from tables | [Ontology from tables](examples/ontology-from-tables/README.md) |
 | Validate Apache Ossie semantic models, exchange ontology and mapping bundles, and load RDF offline (v0.3.164+) | [Apache Ossie interchange](examples/ossie-semantic-interchange/README.md) |
@@ -442,10 +459,11 @@ additional preflight and review requirements; see their
 
 ## Domain harnesses
 
-TOKN offers **39 domain plug modes** plus **`dataanalytics`** (**56 selectable
-agent and domain modes total**), with field-specific tools, checks and review
-workflows. Launch an entitled mode with `tokn agent-repl --mode <name>`.
-Inspect your installed roster with `tokn introspect --section modes`.
+TOKN offers **39 domain plug modes** plus **`dataanalytics`** (**57 selectable
+agent and domain modes total**; `tokn introspect` lists 56, omitting `workiq`),
+with field-specific tools, checks and review workflows. Launch an entitled mode
+with `tokn agent-repl --mode <name>`. Inspect your installed roster with
+`tokn introspect --section modes`.
 
 | Mode | Focus |
 |---|---|
@@ -489,8 +507,9 @@ Inspect your installed roster with `tokn introspect --section modes`.
 | `tradecomp` | Trade-compliance review |
 | `transcriptomics` | RNA-seq quality and analysis |
 
-Community includes fixed read-only previews for power-grid, geospatial and
-Battery Passport checks. Full domain workflows require appropriate entitlement;
+Community includes fixed read-only previews for air-quality, Battery Passport,
+financial-materiality, geospatial and power-grid checks (plus `dataanalytics`).
+Full domain workflows require appropriate entitlement;
 some accept only synthetic or sandbox inputs. `synbio` is excluded from
 self-issued trials and requires explicit administrator approval. **A licence
 does not bypass safety gates.** Installing a skill pack does not unlock a domain.
@@ -551,13 +570,16 @@ inspect one control each. The egress and lock sections describe your local
 configuration, so review them before you share the output. Walkthrough:
 [harness controls & multi-domain chaining](examples/harness-controls-and-domain-chaining/README.md).
 
-**Regional Data Sovereignty (`--sovereignty`, `tokn sovereignty`), 3-Pillar Routing (`tokn route`), and Pre-Write Implementation Fidelity Guard (`/fidelity`).**
+**Regional Data Sovereignty (`--sovereignty`, `tokn sovereignty`), 3-Pillar Routing (`tokn route`), and Pre-Write Implementation Fidelity Guard.**
 Enforce 12 regional data-residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`,
-`US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`; env `TOKN_SOVEREIGNTY`) on any
-command, route prompts offline across Token / Context / Intelligence pillars
-(`tokn route`), and guard edits against silent truncation or deletion of
-biological sequences and structured data (JSON, JSONL, CSV/TSV, YAML, TOML,
-SQL seed fixtures, and lookup maps) before disk is modified.
+`US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`; env `TOKN_SOVEREIGNTY`) on agent,
+REPL, and Project model calls (`tokn system-one` does not enforce it yet); plan
+routing offline across Token, Context, and Intelligence pillars using `cost`,
+`balance`, and `intelligence` profiles (`tokn route`); and guard edits against
+silent truncation or deletion of biological sequences and structured data
+(JSON, JSONL, CSV/TSV, YAML, TOML, SQL seed fixtures, and lookup maps) before
+disk is modified. The fidelity guard is on by default for Claude Opus and
+Sonnet only; for other models set `TOKN_IMPL_FIDELITY_GUARD=strict`.
 
 Review data before sharing it with a model or saving it. Scope tool permissions
 to the job, and use an appropriate sandbox where isolation is required.

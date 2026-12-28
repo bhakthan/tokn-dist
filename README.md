@@ -2,9 +2,10 @@
 
 **TOKN** is the harness around your AI models: it helps them code, use tools,
 work together and check results. One downloadable binary brings **39 domain
-plug modes plus enterprise data analytics (56 selectable modes total)**,
-guided Studio workflows, multi-thread Projects with dynamic workflows, local or
-cloud models, offline licensing and in-place updates.
+plug modes plus enterprise data analytics (57 selectable modes total;
+`tokn introspect` lists 56, omitting `workiq`)**, guided Studio workflows,
+multi-thread Projects with dynamic workflows, local or cloud models, offline
+licensing and in-place updates.
 This repo hosts releases, guides and examples; the source is private.
 
 ```text
@@ -41,13 +42,15 @@ into reviewable work. A few concrete ways it adds value, in plain terms:
 - **Multi-thread Projects with shared memory, dynamic workflows, and sealed proof.**
   Split complex work across isolated threads or multi-round dynamic workflows,
   detect contradictory assertions automatically for human adjudication, dry-run
-  and verify Git merges, and leave with an offline-verifiable signed Dossier.
+  and verify Git merges, and leave with an offline-verifiable Dossier (SHA-256
+  tamper-evident by default, or signed when you pass `--sign-key` / `--pqc-key`).
   → `tokn project` · `tokn project workflow` · `/learn projects`
 
 - **Guided Studio for non-engineers — no API key needed to start.**
   Explore a workspace offline, try six synthetic domain starters, read
   plain-language Detent cards instead of raw gate errors, and launch a minimal
-  local web interface (`127.0.0.1:8787`) that shares the same API as Synapse.
+  local web interface (`127.0.0.1:8787`) that shares `/api/studio/*` with
+  compatible Studio clients.
   → `tokn studio` · `tokn studio web` · `/learn studio`
 
 - **Local workflows that can be prepared for an air gap.** Tabular prediction
@@ -124,14 +127,16 @@ These are selected capabilities, not the full command catalog:
   automatic cross-thread contradiction detection with explicit human
   adjudication, bounded review loops (`--max-revisions`,
   `--escalate-on-deadlock`), real `git merge-tree` dry-run and verified rollback
-  stitching (`tokn project git-stitch`), unified thread+workflow budget and
-  six-clock metrology, and offline-verifiable Ed25519 / FIPS 204 ML-DSA dossiers.
+  stitching (`tokn project git-stitch`), unified thread and workflow token/cost
+  totals plus six-clock timing for threads, and offline-verifiable dossiers
+  (SHA-256 tamper-evident by default; signed with Ed25519 or FIPS 204 ML-DSA
+  when you pass `--sign-key` or `--pqc-key`).
   Run or plan all 8 bundled and dynamic-controller workflow templates
   (`iterative-refine`, `find-and-refute`, `deep-research`,
   `adversarial-verification`, `multi-angle-draft`, `vote`, `adversarial-review`,
   `self-organize`) directly inside a project with cached `resume`, reusable
-  `save`, and strict simulated-run honesty (`--simulate`, `mock`, and `fake`
-  cannot be approved or sealed).
+  `save`, and strict simulated-run honesty (`--simulate`, `--deterministic`,
+  `mock`, and `fake` cannot be approved or sealed).
   → [TOKN Projects & Dynamic Workflows walkthrough](examples/projects-orchestration/README.md) · `/learn projects`
 - **TOKN Studio (`tokn studio`, `tokn studio web`, v0.3.180+): friendly guided mode and a minimal offline local web launchpad.**
   Built for non-engineers and fast workspace onboarding (`--experience guided`,
@@ -139,23 +144,29 @@ These are selected capabilities, not the full command catalog:
   (`battery-passport-check`, `clinical-variant-triage`, `csv-sqlite-dashboard`,
   `finrisk-10k-check`, `geo-parcel-audit`, `legal-brief-citecheck`),
   deterministic Goal Cards, plain-language Detent cards with safe unlock steps,
-  session undo, and a zero-external-request local web UI (`127.0.0.1:8787`)
-  including live Projects & Dynamic Workflow controls, adjudication candidate
-  content previews, and `/api/studio/handshake` parity for Synapse.
+  REPL session undo, and a local web UI (`127.0.0.1:8787`, air-gapped by
+  default) including Projects & Dynamic Workflow controls, adjudication
+  candidate content previews, and `/api/studio/handshake` parity for compatible
+  Studio clients. Running threads or workflows in Studio web needs a local
+  model, or a cloud model with `--air-gap=false`; undo works in the REPL only.
   → [TOKN Studio & local web UI walkthrough](examples/studio-guided-ui/README.md) · `/learn studio`
 - **Calibrated Domain Instrument (`tokn instrument`, `tokn serve --instrument-mcp`, v0.3.174–v0.3.183): zero-LLM checks, hybrid post-quantum dossiers, offline replay & MCP co-processor.**
   Detect domains and corridors without activating hooks (`tokn instrument latch`),
   run 7 deterministic zero-LLM domain validators (`tokn instrument check` across
   `batterypass`, `finrisk`, `geospatial`, `legalai`, `powergrid`, `precmed`,
   `structbio`), seal turns into self-contained offline Tufte-margin HTML and
-  JSON-LD dossiers signed with Ed25519 or FIPS 204 ML-DSA-65/87 / hybrid keys
-  (`tokn instrument keygen --alg`, `seal`, `verify`, or headless
-  `agent-run --seal-out`), enforce live taint-driven egress protection and
-  claim-level grounding (`◆`/`◇`) in `CERTIFIED` posture, gate cloud-vs-local
-  migrations in CI (`tokn instrument diff` / `replay --fail-on-regression`), and
-  expose 5 deterministic instrument tools to external coding agents via
-  `tokn serve --instrument-mcp`. Inside a session, use `/latch`, `/inspect`,
-  `/posture`, `/challenge`, and `/seal`.
+  JSON-LD dossiers (unsigned SHA-256 tamper-evident by default; signed with
+  Ed25519 or FIPS 204 ML-DSA-65/87 / hybrid keys when you pass `--sign-key` or
+  `--seal-sign-key`; `verify` returning `VALID` alone confirms integrity, not a
+  signature), enforce live taint-driven egress protection and claim-level
+  grounding (`◆`/`◇`) in `CERTIFIED` posture, gate model changes in CI
+  (`tokn instrument diff` or
+  `tokn instrument replay <dossier> --provider <p> --model <m> --fail-on-regression`;
+  use `--offline-mirror` for baseline integrity checks), and expose only the 5
+  deterministic instrument tools to external coding agents via
+  `tokn serve --instrument-mcp --air-gap --tools instrument_` (without
+  `--tools instrument_`, `serve` exposes the full default tool set). Inside a
+  session, use `/latch`, `/inspect`, `/posture`, `/challenge`, and `/seal`.
   → [PQC sealing, replay & MCP co-processor](examples/instrument-pqc-replay-mcp/README.md) ·
   [workspace latch](examples/instrument-workspace-latch/README.md) ·
   [calibrated dossiers](examples/instrument-calibrated-dossiers/README.md) ·
@@ -178,16 +189,21 @@ These are selected capabilities, not the full command catalog:
   layer L0–L3 hierarchical skills, and audit outputs with an independent
   read-only Self-Judge (`tokn data-analytics judge`).
   → [enterprise data analytics walkthrough](examples/enterprise-data-analytics/README.md) · `/learn databridge`
-- **Pre-Write Implementation Fidelity Guard (`/fidelity`, `/integrity`, v0.3.169–v0.3.170) & Claude 5.6 / Jev 1.16 multimodal support.**
+- **Pre-Write Implementation Fidelity Guard (v0.3.169–v0.3.170) & Claude 5.6 / Jev 1.16 multimodal support.**
   Blocks silent biological-sequence truncation and structured-data drops (JSON,
   JSONL, CSV/TSV, YAML, TOML, SQL seed fixtures, and lookup maps) before files
-  are written to disk. Adds first-class Claude Opus 5.6 / Sonnet 5.6 support
-  and TypeSafe Jev 1.16 LTSafe PNG/JPEG image + `box` localization judgments.
+  are written to disk. On by default for Claude Opus and Sonnet only; for other
+  models set `TOKN_IMPL_FIDELITY_GUARD=strict`. Adds first-class Claude Opus
+  5.6 / Sonnet 5.6 support and TypeSafe Jev 1.16 LTSafe PNG/JPEG image + `box`
+  localization judgments.
 - **Regional Data Sovereignty (`--sovereignty`, `tokn sovereignty`), 3-Pillar Harness-First Routing (`tokn route`) & VIA-align 3D protein search (`tokn via-align`).**
   Enforce 12 regional residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`, `US`,
-  `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`), route prompts with zero-LLM Token /
-  Context / Intelligence profiles, and run fast DALI-style 3D protein structure
-  search with AlphaFold2/3 pLDDT/PAE triage.
+  `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`) on agent, REPL, and Project model
+  calls (`tokn system-one` does not enforce it yet); plan zero-LLM routing
+  across Token, Context, and Intelligence pillars using `cost`, `balance`, and
+  `intelligence` profiles (`tokn route`); and run fast DALI-style 3D protein
+  structure search with AlphaFold2/3 pLDDT/PAE triage (full search requires
+  Linux, WSL2, or Docker plus `mkdssp` 4.3+).
   → [sovereignty & residency](examples/sovereignty-residency/README.md) ·
   [3-pillar harness routing](examples/harness-routing-three-pillars/README.md) ·
   [VIA-align structural search](examples/via-align/README.md)
@@ -1064,8 +1080,9 @@ battery-passport, financial-materiality, geospatial and power-grid previews. Spe
 and safeguards. Click for the full 4K image. [Image sources](docs/assets/README.md).*
 
 A **domain harness** adds field-specific tools, checks and review workflows.
-TOKN has **39 domain plug modes** plus **`dataanalytics`** (**56 selectable
-modes total**) across science, engineering, healthcare and business.
+TOKN has **39 domain plug modes** plus **`dataanalytics`** (**57 selectable
+modes total**; `tokn introspect` lists 56, omitting `workiq`) across science,
+engineering, healthcare and business.
 Launch an entitled mode with `tokn agent-repl --mode <name>`.
 The free tier previews five domains against real validators.
 
@@ -1080,7 +1097,7 @@ What a licence changes:
 | Surface | one validator call, printed | the domain's full tool set, callable by the agent |
 | Process | a single verdict | a lifecycle state machine with named states |
 | Gates | shown, not enforced on anything | enforced on transitions |
-| Coverage | 5 domains (previews) + 7 zero-LLM checks (`instrument check`) | 39 domain plug modes + `dataanalytics`; availability depends on entitlement |
+| Coverage | 5 domain previews, 7 zero-LLM checks (`instrument check`), plus `dataanalytics` | 39 domain plug modes; availability depends on entitlement |
 
 **A licence does not bypass a domain's safety gates.** It enables entitled
 workflows, not blocked transitions or weaker evidence requirements. Outputs

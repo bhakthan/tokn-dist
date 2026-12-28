@@ -692,17 +692,20 @@ embedded wiki does not ship with it:
 You can keep exploring TOKN's newer capabilities offline before adding any key:
 
 - **TOKN Studio guided starters & local web UI:** run `tokn studio starters`,
-  create a sandbox with `tokn studio try --id geo-parcel-audit`, or open the
-  minimal local web UI with `tokn studio web` (`http://127.0.0.1:8787`).
+  create a sandbox with `tokn studio try geo-parcel-audit`, or open the minimal
+  local web UI with `tokn studio web` (`http://127.0.0.1:8787`).
   → [Studio & local web UI walkthrough](examples/studio-guided-ui/README.md)
 - **Calibrated Domain Instrument (checks, PQC keys, dossiers & MCP):** run
-  `tokn instrument latch`, `tokn instrument check --domain geospatial --text "EPSG:3857 area"`,
-  and `tokn instrument keygen --alg hybrid-ed25519-mldsa65`.
+  `tokn instrument latch`, `tokn instrument check --domain geospatial --text "EPSG:3857 area"`
+  (expected to fail with exit `1` because Web Mercator distorts area), and
+  `tokn instrument keygen --alg hybrid-ed25519-mldsa65 --out case-key`.
   → [Instrument PQC, replay & MCP walkthrough](examples/instrument-pqc-replay-mcp/README.md)
 - **TOKN Projects & Dynamic Workflows (offline planning, adjudication & simulation):**
   list templates with `tokn project workflow templates --json`, plan seams with
-  `tokn project plan`, test contradiction detection with `tokn project adjudicate`,
-  and simulate workflows with `tokn project workflow run ... --simulate`.
+  `tokn project plan`, trigger a contradiction with two
+  `tokn project memory add --key ... --source-thread ...` entries and inspect or
+  resolve it via `tokn project adjudicate`, and simulate workflows with
+  `tokn project workflow run ... --simulate`.
   → [Projects & Dynamic Workflows walkthrough](examples/projects-orchestration/README.md)
 
 The domain previews and the offline judgment examples in sections 2 and 3 need
