@@ -699,6 +699,10 @@
     "2026-12-26": {
       "count": 28,
       "uniques": 16
+    },
+    "2026-12-27": {
+      "count": 58,
+      "uniques": 26
     }
   },
   "downloads_daily": {
@@ -861,7 +865,8 @@
     "2026-12-24": 0,
     "2026-12-25": 0,
     "2026-12-26": 14,
-    "2026-12-27": 40
+    "2026-12-27": 40,
+    "2026-12-28": 64
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2775,151 +2780,23 @@
         "tokn_windows_amd64.exe": 11
       },
       "total": 1621
+    },
+    "2026-12-28": {
+      "assets": {
+        "SHA256SUMS": 23,
+        "SHA256SUMS.sig": 24,
+        "tokn_darwin_amd64": 10,
+        "tokn_darwin_arm64": 10,
+        "tokn_linux_amd64": 22,
+        "tokn_linux_arm64": 10,
+        "tokn_windows_amd64.exe": 12
+      },
+      "total": 1685
     }
   },
   "downloads_state_v2": {
-    "banked": 1533,
+    "banked": 1574,
     "keys": {
-      "v0.3.164/SHA256SUMS": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.164/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.164/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.164/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.164/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.164/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.164/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/SHA256SUMS": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.165/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/SHA256SUMS": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.166/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.168/SHA256SUMS": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.168/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.168/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.168/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.168/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.168/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.168/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/SHA256SUMS": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.169/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
       "v0.3.170/SHA256SUMS": {
         "carry": 0,
         "last": 1
@@ -3034,11 +2911,11 @@
       },
       "v0.3.174/SHA256SUMS": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.174/SHA256SUMS.sig": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.174/tokn_darwin_amd64": {
         "carry": 0,
@@ -3050,7 +2927,7 @@
       },
       "v0.3.174/tokn_linux_amd64": {
         "carry": 0,
-        "last": 1
+        "last": 2
       },
       "v0.3.174/tokn_linux_arm64": {
         "carry": 0,
@@ -3059,24 +2936,164 @@
       "v0.3.174/tokn_windows_amd64.exe": {
         "carry": 0,
         "last": 1
+      },
+      "v0.3.175/SHA256SUMS": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.175/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.175/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.175/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.175/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.175/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.175/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.176/SHA256SUMS": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.176/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.176/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.176/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.176/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.176/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.176/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.177/SHA256SUMS": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.177/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.177/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.177/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.177/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.177/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.177/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.178/SHA256SUMS": {
+        "carry": 0,
+        "last": 4
+      },
+      "v0.3.178/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 4
+      },
+      "v0.3.178/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.178/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.178/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 4
+      },
+      "v0.3.178/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.178/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.179/SHA256SUMS": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.179/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.179/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.179/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.179/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 2
+      },
+      "v0.3.179/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.179/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
       }
     }
   },
   "paths": [
     {
-      "count": 22,
+      "count": 23,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
     },
     {
-      "count": 21,
+      "count": 20,
       "path": "/bhakthan/tokn-dist",
       "title": "Overview",
       "uniques": 1
     },
     {
-      "count": 9,
+      "count": 10,
       "path": "/bhakthan/tokn-dist/tree/main",
       "title": "/tree/main",
       "uniques": 1
@@ -3088,10 +3105,28 @@
       "uniques": 3
     },
     {
+      "count": 7,
+      "path": "/bhakthan/tokn-dist/releases/tag/v0.3.174",
+      "title": "/releases/tag/v0.3.174",
+      "uniques": 1
+    },
+    {
       "count": 6,
       "path": "/bhakthan/tokn-dist/releases/tag/v0.3.166",
       "title": "/releases/tag/v0.3.166",
       "uniques": 2
+    },
+    {
+      "count": 6,
+      "path": "/bhakthan/tokn-dist/tree/main/examples/explain-video-transcriptomics",
+      "title": "/tree/main/examples/explain-video-transcriptomics",
+      "uniques": 1
+    },
+    {
+      "count": 6,
+      "path": "/bhakthan/tokn-dist/tree/main/examples/explain-video-transcriptomics/rendered",
+      "title": "/tree/main/examples/explain-video-transcriptomics/rendered",
+      "uniques": 1
     },
     {
       "count": 5,
@@ -3104,24 +3139,6 @@
       "path": "/bhakthan/tokn-dist/releases/tag/v0.3.165",
       "title": "/releases/tag/v0.3.165",
       "uniques": 2
-    },
-    {
-      "count": 5,
-      "path": "/bhakthan/tokn-dist/tree/main/examples/genomics-lot-variant-board",
-      "title": "/tree/main/examples/genomics-lot-variant-board",
-      "uniques": 1
-    },
-    {
-      "count": 4,
-      "path": "/bhakthan/tokn-dist/tree/main/examples/explain-video-transcriptomics",
-      "title": "/tree/main/examples/explain-video-transcriptomics",
-      "uniques": 1
-    },
-    {
-      "count": 3,
-      "path": "/bhakthan/tokn-dist/releases/tag/v0.3.164",
-      "title": "/releases/tag/v0.3.164",
-      "uniques": 1
     }
   ],
   "referrers": [
@@ -3136,13 +3153,13 @@
       "uniques": 5
     },
     {
-      "count": 1,
+      "count": 2,
       "referrer": "openagentschool.org",
       "uniques": 1
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-27T13:29:30.450094+00:00",
+  "updated_at": "2026-12-28T16:51:34.700739+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3843,6 +3860,10 @@
     "2026-12-26": {
       "count": 35,
       "uniques": 3
+    },
+    "2026-12-27": {
+      "count": 27,
+      "uniques": 2
     }
   }
 }
