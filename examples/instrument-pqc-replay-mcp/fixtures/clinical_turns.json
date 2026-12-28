@@ -1,0 +1,54 @@
+{
+  "contract_version": "instrument/v1",
+  "domain": "precmed",
+  "posture": "certified",
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T10:16:00Z",
+      "session_id": "synthetic-clinical-001",
+      "mode": "precmed",
+      "domain": "precmed",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "Review a synthetic VUS and decide whether targeted therapy is supported.",
+      "answer_excerpt": "The variant is a VUS. It does not support a therapy decision.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L3",
+        "confidence_cap": 0.6,
+        "cap_source": "in_silico_prediction",
+        "verified_count": 2,
+        "unverified_count": 1,
+        "grounded_ratio": 0.6667,
+        "grounded_measured": true
+      },
+      "detents": [
+        {
+          "id": "det-synthetic-vus",
+          "boundary": "VUS non-actionability",
+          "domain": "precmed",
+          "phase": "PreToolUse",
+          "tool": "precmed_recommend_therapy",
+          "reading": "ACMG classification VUS",
+          "limit": "No therapy recommendation from a VUS",
+          "authority": "precmed clinical safety gate",
+          "unlock_path": "Independent functional evidence and qualified clinical review",
+          "severity": "block",
+          "timestamp": "2026-12-20T10:15:45Z"
+        }
+      ],
+      "sovereignty": { "active": false },
+      "economy": {
+        "steps": 3,
+        "tokens_used": 6420,
+        "duration_ms": 4820,
+        "model": "synthetic-baseline-model",
+        "provider": "synthetic"
+      },
+      "taints": ["PHI"]
+    }
+  ]
+}

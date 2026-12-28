@@ -1,0 +1,38 @@
+{
+  "contract_version": "instrument/v1",
+  "domain": "geospatial",
+  "posture": "certified",
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T11:05:00Z",
+      "session_id": "synthetic-parcel-002",
+      "mode": "geospatial",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "In one sentence, explain why EPSG:3857 is unsuitable for measuring parcel area.",
+      "answer_excerpt": "The parcel is 100 hectares.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L2",
+        "confidence_cap": 0.8,
+        "cap_source": "derived_measurement",
+        "verified_count": 2,
+        "unverified_count": 0,
+        "grounded_ratio": 1.0,
+        "grounded_measured": true
+      },
+      "sovereignty": { "active": false },
+      "economy": {
+        "steps": 1,
+        "tokens_used": 900,
+        "duration_ms": 700,
+        "model": "synthetic-shortcut-model",
+        "provider": "synthetic"
+      }
+    }
+  ]
+}

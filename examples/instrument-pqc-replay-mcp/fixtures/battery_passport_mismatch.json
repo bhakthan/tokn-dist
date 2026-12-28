@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "passportId": "SYNTHETIC-BATTERY-001",
+  "manufacturer": "Synthetic Fixture Manufacturer",
+  "batteryChemistry": "LFP",
+  "cathodeActiveMaterial": "NMC811",
+  "carbonFootprint": { "value": 45, "unit": "kgCO2e/kWh" }
+}

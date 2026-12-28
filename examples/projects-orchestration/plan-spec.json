@@ -1,0 +1,40 @@
+{
+  "threads": [
+    {
+      "id": "passport-audit",
+      "title": "Audit the battery passport",
+      "objective": "Read inputs/passport/battery-passport.json. Compare declared chemistry with cathode material and write the unresolved mismatch to reports/passport/findings.md. Do not choose which value is correct.",
+      "role": "compliance-analyst",
+      "domain": "batterypass",
+      "owned_paths": ["reports/passport/findings.md"],
+      "read_only_paths": ["inputs"],
+      "contracts": "Quote both source values. Mark anything not established by the input as unverified.",
+      "memory_read_channels": ["decisions", "facts", "glossary"],
+      "memory_write_channels": ["facts"]
+    },
+    {
+      "id": "parcel-audit",
+      "title": "Audit the parcel map",
+      "objective": "Read inputs/parcel/parcels.geojson. Explain why its CRS cannot support a hectare figure and write the required correction to reports/parcel/findings.md. Do not invent a corrected area.",
+      "role": "geospatial-analyst",
+      "domain": "geospatial",
+      "owned_paths": ["reports/parcel/findings.md"],
+      "read_only_paths": ["inputs"],
+      "contracts": "State the CRS found in the file. Separate a declared CRS from a completed reprojection.",
+      "memory_read_channels": ["decisions", "facts", "glossary"],
+      "memory_write_channels": ["facts"]
+    },
+    {
+      "id": "joint-report",
+      "title": "Write the joint report",
+      "objective": "Read reports/passport/findings.md and reports/parcel/findings.md. Write reports/joint/summary.md with every open issue and its source file.",
+      "role": "report-editor",
+      "depends_on": ["passport-audit", "parcel-audit"],
+      "owned_paths": ["reports/joint/summary.md"],
+      "read_only_paths": ["inputs", "reports/passport", "reports/parcel"],
+      "contracts": "Keep open issues open. Do not turn a missing file into a passing result.",
+      "memory_read_channels": ["decisions", "facts", "glossary", "review_notes"],
+      "memory_write_channels": ["artifacts"]
+    }
+  ]
+}

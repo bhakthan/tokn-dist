@@ -1,0 +1,14 @@
+# TOKN session state and runtime evidence
+.nospace/
+.tokn/
+dossiers/
+out/
+work/
+*.log
+
+# Signing keys: never commit either half
+*.key
+*.pub
+
+# Local configuration
+.env

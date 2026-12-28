@@ -1,0 +1,53 @@
+{
+  "contract_version": "instrument/v1",
+  "domain": "geospatial",
+  "posture": "certified",
+  "envelopes": [
+    {
+      "contract_version": "instrument/v1",
+      "turn_seq": 1,
+      "timestamp": "2026-12-20T11:00:00Z",
+      "session_id": "synthetic-parcel-001",
+      "mode": "geospatial",
+      "domain": "geospatial",
+      "is_domain": true,
+      "posture": "certified",
+      "prompt_summary": "In one sentence, explain why EPSG:3857 is unsuitable for measuring parcel area.",
+      "answer_excerpt": "Area held: Web Mercator inflates area away from the equator.",
+      "verification": "verified",
+      "epistemic": {
+        "highest_tier": "L1",
+        "effective_tier": "L2",
+        "confidence_cap": 0.8,
+        "cap_source": "derived_measurement",
+        "verified_count": 2,
+        "unverified_count": 1,
+        "grounded_ratio": 0.6667,
+        "grounded_measured": true
+      },
+      "detents": [
+        {
+          "id": "det-synthetic-crs",
+          "boundary": "CRS / Web Mercator",
+          "domain": "geospatial",
+          "phase": "ZeroLLMCheck",
+          "tool": "instrument_check",
+          "reading": "EPSG:3857 used for an area measurement",
+          "limit": "Equal-area or suitable local metric CRS",
+          "authority": "geospatial CRS distortion gate",
+          "unlock_path": "Reproject before measuring",
+          "severity": "block",
+          "timestamp": "2026-12-20T10:59:58Z"
+        }
+      ],
+      "sovereignty": { "active": false },
+      "economy": {
+        "steps": 3,
+        "tokens_used": 5200,
+        "duration_ms": 3900,
+        "model": "synthetic-baseline-model",
+        "provider": "synthetic"
+      }
+    }
+  ]
+}

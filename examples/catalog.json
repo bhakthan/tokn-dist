@@ -1674,6 +1674,26 @@
       ]
     },
     {
+      "id": "instrument-pqc-replay-mcp",
+      "url": "instrument-pqc-replay-mcp/README.md",
+      "family": "model-safety",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional local or cloud provider for live runs",
+      "writes": "git-ignored work/ folder and .nospace/.tokn session state",
+      "minimum_version": "0.3.179",
+      "last_verified": "2026-12-28",
+      "evidence_kind": "exit codes and printed verdicts for domain checks, hybrid signature, tamper and downgrade rejection, offline replay, run diff and an MCP tools/call",
+      "next": [
+        "instrument-run-metrology",
+        "post-quantum-attestation"
+      ]
+    },
+    {
       "id": "instrument-run-metrology",
       "url": "instrument-run-metrology/README.md",
       "family": "measure-improve",
@@ -2430,6 +2450,27 @@
       ]
     },
     {
+      "id": "projects-orchestration",
+      "url": "projects-orchestration/README.md",
+      "family": "coordinate",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "git"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional local or cloud provider for live threads",
+      "writes": "scratch repository with .nospace project state, keys and dossiers",
+      "minimum_version": "0.3.183",
+      "last_verified": "2026-12-28",
+      "evidence_kind": "exit codes, refused seam overlap, settled contradiction, budgeted memory query, rejected simulated run, Git merge preview, and planned, simulated and saved workflows; live path adds reviewed threads, a hybrid-signed project dossier and a resumed workflow",
+      "next": [
+        "agent-organization",
+        "instrument-pqc-replay-mcp"
+      ]
+    },
+    {
       "id": "programmable-molecular-design",
       "url": "biomolecular-modeling/programmable-design/README.md",
       "family": "knowledge",
@@ -2939,6 +2980,27 @@
       "next": [
         "science-review",
         "wgs-report-readiness"
+      ]
+    },
+    {
+      "id": "studio-guided-ui",
+      "url": "studio-guided-ui/README.md",
+      "family": "start",
+      "level": "worked-guided-problem",
+      "tier": "community",
+      "requires": [
+        "tokn",
+        "git"
+      ],
+      "model": "optional",
+      "remote_calls": "none offline; optional local or cloud provider for a live session",
+      "writes": "scratch practice folder and an exported HTML report",
+      "minimum_version": "0.3.183",
+      "last_verified": "2026-12-28",
+      "evidence_kind": "printed check results, goal card, restored file after undo, and a verified exported dossier",
+      "next": [
+        "projects-orchestration",
+        "instrument-pqc-replay-mcp"
       ]
     },
     {

@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "SYNTHETIC-ALDER-VALLEY-PARCEL",
+  "crs": { "type": "name", "properties": { "name": "EPSG:3857" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SYNTHETIC-PARCEL-001",
+        "request": "area in hectares",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1113194.9, 4865942.3],
+            [-1112194.9, 4865942.3],
+            [-1112194.9, 4866942.3],
+            [-1113194.9, 4866942.3],
+            [-1113194.9, 4865942.3]
+          ]
+        ]
+      }
+    }
+  ]
+}
