@@ -4,7 +4,7 @@
 task, use tools, collaborate and check its work. Bring a cloud model or prepare
 a local setup; choose the workflows and controls your task needs.
 
-Updated for **v0.3.183**. Get current binaries from the
+Updated for **v0.3.184**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 This is a selected product overview; use the commands below for your installed build.
 Availability depends on your platform, licence, model and installed tools.
@@ -170,10 +170,21 @@ Walkthroughs: [PQC sealing, replay & MCP co-processor](examples/instrument-pqc-r
 
 In interactive sessions (`tokn` / `tokn agent-repl`), `/suggest` provides both
 **mid-run next-steering prompts** (`Enter` continue next, `Ctrl+Q` queue,
-`Ctrl+D` dismiss) and **debounced mid-sentence inline ghost-text completion**
-(`Tab` / `→` accept, `Alt+→` word-by-word, `Esc` / `Alt+D` dismiss) across
-cloud and `--air-gap --sovereignty LOCAL` models, with file-based prompt
-overrides under `.nospace/prompts/autosuggest/`.
+`Del` / `Ctrl+D` dismiss) and **debounced mid-sentence inline ghost-text
+completion** (`Tab` / `→` accept, `Alt+→` word-by-word, `Del` / `Esc` /
+`Alt+D` dismiss at the prompt) across cloud and `--air-gap --sovereignty LOCAL`
+models, with file-based prompt overrides under `.nospace/prompts/autosuggest/`.
+`Del` still deletes mid-line, and `Ctrl+D` still exits on an empty line.
+
+Use `/suggest dismiss <reason>` to tell TOKN what to avoid in future steering
+prompts and inline completions. Feedback follows session taint and streamer
+privacy rules. Both `/new` and `/clear` erase it.
+
+To save tokens, TOKN skips suggestion model calls on clean turns, suppresses
+suggestions when it detects a cycle or stalled progress, and caps consecutive
+accepts and dismissals. TOKN also limits inline calls per prompt, filters out
+repeated completions and prevents one completion from automatically triggering
+another. Held safety detents stay visible and take priority over suggestions.
 
 Walkthrough: [proactive autosuggest & inline autocomplete](examples/proactive-autosuggest/README.md) · `/learn autosuggest`.
 
@@ -423,6 +434,12 @@ Other integrations include ACP clients such as T3 Code, plus A2A, webhooks and
 an OpenAI-compatible tool endpoint. Follow the relevant setup guide; publishing
 a network service needs authentication and deliberate exposure controls.
 
+`tokn serve --air-gap` blocks `web_fetch` and other external-network tools by
+default across MCP, OpenAI-compatible and A2A interfaces. In direct tool-serving
+modes, use `tokn serve --air-gap --web-fetch-allow <origin-or-prefix>` to allow
+fetches only from a matching origin or path prefix. Repeat `--web-fetch-allow`
+for each additional origin or prefix.
+
 Walkthroughs: [coding CLIs](examples/coding-clis/README.md),
 [MCP server](examples/mcp-server/README.md) and [T3 Code](examples/t3code/README.md).
 
@@ -573,7 +590,7 @@ configuration, so review them before you share the output. Walkthrough:
 **Regional Data Sovereignty (`--sovereignty`, `tokn sovereignty`), 3-Pillar Routing (`tokn route`), and Pre-Write Implementation Fidelity Guard.**
 Enforce 12 regional data-residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`,
 `US`, `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`; env `TOKN_SOVEREIGNTY`) on agent,
-REPL, and Project model calls (`tokn system-one` does not enforce it yet); plan
+REPL, Project, and `tokn system-one` model calls; plan
 routing offline across Token, Context, and Intelligence pillars using `cost`,
 `balance`, and `intelligence` profiles (`tokn route`); and guard edits against
 silent truncation or deletion of biological sequences and structured data

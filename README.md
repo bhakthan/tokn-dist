@@ -116,7 +116,7 @@ in scripts.
 
 ## Recent highlights
 
-Updated for **v0.3.183**. Get current binaries from the
+Updated for **v0.3.184**. Get current binaries from the
 [latest release](https://github.com/bhakthan/tokn-dist/releases/latest).
 These are selected capabilities, not the full command catalog:
 
@@ -172,16 +172,34 @@ These are selected capabilities, not the full command catalog:
   [calibrated dossiers](examples/instrument-calibrated-dossiers/README.md) ·
   [corridor airlocks](examples/instrument-corridor-airlocks/README.md) ·
   [run metrology](examples/instrument-run-metrology/README.md) · `/learn instrument`
-- **Proactive Next-Steering & Mid-Sentence Inline Ghost-Text Autocomplete (`/suggest`, v0.3.178+): live mid-run steering + debounced inline sentence completion across cloud and air-gap local models.**
+- **Proactive Next-Steering & Mid-Sentence Inline Ghost-Text Autocomplete (`/suggest`, v0.3.178–v0.3.184): live mid-run steering + debounced inline sentence completion across cloud and air-gap local models.**
   While a multi-step turn runs in `tokn agent-repl` (or `tokn`), TOKN streams
   redacted tool observations to your cloud or `--air-gap --sovereignty LOCAL`
   model and pops up a concrete next steering prompt before turn completion
-  (`Enter` continue next, `Ctrl+Q` queue, `Ctrl+D` dismiss). As you type a
-  sentence (4+ words after a brief pause), TOKN also predicts the remaining
-  sentence in muted inline ghost text (`Tab` / `→` accept, `Alt+→` word-by-word,
-  `Esc` / `Alt+D` dismiss) with file-based prompt overrides under
+  (`Enter` continue next, `Ctrl+Q` queue, `Del` / `Ctrl+D` dismiss). Pause
+  after 4+ words at the prompt to see inline ghost text (`Tab` / `→` accept,
+  `Alt+→` word-by-word, `Del` / `Esc` / `Alt+D` dismiss). The physical `Del`
+  key still edits mid-line, and `Ctrl+D` still exits on an empty line.
+  Use `/suggest dismiss <reason>` to tell TOKN what to avoid in future
+  steering prompts and inline completions. Feedback respects session
+  taint and streamer privacy settings; `/new` and `/clear` reset it.
+  To save tokens, TOKN suppresses suggestions when it detects a cycle or
+  stalled progress, limits consecutive accepts and inline calls per prompt,
+  and skips suggestion model calls on clean turns. Held safety detents stay
+  visible and take priority. `/suggest` also works reliably with piped REPL
+  input. Customize prompts with file-based overrides under
   `.nospace/prompts/autosuggest/`.
   → [proactive autosuggest & inline autocomplete walkthrough](examples/proactive-autosuggest/README.md) · `/learn autosuggest`
+- **Air-Gap & Restricted Web Fetch Hardening (v0.3.184).**
+  Air-gap mode (`--air-gap`, `TOKN_AIR_GAP`), regional sovereignty
+  (`TOKN_SOVEREIGNTY`) and provider allowlists (`TOKN_ALLOWED_PROVIDERS`)
+  apply consistently across `tokn system-one`, `tokn serve`, vision and
+  ontology workflows, and `circuit`, `judgments`, `loss-inspect`, `ontology`
+  and `solution`. In air-gap mode, `tokn serve` blocks `web_fetch` and other
+  external-network tools by default across MCP, OpenAI-compatible and A2A
+  interfaces. In direct tool-serving modes, repeat
+  `--web-fetch-allow <origin-or-prefix>` to allow fetches only from matching
+  origins or path prefixes.
 - **Enterprise Data Analytics (`tokn data-analytics`, `--mode dataanalytics`, v0.3.172–v0.3.173): offline CSV/SQLite execution, four-graph DataBridge & Self-Judge.**
   Run read-only SQL against local CSV directories and SQLite databases with
   SHA-256 artifact lineage (`tokn data-analytics exec`), manage Knowledge /
@@ -198,8 +216,8 @@ These are selected capabilities, not the full command catalog:
   localization judgments.
 - **Regional Data Sovereignty (`--sovereignty`, `tokn sovereignty`), 3-Pillar Harness-First Routing (`tokn route`) & VIA-align 3D protein search (`tokn via-align`).**
   Enforce 12 regional residency boundaries (`EU`, `DE`, `FR`, `CH`, `UK`, `US`,
-  `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`) on agent, REPL, and Project model
-  calls (`tokn system-one` does not enforce it yet); plan zero-LLM routing
+  `CA`, `IN`, `JP`, `SG`, `AU`, `LOCAL`) on agent, REPL, Project, and
+  `tokn system-one` model calls; plan zero-LLM routing
   across Token, Context, and Intelligence pillars using `cost`, `balance`, and
   `intelligence` profiles (`tokn route`); and run fast DALI-style 3D protein
   structure search with AlphaFold2/3 pLDDT/PAE triage (full search requires
