@@ -715,6 +715,10 @@
     "2026-12-30": {
       "count": 40,
       "uniques": 20
+    },
+    "2026-12-31": {
+      "count": 23,
+      "uniques": 14
     }
   },
   "downloads_daily": {
@@ -881,7 +885,8 @@
     "2026-12-28": 64,
     "2026-12-29": 32,
     "2026-12-30": 12,
-    "2026-12-31": 14
+    "2026-12-31": 14,
+    "2027-01-01": 22
   },
   "downloads_snapshots": {
     "2026-07-18": {
@@ -2843,95 +2848,23 @@
         "tokn_windows_amd64.exe": 12
       },
       "total": 1743
+    },
+    "2027-01-01": {
+      "assets": {
+        "SHA256SUMS": 25,
+        "SHA256SUMS.sig": 23,
+        "tokn_darwin_amd64": 10,
+        "tokn_darwin_arm64": 10,
+        "tokn_linux_amd64": 20,
+        "tokn_linux_arm64": 10,
+        "tokn_windows_amd64.exe": 11
+      },
+      "total": 1765
     }
   },
   "downloads_state_v2": {
-    "banked": 1624,
+    "banked": 1656,
     "keys": {
-      "v0.3.175/SHA256SUMS": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.175/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 3
-      },
-      "v0.3.175/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.175/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.175/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 3
-      },
-      "v0.3.175/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.175/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.176/SHA256SUMS": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.176/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.176/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.176/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.176/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.176/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.176/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.177/SHA256SUMS": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.177/SHA256SUMS.sig": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.177/tokn_darwin_amd64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.177/tokn_darwin_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.177/tokn_linux_amd64": {
-        "carry": 0,
-        "last": 2
-      },
-      "v0.3.177/tokn_linux_arm64": {
-        "carry": 0,
-        "last": 1
-      },
-      "v0.3.177/tokn_windows_amd64.exe": {
-        "carry": 0,
-        "last": 1
-      },
       "v0.3.178/SHA256SUMS": {
         "carry": 0,
         "last": 4
@@ -3155,6 +3088,62 @@
       "v0.3.186/tokn_windows_amd64.exe": {
         "carry": 0,
         "last": 1
+      },
+      "v0.3.187/SHA256SUMS": {
+        "carry": 0,
+        "last": 4
+      },
+      "v0.3.187/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 3
+      },
+      "v0.3.187/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.187/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.187/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 4
+      },
+      "v0.3.187/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.187/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/SHA256SUMS": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/SHA256SUMS.sig": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/tokn_darwin_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/tokn_darwin_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/tokn_linux_amd64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/tokn_linux_arm64": {
+        "carry": 0,
+        "last": 1
+      },
+      "v0.3.188/tokn_windows_amd64.exe": {
+        "carry": 0,
+        "last": 1
       }
     }
   },
@@ -3166,13 +3155,13 @@
       "uniques": 1
     },
     {
-      "count": 24,
+      "count": 19,
       "path": "/bhakthan/tokn-dist/tree/main/examples",
       "title": "/tree/main/examples",
       "uniques": 1
     },
     {
-      "count": 12,
+      "count": 10,
       "path": "/bhakthan/tokn-dist/tree/main",
       "title": "/tree/main",
       "uniques": 1
@@ -3222,23 +3211,23 @@
   ],
   "referrers": [
     {
-      "count": 8,
+      "count": 13,
       "referrer": "github.com",
-      "uniques": 2
-    },
-    {
-      "count": 5,
-      "referrer": "Google",
       "uniques": 5
     },
     {
-      "count": 2,
+      "count": 4,
+      "referrer": "Google",
+      "uniques": 4
+    },
+    {
+      "count": 1,
       "referrer": "openagentschool.org",
       "uniques": 1
     }
   ],
   "repo": "bhakthan/tokn-dist",
-  "updated_at": "2026-12-31T14:40:06.351954+00:00",
+  "updated_at": "2027-01-01T15:03:52.961963+00:00",
   "views_daily": {
     "2026-07-05": {
       "count": 0,
@@ -3955,6 +3944,10 @@
     "2026-12-30": {
       "count": 12,
       "uniques": 3
+    },
+    "2026-12-31": {
+      "count": 10,
+      "uniques": 6
     }
   }
 }
